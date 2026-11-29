@@ -1,4 +1,14 @@
-import type { Invitation, Product, ProductType } from "@adans/shared";
+import type {
+  FeatureFlags,
+  Invitation,
+  InvitationData,
+  InvitationStatus,
+  Product,
+  ProductType,
+  Profile,
+  SectionConfig,
+  UserRole,
+} from "@adans/shared";
 
 export interface ClockPort {
   now(): Date;
@@ -10,10 +20,47 @@ export interface ProductFilter {
   isActive?: boolean;
 }
 
+export interface UpsertProfileInput {
+  id: string;
+  email: string;
+  fullName?: string | null;
+  role?: UserRole;
+}
+
+export interface CreateDraftInvitationInput {
+  userId: string;
+  productId: string;
+  templateSlug: string;
+  contentData: InvitationData;
+  activeSections: SectionConfig;
+  features: FeatureFlags;
+  schemaVersion?: number;
+  createdAt?: string;
+}
+
+export interface UpdateInvitationPatch {
+  productId?: string;
+  templateSlug?: string;
+  contentData?: InvitationData;
+  activeSections?: SectionConfig;
+  features?: FeatureFlags;
+  subdomain?: string | null;
+  status?: InvitationStatus;
+  expiresAt?: string | null;
+  updatedAt?: string;
+}
+
 export interface PersistencePort {
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | null>;
   findInvitationBySubdomain(subdomain: string): Promise<Invitation | null>;
+  getProfileById(userId: string): Promise<Profile | null>;
+  upsertProfile(profile: UpsertProfileInput): Promise<Profile>;
+  listTemplatesForUser(userId: string): Promise<Product[]>;
+  listInvitationsByUser(userId: string): Promise<Invitation[]>;
+  getInvitationById(id: string): Promise<Invitation | null>;
+  createDraftInvitation(input: CreateDraftInvitationInput): Promise<Invitation>;
+  updateInvitation(id: string, patch: UpdateInvitationPatch): Promise<Invitation>;
 }
 
 export interface CreateSnapTransactionInput {

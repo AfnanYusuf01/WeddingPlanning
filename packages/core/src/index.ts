@@ -11,6 +11,10 @@ import { MidtransGateway } from "./adapters/midtrans-gateway";
 import { SupabasePersistence } from "./adapters/supabase-persistence";
 import type { ClockPort, PaymentGatewayPort, PersistencePort } from "./ports";
 import { createCatalogService, type CatalogService } from "./services/catalog";
+import {
+  createInvitationService,
+  type InvitationService,
+} from "./services/invitations";
 
 export * from "./ports";
 export * from "./adapters/memory-persistence";
@@ -18,6 +22,8 @@ export * from "./adapters/supabase-persistence";
 export * from "./adapters/fake-midtrans";
 export * from "./adapters/midtrans-gateway";
 export * from "./services/catalog";
+export * from "./services/invitations";
+export * from "./tokens";
 
 export interface AdansAppDependencies {
   persistence: PersistencePort;
@@ -27,6 +33,7 @@ export interface AdansAppDependencies {
 
 export interface AdansApp {
   catalog: CatalogService;
+  invitations: InvitationService;
   persistence: PersistencePort;
   payment: PaymentGatewayPort;
   clock: ClockPort;
@@ -40,13 +47,16 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
 
   return {
     catalog: createCatalogService(deps.persistence),
+    invitations: createInvitationService(deps.persistence, clock),
     persistence: deps.persistence,
     payment: deps.payment,
     clock,
   };
 }
 
-let cachedDefaultApp: AdansApp | null = null;
+const globalForAdans = globalThis as unknown as {
+  __adansDefaultApp?: AdansApp;
+};
 
 /**
  * Returns the runtime Core Application instance, selecting Supabase + Midtrans when configured
@@ -57,14 +67,14 @@ export function getAdansApp(): AdansApp {
   const midtransKey = process.env.MIDTRANS_SERVER_KEY;
 
   if (!useSupabase && !midtransKey) {
-    if (!cachedDefaultApp) {
-      cachedDefaultApp = createAdansApp({
+    if (!globalForAdans.__adansDefaultApp) {
+      globalForAdans.__adansDefaultApp = createAdansApp({
         persistence: new MemoryPersistence(),
         payment: new FakeMidtransGateway(),
         clock: new SystemClock(),
       });
     }
-    return cachedDefaultApp;
+    return globalForAdans.__adansDefaultApp;
   }
 
   const persistence: PersistencePort = useSupabase
