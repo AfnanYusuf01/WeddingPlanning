@@ -1,0 +1,86 @@
+import {
+  createAdminSupabaseClient,
+  hasSupabaseAdminEnv,
+} from "@adans/database";
+import { FakeMidtransGateway } from "./adapters/fake-midtrans";
+import {
+  MemoryPersistence,
+  SystemClock,
+} from "./adapters/memory-persistence";
+import { MidtransGateway } from "./adapters/midtrans-gateway";
+import { SupabasePersistence } from "./adapters/supabase-persistence";
+import type { ClockPort, PaymentGatewayPort, PersistencePort } from "./ports";
+import { createCatalogService, type CatalogService } from "./services/catalog";
+
+export * from "./ports";
+export * from "./adapters/memory-persistence";
+export * from "./adapters/supabase-persistence";
+export * from "./adapters/fake-midtrans";
+export * from "./adapters/midtrans-gateway";
+export * from "./services/catalog";
+
+export interface AdansAppDependencies {
+  persistence: PersistencePort;
+  payment: PaymentGatewayPort;
+  clock?: ClockPort;
+}
+
+export interface AdansApp {
+  catalog: CatalogService;
+  persistence: PersistencePort;
+  payment: PaymentGatewayPort;
+  clock: ClockPort;
+}
+
+/**
+ * Composes the Core Application Module around swappable external adapters.
+ */
+export function createAdansApp(deps: AdansAppDependencies): AdansApp {
+  const clock = deps.clock ?? new SystemClock();
+
+  return {
+    catalog: createCatalogService(deps.persistence),
+    persistence: deps.persistence,
+    payment: deps.payment,
+    clock,
+  };
+}
+
+let cachedDefaultApp: AdansApp | null = null;
+
+/**
+ * Returns the runtime Core Application instance, selecting Supabase + Midtrans when configured
+ * and falling back to in-memory + fake adapters when environment variables are absent.
+ */
+export function getAdansApp(): AdansApp {
+  const useSupabase = hasSupabaseAdminEnv();
+  const midtransKey = process.env.MIDTRANS_SERVER_KEY;
+
+  if (!useSupabase && !midtransKey) {
+    if (!cachedDefaultApp) {
+      cachedDefaultApp = createAdansApp({
+        persistence: new MemoryPersistence(),
+        payment: new FakeMidtransGateway(),
+        clock: new SystemClock(),
+      });
+    }
+    return cachedDefaultApp;
+  }
+
+  const persistence: PersistencePort = useSupabase
+    ? new SupabasePersistence(createAdminSupabaseClient())
+    : new MemoryPersistence();
+
+  const payment: PaymentGatewayPort = midtransKey
+    ? new MidtransGateway({
+        serverKey: midtransKey,
+        isProduction: process.env.MIDTRANS_IS_PRODUCTION === "true",
+      })
+    : new FakeMidtransGateway();
+
+  return createAdansApp({
+    persistence,
+    payment,
+    clock: new SystemClock(),
+  });
+}

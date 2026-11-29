@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <rect width="480" height="600" fill="#FAFAFA"/>
+  <rect x="20" y="20" width="440" height="560" stroke="#E4E4E7" stroke-width="1"/>
+  <path d="M140 430V230C140 174.772 184.772 130 240 130C295.228 130 340 174.772 340 230V430Z" stroke="#18181B" stroke-width="1.2"/>
+  <path d="M180 430V255C180 221.863 206.863 195 240 195C273.137 195 300 221.863 300 255V430" stroke="#A1A1AA" stroke-width="1"/>
+  <text x="240" y="478" text-anchor="middle" fill="#52525B" font-family="Georgia, serif" font-size="13" letter-spacing="3">MOMEN II — POTRET</text>
+</svg>
