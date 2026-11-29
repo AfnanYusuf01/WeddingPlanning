@@ -67,9 +67,15 @@ export const SEED_PRODUCTS: Product[] = [
   },
 ];
 
+type Profile = import("@adans/shared").Profile;
+type CreateDraftInvitationInput = import("../ports").CreateDraftInvitationInput;
+type UpdateInvitationPatch = import("../ports").UpdateInvitationPatch;
+type UpsertProfileInput = import("../ports").UpsertProfileInput;
+
 export interface MemorySeed {
   products?: Product[];
   invitations?: Invitation[];
+  profiles?: Profile[];
 }
 
 export class SystemClock implements ClockPort {
@@ -81,12 +87,16 @@ export class SystemClock implements ClockPort {
 export class MemoryPersistence implements PersistencePort {
   private readonly products: Product[];
   private readonly invitations: Invitation[];
+  private readonly profiles: Profile[];
 
   constructor(seed: MemorySeed = {}) {
     this.products = (seed.products ?? SEED_PRODUCTS).map((item) =>
       structuredClone(item)
     );
     this.invitations = (seed.invitations ?? []).map((item) =>
+      structuredClone(item)
+    );
+    this.profiles = (seed.profiles ?? []).map((item) =>
       structuredClone(item)
     );
   }
@@ -129,6 +139,125 @@ export class MemoryPersistence implements PersistencePort {
         invitation.subdomain.toLowerCase() === normalized
     );
     return match ? structuredClone(match) : null;
+  }
+
+  async getProfileById(userId: string): Promise<Profile | null> {
+    const match = this.profiles.find((profile) => profile.id === userId);
+    return match ? structuredClone(match) : null;
+  }
+
+  async upsertProfile(input: UpsertProfileInput): Promise<Profile> {
+    const existingIndex = this.profiles.findIndex(
+      (profile) => profile.id === input.id
+    );
+    if (existingIndex >= 0) {
+      const existing = this.profiles[existingIndex]!;
+      const updated: Profile = {
+        ...existing,
+        email: input.email,
+        fullName:
+          input.fullName !== undefined ? input.fullName : existing.fullName,
+        role: input.role ?? existing.role,
+      };
+      this.profiles[existingIndex] = updated;
+      return structuredClone(updated);
+    }
+
+    const created: Profile = {
+      id: input.id,
+      email: input.email,
+      fullName: input.fullName ?? null,
+      role: input.role ?? "user",
+      createdAt: new Date().toISOString(),
+    };
+    this.profiles.push(created);
+    return structuredClone(created);
+  }
+
+  async listTemplatesForUser(userId: string): Promise<Product[]> {
+    return this.products
+      .filter((product) => {
+        if (product.type !== "template" || !product.isActive) {
+          return false;
+        }
+        if (product.isPublic) {
+          return true;
+        }
+        const assigned = product.metadata?.assigned_user_ids;
+        return Array.isArray(assigned) && assigned.includes(userId);
+      })
+      .map((item) => structuredClone(item));
+  }
+
+  async listInvitationsByUser(userId: string): Promise<Invitation[]> {
+    return this.invitations
+      .filter((invitation) => invitation.userId === userId)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async getInvitationById(id: string): Promise<Invitation | null> {
+    const match = this.invitations.find((invitation) => invitation.id === id);
+    return match ? structuredClone(match) : null;
+  }
+
+  async createDraftInvitation(
+    input: CreateDraftInvitationInput
+  ): Promise<Invitation> {
+    const nowIso = input.createdAt ?? new Date().toISOString();
+    const created: Invitation = {
+      id: globalThis.crypto.randomUUID(),
+      userId: input.userId,
+      productId: input.productId,
+      templateSlug: input.templateSlug,
+      subdomain: null,
+      status: "draft",
+      expiresAt: null,
+      schemaVersion: input.schemaVersion ?? 1,
+      contentData: structuredClone(input.contentData),
+      activeSections: structuredClone(input.activeSections),
+      features: structuredClone(input.features),
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    this.invitations.push(created);
+    return structuredClone(created);
+  }
+
+  async updateInvitation(
+    id: string,
+    patch: UpdateInvitationPatch
+  ): Promise<Invitation> {
+    const index = this.invitations.findIndex(
+      (invitation) => invitation.id === id
+    );
+    if (index < 0) {
+      throw new Error(`Invitation '${id}' not found`);
+    }
+
+    const current = this.invitations[index]!;
+    const updated: Invitation = {
+      ...current,
+      ...(patch.productId !== undefined ? { productId: patch.productId } : {}),
+      ...(patch.templateSlug !== undefined
+        ? { templateSlug: patch.templateSlug }
+        : {}),
+      ...(patch.contentData !== undefined
+        ? { contentData: structuredClone(patch.contentData) }
+        : {}),
+      ...(patch.activeSections !== undefined
+        ? { activeSections: structuredClone(patch.activeSections) }
+        : {}),
+      ...(patch.features !== undefined
+        ? { features: structuredClone(patch.features) }
+        : {}),
+      ...(patch.subdomain !== undefined ? { subdomain: patch.subdomain } : {}),
+      ...(patch.status !== undefined ? { status: patch.status } : {}),
+      ...(patch.expiresAt !== undefined ? { expiresAt: patch.expiresAt } : {}),
+      updatedAt: patch.updatedAt ?? new Date().toISOString(),
+    };
+    this.invitations[index] = updated;
+    return structuredClone(updated);
   }
 }
 

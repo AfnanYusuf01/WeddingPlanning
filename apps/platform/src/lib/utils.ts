@@ -8,3 +8,11 @@ export function cn(...inputs: ClassValue[]): string {
 export function formatIdr(amount: number): string {
   return `Rp${amount.toLocaleString("id-ID")}`;
 }
+
+export function resolveInvitationsOrigin(): string {
+  const configured =
+    process.env.NEXT_PUBLIC_INVITATIONS_ORIGIN?.trim() ||
+    process.env.NEXT_PUBLIC_INVITATIONS_URL?.trim() ||
+    "http://localhost:3001";
+  return configured.replace(/\/$/, "");
+}
