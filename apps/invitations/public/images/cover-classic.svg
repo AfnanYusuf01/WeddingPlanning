@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#F4ECE0"/>
+  <rect x="24" y="24" width="552" height="752" stroke="#8B5A2B" stroke-width="1.5"/>
+  <rect x="36" y="36" width="528" height="728" stroke="#C9B292" stroke-width="1"/>
+  <rect x="135" y="165" width="330" height="430" fill="#FAF5EC" stroke="#8B5A2B" stroke-width="1.4"/>
+  <circle cx="300" cy="310" r="64" stroke="#8B5A2B" stroke-width="1.2"/>
+  <circle cx="300" cy="310" r="46" stroke="#C9B292" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M232 470C258 430 342 430 368 470" stroke="#4A3728" stroke-width="1.4"/>
+  <line x1="205" y1="535" x2="395" y2="535" stroke="#8B5A2B" stroke-width="1"/>
+  <text x="300" y="654" text-anchor="middle" fill="#4A3728" font-family="Georgia, serif" font-size="14" letter-spacing="4">CLASSIC PARCHMENT</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" fill="none">
+  <rect width="480" height="640" fill="#FAF5EC"/>
+  <rect x="22" y="22" width="436" height="596" fill="#F4ECE0" stroke="#C9B292" stroke-width="1.5"/>
+  <rect x="34" y="34" width="412" height="572" fill="#FAF5EC" stroke="#D8C7AE" stroke-width="1"/>
+  <text x="240" y="128" text-anchor="middle" fill="#8B5A2B" font-family="sans-serif" font-size="11" letter-spacing="5">THE WEDDING OF</text>
+  <line x1="120" y1="148" x2="360" y2="148" stroke="#C9B292" stroke-width="1"/>
+  <text x="240" y="246" text-anchor="middle" fill="#4A3728" font-family="Georgia, serif" font-size="42" font-style="italic">Raka &amp; Nadia</text>
+  <path d="M108 308L240 388L372 308" stroke="#C9B292" stroke-width="1.3"/>
+  <rect x="108" y="308" width="264" height="162" stroke="#C9B292" stroke-width="1.3"/>
+  <circle cx="240" cy="388" r="28" fill="#7D2921" stroke="#8B5A2B" stroke-width="2"/>
+  <circle cx="240" cy="388" r="20" stroke="#C89B54" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="240" y="393" text-anchor="middle" fill="#FAF5EC" font-family="Georgia, serif" font-size="11" font-style="italic">R &amp; N</text>
+  <rect x="148" y="514" width="184" height="42" fill="#8B5A2B"/>
+  <text x="240" y="539" text-anchor="middle" fill="#FAF5EC" font-family="sans-serif" font-size="12" letter-spacing="2">CLASSIC PAPER</text>
+</svg>

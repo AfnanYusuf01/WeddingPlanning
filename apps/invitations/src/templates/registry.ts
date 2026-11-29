@@ -1,6 +1,8 @@
 import type { InvitationTemplateProps } from "@adans/shared";
 import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
+import { classicPaperConfig } from "./classic-paper/config";
+import { floralGardenConfig } from "./floral-garden/config";
 import {
   modernMinimalConfig,
   type TemplateConfig,
@@ -10,6 +12,8 @@ export type TemplateComponent = ComponentType<InvitationTemplateProps>;
 
 const TEMPLATE_CONFIGS: Record<string, TemplateConfig> = {
   "modern-minimal": modernMinimalConfig,
+  "classic-paper": classicPaperConfig,
+  "floral-garden": floralGardenConfig,
 };
 
 const TEMPLATE_LOADERS: Record<
@@ -17,6 +21,8 @@ const TEMPLATE_LOADERS: Record<
   () => Promise<{ default: TemplateComponent }>
 > = {
   "modern-minimal": () => import("./modern-minimal"),
+  "classic-paper": () => import("./classic-paper"),
+  "floral-garden": () => import("./floral-garden"),
 };
 
 function TemplateLoadingFallback() {
@@ -43,6 +49,12 @@ function TemplateLoadingFallback() {
 
 const TEMPLATE_DYNAMIC_COMPONENTS: Record<string, TemplateComponent> = {
   "modern-minimal": dynamic(() => import("./modern-minimal"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "classic-paper": dynamic(() => import("./classic-paper"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "floral-garden": dynamic(() => import("./floral-garden"), {
     loading: TemplateLoadingFallback,
   }),
 };
