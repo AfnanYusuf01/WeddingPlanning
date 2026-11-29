@@ -221,26 +221,54 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       name: /Katalog Template Kurasi/i,
     });
     expect(
-      within(catalogRegion).getByRole("button", { name: "Semua (1)" })
+      within(catalogRegion).getByRole("button", { name: "Semua (3)" })
     ).toHaveAttribute("aria-pressed", "true");
     expect(
       within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Classic Paper" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Floral Garden" })
     ).toBeInTheDocument();
 
     fireEvent.click(
       within(catalogRegion).getByRole("button", { name: "Vintage" })
     );
     expect(
+      within(catalogRegion).getByRole("heading", { name: "Classic Paper" })
+    ).toBeInTheDocument();
+    expect(
       within(catalogRegion).queryByRole("heading", { name: "Modern Minimal" })
     ).not.toBeInTheDocument();
-    const resetBtn = within(catalogRegion).getByRole("button", {
+    unmount();
+
+    // Empty-category fallback when a category has no active template
+    const emptyFallback = render(
+      <LandingShowcase
+        templates={[THREE_TEMPLATES[0]!]}
+        addons={[]}
+        invitationsBaseUrl="https://undangan.test"
+      />
+    );
+    const singleCatalog = screen.getByRole("region", {
+      name: /Katalog Template Kurasi/i,
+    });
+    fireEvent.click(
+      within(singleCatalog).getByRole("button", { name: "Vintage" })
+    );
+    expect(
+      within(singleCatalog).queryByRole("heading", { name: "Modern Minimal" })
+    ).not.toBeInTheDocument();
+    const resetBtn = within(singleCatalog).getByRole("button", {
       name: /Tampilkan Semua Template/i,
     });
     fireEvent.click(resetBtn);
     expect(
-      within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
+      within(singleCatalog).getByRole("heading", { name: "Modern Minimal" })
     ).toBeInTheDocument();
-    unmount();
+    emptyFallback.unmount();
 
     // Multi-template catalog & Live Preview Modal
     render(
