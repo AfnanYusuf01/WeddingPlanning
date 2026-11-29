@@ -1,4 +1,8 @@
-import { CommerceDomainError, InvitationDomainError } from "@adans/core";
+import {
+  BudgetDomainError,
+  CommerceDomainError,
+  InvitationDomainError,
+} from "@adans/core";
 import { NextResponse } from "next/server";
 
 export function unauthorizedResponse(
@@ -10,7 +14,8 @@ export function unauthorizedResponse(
 export function handleApiError(error: unknown): NextResponse {
   if (
     error instanceof InvitationDomainError ||
-    error instanceof CommerceDomainError
+    error instanceof CommerceDomainError ||
+    error instanceof BudgetDomainError
   ) {
     return NextResponse.json(
       { error: error.message, code: error.code },

@@ -1,5 +1,6 @@
 import {
   DEFAULT_SECTIONS,
+  type BudgetItem,
   type Entitlement,
   type Guest,
   type Invitation,
@@ -12,6 +13,7 @@ import {
 import {
   allocateUniqueGuestSlug,
   type ClockPort,
+  type CreateBudgetItemInput,
   type CreateEntitlementInput,
   type CreateGuestItemInput,
   type CreateOrderWithItemsInput,
@@ -20,6 +22,7 @@ import {
   type PersistencePort,
   type ProductFilter,
   type RecordVisitInput,
+  type UpdateBudgetItemPatch,
   type UpdateOrderStatusPatch,
 } from "../ports";
 
@@ -191,6 +194,7 @@ export interface MemorySeed {
   orders?: Order[];
   orderItems?: OrderItem[];
   entitlements?: Entitlement[];
+  budgetItems?: BudgetItem[];
 }
 
 export class SystemClock implements ClockPort {
@@ -210,6 +214,7 @@ export class MemoryPersistence implements PersistencePort {
   private readonly orders: Order[];
   private readonly orderItems: OrderItem[];
   private readonly entitlements: Entitlement[];
+  private readonly budgetItems: BudgetItem[];
 
   constructor(seed: MemorySeed = {}) {
     this.products = (seed.products ?? SEED_PRODUCTS).map((item) =>
@@ -233,6 +238,9 @@ export class MemoryPersistence implements PersistencePort {
       structuredClone(item)
     );
     this.entitlements = (seed.entitlements ?? []).map((item) =>
+      structuredClone(item)
+    );
+    this.budgetItems = (seed.budgetItems ?? []).map((item) =>
       structuredClone(item)
     );
   }
@@ -671,6 +679,71 @@ export class MemoryPersistence implements PersistencePort {
     };
     this.entitlements.push(created);
     return structuredClone(created);
+  }
+
+  async listBudgetItemsByUser(userId: string): Promise<BudgetItem[]> {
+    return this.budgetItems
+      .filter((item) => item.userId === userId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async getBudgetItemById(itemId: string): Promise<BudgetItem | null> {
+    const match = this.budgetItems.find((item) => item.id === itemId);
+    return match ? structuredClone(match) : null;
+  }
+
+  async createBudgetItem(input: CreateBudgetItemInput): Promise<BudgetItem> {
+    const nowIso = input.createdAt ?? new Date().toISOString();
+    const created: BudgetItem = {
+      id: globalThis.crypto.randomUUID(),
+      userId: input.userId,
+      category: input.category,
+      itemName: input.itemName,
+      estimatedAmount: input.estimatedAmount,
+      actualAmount: input.actualAmount,
+      status: input.status,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    this.budgetItems.push(created);
+    return structuredClone(created);
+  }
+
+  async updateBudgetItem(
+    itemId: string,
+    patch: UpdateBudgetItemPatch
+  ): Promise<BudgetItem> {
+    const index = this.budgetItems.findIndex((item) => item.id === itemId);
+    if (index < 0) {
+      throw new Error(`BudgetItem '${itemId}' not found`);
+    }
+
+    const current = this.budgetItems[index]!;
+    const updated: BudgetItem = {
+      ...current,
+      ...(patch.category !== undefined ? { category: patch.category } : {}),
+      ...(patch.itemName !== undefined ? { itemName: patch.itemName } : {}),
+      ...(patch.estimatedAmount !== undefined
+        ? { estimatedAmount: patch.estimatedAmount }
+        : {}),
+      ...(patch.actualAmount !== undefined
+        ? { actualAmount: patch.actualAmount }
+        : {}),
+      ...(patch.status !== undefined ? { status: patch.status } : {}),
+      updatedAt: patch.updatedAt ?? new Date().toISOString(),
+    };
+    this.budgetItems[index] = updated;
+    return structuredClone(updated);
+  }
+
+  async deleteBudgetItem(itemId: string): Promise<boolean> {
+    const index = this.budgetItems.findIndex((item) => item.id === itemId);
+    if (index < 0) {
+      return false;
+    }
+    this.budgetItems.splice(index, 1);
+    return true;
   }
 }
 
