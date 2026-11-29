@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import PlatformHomePage from "@/app/page";
@@ -6,26 +6,46 @@ import { Dialog } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-describe("Core Platform walking skeleton", () => {
-  it("renders seeded MVP templates metadata from getAdansApp()", async () => {
+describe("Core Platform shell & UI primitives", () => {
+  it("renders seeded MVP templates metadata from getAdansApp() and opens preview modal", async () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
-    expect(screen.getByText("Modern Minimal")).toBeInTheDocument();
-    expect(screen.getByText(/Rp99\.000/)).toBeInTheDocument();
-    expect(screen.getByText("Classic Paper")).toBeInTheDocument();
-    expect(screen.getByText(/Rp129\.000/)).toBeInTheDocument();
-    expect(screen.getByText("Floral Garden")).toBeInTheDocument();
-    expect(screen.getByText(/Rp119\.000/)).toBeInTheDocument();
-
-    const previewLinks = screen.getAllByRole("link", {
-      name: /Buka Live Preview/i,
+    const catalogRegion = screen.getByRole("region", {
+      name: /Katalog Template Kurasi/i,
     });
-    expect(previewLinks.map((link) => link.getAttribute("href"))).toEqual([
-      "http://localhost:3001/preview/modern-minimal",
-      "http://localhost:3001/preview/classic-paper",
-      "http://localhost:3001/preview/floral-garden",
-    ]);
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByText(/Rp99\.000/)
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Classic Paper" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByText(/Rp129\.000/)
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Floral Garden" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByText(/Rp119\.000/)
+    ).toBeInTheDocument();
+
+    const modernCard = within(catalogRegion)
+      .getByRole("heading", { name: "Modern Minimal" })
+      .closest("article");
+    expect(modernCard).not.toBeNull();
+
+    fireEvent.click(
+      within(modernCard!).getByRole("button", { name: /Live Preview/i })
+    );
+
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByTitle(/Live Preview Modern Minimal/i)
+    ).toHaveAttribute("src", "http://localhost:3001/preview/modern-minimal");
   });
 
   it("provides accessible Switch, Tabs, and Dialog primitives", () => {
