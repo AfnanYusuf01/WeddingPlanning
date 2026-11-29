@@ -1,5 +1,7 @@
 import {
   normalizeSlug,
+  type BudgetItem,
+  type BudgetPaymentStatus,
   type CheckoutContext,
   type DeviceType,
   type Entitlement,
@@ -151,6 +153,25 @@ export interface CreateEntitlementInput {
   unlockedAt?: string;
 }
 
+export interface CreateBudgetItemInput {
+  userId: string;
+  category: string;
+  itemName: string;
+  estimatedAmount: number;
+  actualAmount: number;
+  status: BudgetPaymentStatus;
+  createdAt?: string;
+}
+
+export interface UpdateBudgetItemPatch {
+  category?: string;
+  itemName?: string;
+  estimatedAmount?: number;
+  actualAmount?: number;
+  status?: BudgetPaymentStatus;
+  updatedAt?: string;
+}
+
 export interface PersistencePort {
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | null>;
@@ -195,6 +216,14 @@ export interface PersistencePort {
   ): Promise<Order>;
   listEntitlementsByUser(userId: string): Promise<Entitlement[]>;
   createEntitlement(input: CreateEntitlementInput): Promise<Entitlement>;
+  listBudgetItemsByUser(userId: string): Promise<BudgetItem[]>;
+  getBudgetItemById(itemId: string): Promise<BudgetItem | null>;
+  createBudgetItem(input: CreateBudgetItemInput): Promise<BudgetItem>;
+  updateBudgetItem(
+    itemId: string,
+    patch: UpdateBudgetItemPatch
+  ): Promise<BudgetItem>;
+  deleteBudgetItem(itemId: string): Promise<boolean>;
 }
 
 export interface CreateSnapTransactionInput {

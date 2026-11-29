@@ -1,5 +1,6 @@
 import type { Database, TypedSupabaseClient } from "@adans/database";
 import type {
+  BudgetItem,
   Entitlement,
   Guest,
   Invitation,
@@ -13,6 +14,7 @@ import type {
 } from "@adans/shared";
 import {
   allocateUniqueGuestSlug,
+  type CreateBudgetItemInput,
   type CreateDraftInvitationInput,
   type CreateEntitlementInput,
   type CreateGuestItemInput,
@@ -22,6 +24,7 @@ import {
   type PersistencePort,
   type ProductFilter,
   type RecordVisitInput,
+  type UpdateBudgetItemPatch,
   type UpdateInvitationPatch,
   type UpdateOrderStatusPatch,
   type UpsertProfileInput,
@@ -38,6 +41,8 @@ type OrderRow = Database["public"]["Tables"]["orders"]["Row"];
 type OrderUpdate = Database["public"]["Tables"]["orders"]["Update"];
 type OrderItemRow = Database["public"]["Tables"]["order_items"]["Row"];
 type EntitlementRow = Database["public"]["Tables"]["entitlements"]["Row"];
+type BudgetItemRow = Database["public"]["Tables"]["budget_items"]["Row"];
+type BudgetItemUpdate = Database["public"]["Tables"]["budget_items"]["Update"];
 
 function mapProfileRow(row: ProfileRow): Profile {
   return {
@@ -164,6 +169,20 @@ function mapEntitlementRow(row: EntitlementRow): Entitlement {
     orderId: row.order_id,
     status: row.status,
     unlockedAt: row.unlocked_at,
+  };
+}
+
+function mapBudgetItemRow(row: BudgetItemRow): BudgetItem {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    category: row.category,
+    itemName: row.item_name,
+    estimatedAmount: row.estimated_amount,
+    actualAmount: row.actual_amount,
+    status: row.status,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
   };
 }
 
@@ -819,6 +838,111 @@ export class SupabasePersistence implements PersistencePort {
     }
 
     return mapEntitlementRow(data);
+  }
+
+  async listBudgetItemsByUser(userId: string): Promise<BudgetItem[]> {
+    const { data, error } = await this.client
+      .from("budget_items")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      throw new Error(
+        `Failed to list budget items for user '${userId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapBudgetItemRow);
+  }
+
+  async getBudgetItemById(itemId: string): Promise<BudgetItem | null> {
+    const { data, error } = await this.client
+      .from("budget_items")
+      .select("*")
+      .eq("id", itemId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(
+        `Failed to load budget item '${itemId}': ${error.message}`
+      );
+    }
+
+    return data ? mapBudgetItemRow(data) : null;
+  }
+
+  async createBudgetItem(input: CreateBudgetItemInput): Promise<BudgetItem> {
+    const { data, error } = await this.client
+      .from("budget_items")
+      .insert({
+        user_id: input.userId,
+        category: input.category,
+        item_name: input.itemName,
+        estimated_amount: input.estimatedAmount,
+        actual_amount: input.actualAmount,
+        status: input.status,
+        ...(input.createdAt
+          ? { created_at: input.createdAt, updated_at: input.createdAt }
+          : {}),
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to create budget item: ${error.message}`);
+    }
+
+    return mapBudgetItemRow(data);
+  }
+
+  async updateBudgetItem(
+    itemId: string,
+    patch: UpdateBudgetItemPatch
+  ): Promise<BudgetItem> {
+    const updatePayload: BudgetItemUpdate = {
+      ...(patch.category !== undefined ? { category: patch.category } : {}),
+      ...(patch.itemName !== undefined ? { item_name: patch.itemName } : {}),
+      ...(patch.estimatedAmount !== undefined
+        ? { estimated_amount: patch.estimatedAmount }
+        : {}),
+      ...(patch.actualAmount !== undefined
+        ? { actual_amount: patch.actualAmount }
+        : {}),
+      ...(patch.status !== undefined ? { status: patch.status } : {}),
+      ...(patch.updatedAt !== undefined ? { updated_at: patch.updatedAt } : {}),
+    };
+
+    const { data, error } = await this.client
+      .from("budget_items")
+      .update(updatePayload)
+      .eq("id", itemId)
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(
+        `Failed to update budget item '${itemId}': ${error.message}`
+      );
+    }
+
+    return mapBudgetItemRow(data);
+  }
+
+  async deleteBudgetItem(itemId: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from("budget_items")
+      .delete()
+      .eq("id", itemId)
+      .select("id");
+
+    if (error) {
+      throw new Error(
+        `Failed to delete budget item '${itemId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).length > 0;
   }
 }
 
