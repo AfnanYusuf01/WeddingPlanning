@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import PlatformHomePage from "@/app/page";
@@ -6,21 +6,29 @@ import { Dialog } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-describe("Core Platform walking skeleton", () => {
-  it("renders seeded modern-minimal template metadata from getAdansApp()", async () => {
+describe("Core Platform shell & UI primitives", () => {
+  it("renders seeded modern-minimal template metadata from getAdansApp() and opens preview modal", async () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
-    expect(screen.getByText("Modern Minimal")).toBeInTheDocument();
-    expect(screen.getByText(/Rp99\.000/)).toBeInTheDocument();
-
-    const previewLink = screen.getByRole("link", {
-      name: /Buka Live Preview/i,
+    const catalogRegion = screen.getByRole("region", {
+      name: /Katalog Template Kurasi/i,
     });
-    expect(previewLink).toHaveAttribute(
-      "href",
-      "http://localhost:3001/preview/modern-minimal"
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).getByText(/Rp99\.000/)
+    ).toBeInTheDocument();
+
+    fireEvent.click(
+      within(catalogRegion).getByRole("button", { name: /Live Preview/i })
     );
+
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByTitle(/Live Preview Modern Minimal/i)
+    ).toHaveAttribute("src", "http://localhost:3001/preview/modern-minimal");
   });
 
   it("provides accessible Switch, Tabs, and Dialog primitives", () => {

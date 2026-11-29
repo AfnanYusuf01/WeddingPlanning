@@ -1,0 +1,232 @@
+import type { Product, SubdomainInvalidReason } from "@adans/shared";
+
+export type TemplateCategoryKey = "all" | "minimalist" | "vintage" | "botanical";
+
+export interface AddonOption {
+  slug: string;
+  name: string;
+  description: string;
+  price: number;
+  badgeLabel: string;
+}
+
+export interface FaqEntry {
+  id: string;
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+}
+
+export interface TemplateVisualPreset {
+  badge: string;
+  backdropClass: string;
+  phoneClass: string;
+  kickerText: string;
+  kickerClass: string;
+  couplePreview: string;
+  coupleClass: string;
+  dateLine: string;
+  dateClass: string;
+  ctaLabel: string;
+  ctaClass: string;
+  accentSeal?: string;
+}
+
+export const DEFAULT_ADDON_OPTIONS: readonly AddonOption[] = [
+  {
+    slug: "wedding-budget-planner",
+    name: "Wedding Budget Planner (Web + CSV)",
+    description:
+      "Tabel estimasi vs aktual, status DP/Lunas langsung di dasbor.",
+    price: 49000,
+    badgeLabel: "+Rp49rb",
+  },
+  {
+    slug: "remove_watermark",
+    name: "Hapus Watermark Platform",
+    description: "Tampilan footer bersih 100% atas nama mempelai.",
+    price: 35000,
+    badgeLabel: "+Rp35rb",
+  },
+  {
+    slug: "jasa-terima-beres",
+    name: "Jasa Terima Beres",
+    description:
+      "Tim admin bantu input foto, jadwal, dan setup daftar tamu.",
+    price: 99000,
+    badgeLabel: "+Rp99rb",
+  },
+];
+
+export const TEMPLATE_FILTER_CHIPS: ReadonlyArray<{
+  key: TemplateCategoryKey;
+  label: string;
+}> = [
+  { key: "all", label: "Semua" },
+  { key: "minimalist", label: "Minimalis" },
+  { key: "vintage", label: "Vintage" },
+  { key: "botanical", label: "Botanical" },
+];
+
+export const TEMPLATE_VISUAL_PRESETS: Record<string, TemplateVisualPreset> = {
+  "modern-minimal": {
+    badge: "Minimalis Editorial",
+    backdropClass: "bg-gradient-to-br from-[#F3F4F6] to-[#E5E7EB]",
+    phoneClass: "bg-white text-[#18181B] border-[#E4E4E7]",
+    kickerText: "Save The Date",
+    kickerClass: "text-[#52525B]",
+    couplePreview: "Raka & Nadia",
+    coupleClass: "font-serif text-[21px] font-bold leading-tight",
+    dateLine: "20 . 12 . 2026",
+    dateClass: "text-[#52525B]",
+    ctaLabel: "Buka Undangan",
+    ctaClass: "border border-[#D4D4D8] text-[#18181B]",
+  },
+  "classic-paper": {
+    badge: "Vintage Wax-Seal",
+    backdropClass: "bg-gradient-to-br from-[#F4ECE0] to-[#E7D8C3]",
+    phoneClass: "bg-[#FAF5EC] text-[#4A3728] border-[#D9C5AA]",
+    kickerText: "The Wedding",
+    kickerClass: "text-[#7A5734]",
+    couplePreview: "Dimas & Tari",
+    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
+    dateLine: "26 . 12 . 2026",
+    dateClass: "text-[#6D5239]",
+    ctaLabel: "Buka Amplop",
+    ctaClass: "bg-[#5C4028] text-[#FAF5EC]",
+    accentSeal: "DT",
+  },
+  "floral-garden": {
+    badge: "Romantic Botanical",
+    backdropClass: "bg-gradient-to-br from-[#E2EDE6] to-[#CFE2D7]",
+    phoneClass: "bg-[#F7FAF8] text-[#1E3A2F] border-[#BBD4C6]",
+    kickerText: "Walimatul Ursy",
+    kickerClass: "text-[#2D5A47]",
+    couplePreview: "Ilham & Aulia",
+    coupleClass: "font-script text-[24px] text-[#2D5A47] leading-tight",
+    dateLine: "Sage Garden Edition",
+    dateClass: "text-[#2D5A47]",
+    ctaLabel: "Lihat Undangan",
+    ctaClass: "bg-[#2D5A47] text-white",
+  },
+};
+
+export const FAQ_ENTRIES: readonly FaqEntry[] = [
+  {
+    id: "validity",
+    question:
+      "Berapa lama masa aktif undangan dan bagaimana jika acara ditunda?",
+    answer:
+      "Masa aktif default adalah 1 tahun sejak pembayaran lunas. Jika membutuhkan durasi lebih lama untuk arsip kenangan atau perubahan jadwal, Anda bisa membeli add-on Perpanjang +1 Tahun dari dasbor.",
+    defaultOpen: true,
+  },
+  {
+    id: "no-photos",
+    question: "Apakah undangan bisa dibuat tanpa foto prewedding?",
+    answer:
+      "Bisa. Melalui pengaturan Section Toggle, Anda cukup mematikan tab Galeri atau menggunakan tipografi ilustrasi bawaan template.",
+  },
+  {
+    id: "whatsapp-links",
+    question: "Bagaimana cara kerja link nama tamu WhatsApp?",
+    answer:
+      "Masukkan daftar tamu secara satuan atau bulk paste di dasbor. Sistem otomatis membuat link unik ?to=nama-tamu dan tombol 'Kirim via WhatsApp' dengan pesan yang dapat disesuaikan.",
+  },
+  {
+    id: "draft-first",
+    question: "Apakah saya bisa mengisi data dan mencoba preview sebelum membayar?",
+    answer:
+      "Tentu. Anda dapat membuat draft Invitation gratis, mengisi detail mempelai, jadwal acara, dan melihat Private Preview terlebih dahulu sebelum memilih Subdomain dan checkout via Midtrans.",
+  },
+];
+
+export function resolveTemplateCategory(
+  product: Product
+): Exclude<TemplateCategoryKey, "all"> {
+  const raw =
+    typeof product.metadata.category === "string"
+      ? product.metadata.category.toLowerCase()
+      : "";
+
+  if (raw.includes("vintage") || product.slug.includes("classic")) {
+    return "vintage";
+  }
+  if (
+    raw.includes("botanical") ||
+    raw.includes("floral") ||
+    product.slug.includes("floral")
+  ) {
+    return "botanical";
+  }
+  return "minimalist";
+}
+
+export function resolveTemplateVisual(product: Product): TemplateVisualPreset {
+  const preset = TEMPLATE_VISUAL_PRESETS[product.slug];
+  if (preset) {
+    return preset;
+  }
+
+  const category = resolveTemplateCategory(product);
+  if (category === "vintage") {
+    return TEMPLATE_VISUAL_PRESETS["classic-paper"];
+  }
+  if (category === "botanical") {
+    return TEMPLATE_VISUAL_PRESETS["floral-garden"];
+  }
+  return {
+    ...TEMPLATE_VISUAL_PRESETS["modern-minimal"],
+    badge:
+      typeof product.metadata.tagline === "string"
+        ? product.metadata.tagline
+        : "Template Kurasi",
+    couplePreview: product.name,
+  };
+}
+
+export function resolveCatalogAddons(publicProducts: Product[]): AddonOption[] {
+  const bySlug = new Map(publicProducts.map((product) => [product.slug, product]));
+
+  return DEFAULT_ADDON_OPTIONS.map((fallback) => {
+    const product = bySlug.get(fallback.slug);
+    if (!product) {
+      return fallback;
+    }
+
+    const shortPrice =
+      product.price >= 1000 && product.price % 1000 === 0
+        ? `+Rp${product.price / 1000}rb`
+        : `+Rp${product.price.toLocaleString("id-ID")}`;
+
+    return {
+      slug: product.slug,
+      name: product.name,
+      description: product.description ?? fallback.description,
+      price: product.price,
+      badgeLabel: shortPrice,
+    };
+  });
+}
+
+export function getSubdomainStatusLabel(
+  reason: SubdomainInvalidReason | "available" | "checking" | "error"
+): { label: string; tone: "sage" | "destructive" | "neutral" } {
+  switch (reason) {
+    case "available":
+      return { label: "Tersedia", tone: "sage" };
+    case "too_short":
+      return { label: "Min. 3 karakter", tone: "destructive" };
+    case "too_long":
+      return { label: "Maks. 63 karakter", tone: "destructive" };
+    case "invalid_format":
+      return { label: "Format tidak valid", tone: "destructive" };
+    case "reserved":
+      return { label: "Direservasi", tone: "destructive" };
+    case "taken":
+      return { label: "Sudah dipakai", tone: "destructive" };
+    case "checking":
+      return { label: "Memeriksa...", tone: "neutral" };
+    case "error":
+      return { label: "Gagal memeriksa", tone: "destructive" };
+  }
+}
