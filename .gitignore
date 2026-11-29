@@ -1,6 +1,12 @@
 node_modules/
-.env
-.env.local
+.next/
+.turbo/
 dist/
 build/
+coverage/
+*.tsbuildinfo
+.worktrees/
+.env
+.env.*
+!.env.example
 .DS_Store
