@@ -17,6 +17,7 @@ import {
   type CreateEntitlementInput,
   type CreateGuestItemInput,
   type CreateOrderWithItemsInput,
+  type CreateProductInput,
   type CreateRsvpInput,
   type ListRsvpsOptions,
   type PersistencePort,
@@ -24,11 +25,13 @@ import {
   type RecordVisitInput,
   type UpdateInvitationPatch,
   type UpdateOrderStatusPatch,
+  type UpdateProductPatch,
   type UpsertProfileInput,
 } from "../ports";
 
 type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
+type ProductUpdate = Database["public"]["Tables"]["products"]["Update"];
 type InvitationRow = Database["public"]["Tables"]["invitations"]["Row"];
 type InvitationUpdate = Database["public"]["Tables"]["invitations"]["Update"];
 type GuestRow = Database["public"]["Tables"]["guests"]["Row"];
@@ -222,6 +225,81 @@ export class SupabasePersistence implements PersistencePort {
     return data ? mapProductRow(data) : null;
   }
 
+  async createProduct(input: CreateProductInput): Promise<Product> {
+    const { data, error } = await this.client
+      .from("products")
+      .insert({
+        slug: input.slug.trim().toLowerCase(),
+        type: input.type,
+        name: input.name,
+        description: input.description ?? null,
+        price: input.price,
+        thumbnail_url: input.thumbnailUrl ?? null,
+        is_public: input.isPublic ?? true,
+        is_active: input.isActive ?? true,
+        metadata: input.metadata ?? {},
+        ...(input.createdAt ? { created_at: input.createdAt } : {}),
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      const err = new Error(
+        `Failed to create product '${input.slug}': ${error.message}`
+      ) as Error & { code?: string };
+      if (error.code === "23505") {
+        err.code = "PRODUCT_SLUG_CONFLICT";
+      } else if (error.code) {
+        err.code = error.code;
+      }
+      throw err;
+    }
+
+    return mapProductRow(data);
+  }
+
+  async updateProduct(id: string, patch: UpdateProductPatch): Promise<Product> {
+    const updatePayload: ProductUpdate = {
+      ...(patch.slug !== undefined
+        ? { slug: patch.slug.trim().toLowerCase() }
+        : {}),
+      ...(patch.type !== undefined ? { type: patch.type } : {}),
+      ...(patch.name !== undefined ? { name: patch.name } : {}),
+      ...(patch.description !== undefined
+        ? { description: patch.description }
+        : {}),
+      ...(patch.price !== undefined ? { price: patch.price } : {}),
+      ...(patch.thumbnailUrl !== undefined
+        ? { thumbnail_url: patch.thumbnailUrl }
+        : {}),
+      ...(patch.isPublic !== undefined ? { is_public: patch.isPublic } : {}),
+      ...(patch.isActive !== undefined ? { is_active: patch.isActive } : {}),
+      ...(patch.metadata !== undefined ? { metadata: patch.metadata } : {}),
+      ...(patch.updatedAt !== undefined ? { updated_at: patch.updatedAt } : {}),
+    };
+
+    const { data, error } = await this.client
+      .from("products")
+      .update(updatePayload)
+      .eq("id", id)
+      .select("*")
+      .single();
+
+    if (error) {
+      const err = new Error(
+        `Failed to update product '${id}': ${error.message}`
+      ) as Error & { code?: string };
+      if (error.code === "23505") {
+        err.code = "PRODUCT_SLUG_CONFLICT";
+      } else if (error.code) {
+        err.code = error.code;
+      }
+      throw err;
+    }
+
+    return mapProductRow(data);
+  }
+
   async findInvitationBySubdomain(
     subdomain: string
   ): Promise<Invitation | null> {
@@ -253,6 +331,19 @@ export class SupabasePersistence implements PersistencePort {
     }
 
     return data ? mapProfileRow(data) : null;
+  }
+
+  async listAllProfiles(): Promise<Profile[]> {
+    const { data, error } = await this.client
+      .from("profiles")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(`Failed to list all profiles: ${error.message}`);
+    }
+
+    return (data ?? []).map(mapProfileRow);
   }
 
   async upsertProfile(input: UpsertProfileInput): Promise<Profile> {
@@ -324,6 +415,19 @@ export class SupabasePersistence implements PersistencePort {
       throw new Error(
         `Failed to list invitations for user '${userId}': ${error.message}`
       );
+    }
+
+    return (data ?? []).map(mapInvitationRow);
+  }
+
+  async listAllInvitations(): Promise<Invitation[]> {
+    const { data, error } = await this.client
+      .from("invitations")
+      .select("*")
+      .order("updated_at", { ascending: false });
+
+    if (error) {
+      throw new Error(`Failed to list all invitations: ${error.message}`);
     }
 
     return (data ?? []).map(mapInvitationRow);
@@ -735,6 +839,19 @@ export class SupabasePersistence implements PersistencePort {
       throw new Error(
         `Failed to list orders for user '${userId}': ${error.message}`
       );
+    }
+
+    return (data ?? []).map(mapOrderRow);
+  }
+
+  async listAllOrders(): Promise<Order[]> {
+    const { data, error } = await this.client
+      .from("orders")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(`Failed to list all orders: ${error.message}`);
     }
 
     return (data ?? []).map(mapOrderRow);

@@ -15,12 +15,14 @@ import {
   type CreateEntitlementInput,
   type CreateGuestItemInput,
   type CreateOrderWithItemsInput,
+  type CreateProductInput,
   type CreateRsvpInput,
   type ListRsvpsOptions,
   type PersistencePort,
   type ProductFilter,
   type RecordVisitInput,
   type UpdateOrderStatusPatch,
+  type UpdateProductPatch,
 } from "../ports";
 
 const SEED_TIMESTAMP = "2026-01-01T00:00:00.000Z";
@@ -270,6 +272,85 @@ export class MemoryPersistence implements PersistencePort {
     return match ? structuredClone(match) : null;
   }
 
+  async createProduct(input: CreateProductInput): Promise<Product> {
+    const normalizedSlug = input.slug.trim().toLowerCase();
+    const conflict = this.products.find(
+      (product) => product.slug.toLowerCase() === normalizedSlug
+    );
+    if (conflict) {
+      const err = new Error(
+        `Product slug '${normalizedSlug}' already exists`
+      ) as Error & { code?: string };
+      err.code = "PRODUCT_SLUG_CONFLICT";
+      throw err;
+    }
+
+    const nowIso = input.createdAt ?? new Date().toISOString();
+    const created: Product = {
+      id: globalThis.crypto.randomUUID(),
+      slug: normalizedSlug,
+      type: input.type,
+      name: input.name,
+      description: input.description ?? null,
+      price: input.price,
+      thumbnailUrl: input.thumbnailUrl ?? null,
+      isPublic: input.isPublic ?? true,
+      isActive: input.isActive ?? true,
+      metadata: structuredClone(input.metadata ?? {}),
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    this.products.push(created);
+    return structuredClone(created);
+  }
+
+  async updateProduct(id: string, patch: UpdateProductPatch): Promise<Product> {
+    const index = this.products.findIndex((product) => product.id === id);
+    if (index < 0) {
+      throw new Error(`Product '${id}' not found`);
+    }
+
+    const current = this.products[index]!;
+    if (patch.slug !== undefined) {
+      const normalizedSlug = patch.slug.trim().toLowerCase();
+      const conflict = this.products.find(
+        (product) =>
+          product.id !== id && product.slug.toLowerCase() === normalizedSlug
+      );
+      if (conflict) {
+        const err = new Error(
+          `Product slug '${normalizedSlug}' already exists`
+        ) as Error & { code?: string };
+        err.code = "PRODUCT_SLUG_CONFLICT";
+        throw err;
+      }
+    }
+
+    const updated: Product = {
+      ...current,
+      ...(patch.slug !== undefined
+        ? { slug: patch.slug.trim().toLowerCase() }
+        : {}),
+      ...(patch.type !== undefined ? { type: patch.type } : {}),
+      ...(patch.name !== undefined ? { name: patch.name } : {}),
+      ...(patch.description !== undefined
+        ? { description: patch.description }
+        : {}),
+      ...(patch.price !== undefined ? { price: patch.price } : {}),
+      ...(patch.thumbnailUrl !== undefined
+        ? { thumbnailUrl: patch.thumbnailUrl }
+        : {}),
+      ...(patch.isPublic !== undefined ? { isPublic: patch.isPublic } : {}),
+      ...(patch.isActive !== undefined ? { isActive: patch.isActive } : {}),
+      ...(patch.metadata !== undefined
+        ? { metadata: structuredClone(patch.metadata) }
+        : {}),
+      updatedAt: patch.updatedAt ?? new Date().toISOString(),
+    };
+    this.products[index] = updated;
+    return structuredClone(updated);
+  }
+
   async findInvitationBySubdomain(
     subdomain: string
   ): Promise<Invitation | null> {
@@ -285,6 +366,13 @@ export class MemoryPersistence implements PersistencePort {
   async getProfileById(userId: string): Promise<Profile | null> {
     const match = this.profiles.find((profile) => profile.id === userId);
     return match ? structuredClone(match) : null;
+  }
+
+  async listAllProfiles(): Promise<Profile[]> {
+    return this.profiles
+      .slice()
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((item) => structuredClone(item));
   }
 
   async upsertProfile(input: UpsertProfileInput): Promise<Profile> {
@@ -333,6 +421,13 @@ export class MemoryPersistence implements PersistencePort {
   async listInvitationsByUser(userId: string): Promise<Invitation[]> {
     return this.invitations
       .filter((invitation) => invitation.userId === userId)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async listAllInvitations(): Promise<Invitation[]> {
+    return this.invitations
+      .slice()
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
       .map((item) => structuredClone(item));
   }
@@ -617,6 +712,13 @@ export class MemoryPersistence implements PersistencePort {
   async listOrdersByUser(userId: string): Promise<Order[]> {
     return this.orders
       .filter((order) => order.userId === userId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async listAllOrders(): Promise<Order[]> {
+    return this.orders
+      .slice()
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .map((item) => structuredClone(item));
   }

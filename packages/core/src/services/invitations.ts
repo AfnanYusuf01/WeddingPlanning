@@ -113,7 +113,7 @@ function assertUsableTemplate(
   return matched;
 }
 
-function normalizeAndValidateDraftPayload(input: UpdateDraftContentInput): {
+export function normalizeAndValidateDraftPayload(input: UpdateDraftContentInput): {
   contentData: InvitationData;
   activeSections: SectionConfig;
 } {

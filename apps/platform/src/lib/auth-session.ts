@@ -186,3 +186,17 @@ export async function requireServerAuthSession(
   }
   return session;
 }
+
+export type AdminPageSessionResult =
+  | { authorized: true; session: AuthSession }
+  | { authorized: false; session: AuthSession };
+
+export async function requireAdminPageSession(
+  nextPath = "/admin"
+): Promise<AdminPageSessionResult> {
+  const session = await requireServerAuthSession(nextPath);
+  if (session.role !== "admin") {
+    return { authorized: false, session };
+  }
+  return { authorized: true, session };
+}
