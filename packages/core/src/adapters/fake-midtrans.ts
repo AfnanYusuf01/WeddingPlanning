@@ -32,6 +32,15 @@ export class FakeMidtransGateway implements PaymentGatewayPort {
   }
 
   verifyWebhookSignature(payload: MidtransWebhookPayload): boolean {
+    if (
+      !payload.order_id ||
+      !payload.status_code ||
+      !payload.gross_amount ||
+      typeof payload.signature_key !== "string"
+    ) {
+      return false;
+    }
+
     const expected = this.signWebhookPayload({
       orderId: payload.order_id,
       statusCode: payload.status_code,

@@ -59,6 +59,11 @@ import {
 } from "@/app/api/invitations/[id]/rsvps/route";
 import { GuestRsvpWorkspace } from "@/components/dashboard/guest-rsvp-workspace";
 import { InvitationEditor } from "@/components/dashboard/invitation-editor";
+import {
+  buildInvitationPublicUrl,
+  resolveInvitationsRootDomain,
+  resolveRootDomain,
+} from "@/lib/utils";
 
 function resetGlobalAdansApp(persistence = new MemoryPersistence()) {
   const g = globalThis as unknown as { __adansDefaultApp?: unknown };
@@ -558,5 +563,35 @@ describe("Core Platform Dashboard Guest, Analytics & RSVP APIs", () => {
     });
 
     vi.unstubAllGlobals();
+  });
+
+  it("aligns resolveInvitationsRootDomain, resolveRootDomain, and buildInvitationPublicUrl across Wave 3 env vars", () => {
+    const prevRoot = process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+    const prevInvRoot = process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+    try {
+      delete process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+      process.env.NEXT_PUBLIC_ROOT_DOMAIN = "nikahcustom.id";
+      expect(resolveInvitationsRootDomain()).toBe("nikahcustom.id");
+      expect(resolveRootDomain()).toBe("nikahcustom.id");
+      expect(buildInvitationPublicUrl("Budi-Ani")).toBe(
+        "https://budi-ani.nikahcustom.id"
+      );
+
+      process.env.NEXT_PUBLIC_ROOT_DOMAIN = "lvh.me:3001";
+      expect(buildInvitationPublicUrl("budi-ani")).toBe(
+        "http://budi-ani.lvh.me:3001"
+      );
+    } finally {
+      if (prevRoot === undefined) {
+        delete process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+      } else {
+        process.env.NEXT_PUBLIC_ROOT_DOMAIN = prevRoot;
+      }
+      if (prevInvRoot === undefined) {
+        delete process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+      } else {
+        process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN = prevInvRoot;
+      }
+    }
   });
 });

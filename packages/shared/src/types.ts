@@ -89,6 +89,9 @@ export interface ProductMetadata {
   internal_route?: string;
   delivery_url?: string | null;
   feature_key?: "remove_watermark" | "extend_1_year";
+  service_key?: string;
+  whatsapp_number?: string;
+  included_slugs?: string[];
   assigned_user_ids?: string[];
   [key: string]: unknown;
 }
@@ -116,8 +119,12 @@ export type OrderStatus =
   | "refunded";
 
 export interface CheckoutContext {
+  invitation_id?: string;
   invitationId?: string;
   subdomain?: string;
+  subdomain_conflict?: boolean;
+  conflict_subdomain?: string;
+  conflict_reason?: string;
   [key: string]: unknown;
 }
 

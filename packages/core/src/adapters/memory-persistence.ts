@@ -1,7 +1,10 @@
 import {
   DEFAULT_SECTIONS,
+  type Entitlement,
   type Guest,
   type Invitation,
+  type Order,
+  type OrderItem,
   type Product,
   type Rsvp,
   type VisitLog,
@@ -9,12 +12,15 @@ import {
 import {
   allocateUniqueGuestSlug,
   type ClockPort,
+  type CreateEntitlementInput,
   type CreateGuestItemInput,
+  type CreateOrderWithItemsInput,
   type CreateRsvpInput,
   type ListRsvpsOptions,
   type PersistencePort,
   type ProductFilter,
   type RecordVisitInput,
+  type UpdateOrderStatusPatch,
 } from "../ports";
 
 const SEED_TIMESTAMP = "2026-01-01T00:00:00.000Z";
@@ -77,6 +83,97 @@ export const SEED_PRODUCTS: Product[] = [
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP,
   },
+  {
+    id: "00000000-0000-4000-8000-000000000101",
+    slug: "wedding-budget-planner",
+    type: "digital_product",
+    name: "Wedding Budget Planner",
+    description:
+      "Tabel interaktif estimasi vs biaya aktual, status pembayaran DP/Lunas per kategori vendor, dan ekspor CSV.",
+    price: 49000,
+    thumbnailUrl: null,
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      internal_route: "/dashboard/addons/budget-planner",
+      delivery_url: null,
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000102",
+    slug: "remove-watermark",
+    type: "feature_upgrade",
+    name: "Hapus Watermark Platform",
+    description:
+      "Tampilan footer undangan bersih 100% atas nama mempelai tanpa atribusi platform.",
+    price: 35000,
+    thumbnailUrl: null,
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      feature_key: "remove_watermark",
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000103",
+    slug: "extend-1-year",
+    type: "feature_upgrade",
+    name: "Perpanjang Masa Aktif +1 Tahun",
+    description:
+      "Tambahkan masa aktif undangan selama 1 tahun penuh dari tanggal kedaluwarsa saat ini.",
+    price: 45000,
+    thumbnailUrl: null,
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      feature_key: "extend_1_year",
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000104",
+    slug: "jasa-terima-beres",
+    type: "service",
+    name: "Jasa Terima Beres",
+    description:
+      "Tim admin membantu input data mempelai, jadwal acara, galeri foto, dan setup daftar tamu via WhatsApp.",
+    price: 99000,
+    thumbnailUrl: null,
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      service_key: "terima_beres",
+      whatsapp_number: "6281234567890",
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000105",
+    slug: "bundle-hemat-nikah",
+    type: "bundle",
+    name: "Bundle Hemat Nikah",
+    description:
+      "Paket hemat berisi Wedding Budget Planner, Hapus Watermark Platform, dan Perpanjang Masa Aktif +1 Tahun.",
+    price: 119000,
+    thumbnailUrl: null,
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      included_slugs: [
+        "wedding-budget-planner",
+        "remove-watermark",
+        "extend-1-year",
+      ],
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
 ];
 
 type Profile = import("@adans/shared").Profile;
@@ -91,6 +188,9 @@ export interface MemorySeed {
   guests?: Guest[];
   rsvps?: Rsvp[];
   visitLogs?: VisitLog[];
+  orders?: Order[];
+  orderItems?: OrderItem[];
+  entitlements?: Entitlement[];
 }
 
 export class SystemClock implements ClockPort {
@@ -107,6 +207,9 @@ export class MemoryPersistence implements PersistencePort {
   private readonly rsvps: Rsvp[];
   private readonly visitLogs: VisitLog[];
   private nextVisitLogId: number;
+  private readonly orders: Order[];
+  private readonly orderItems: OrderItem[];
+  private readonly entitlements: Entitlement[];
 
   constructor(seed: MemorySeed = {}) {
     this.products = (seed.products ?? SEED_PRODUCTS).map((item) =>
@@ -125,6 +228,13 @@ export class MemoryPersistence implements PersistencePort {
     );
     this.nextVisitLogId =
       this.visitLogs.reduce((max, item) => Math.max(max, item.id), 0) + 1;
+    this.orders = (seed.orders ?? []).map((item) => structuredClone(item));
+    this.orderItems = (seed.orderItems ?? []).map((item) =>
+      structuredClone(item)
+    );
+    this.entitlements = (seed.entitlements ?? []).map((item) =>
+      structuredClone(item)
+    );
   }
 
   async listProducts(filter?: ProductFilter): Promise<Product[]> {
@@ -152,6 +262,11 @@ export class MemoryPersistence implements PersistencePort {
 
   async getProductBySlug(slug: string): Promise<Product | null> {
     const match = this.products.find((product) => product.slug === slug);
+    return match ? structuredClone(match) : null;
+  }
+
+  async getProductById(id: string): Promise<Product | null> {
+    const match = this.products.find((product) => product.id === id);
     return match ? structuredClone(match) : null;
   }
 
@@ -262,6 +377,24 @@ export class MemoryPersistence implements PersistencePort {
     }
 
     const current = this.invitations[index]!;
+    if (patch.subdomain !== undefined && patch.subdomain !== null) {
+      const normalized = patch.subdomain.trim().toLowerCase();
+      const conflict = this.invitations.find(
+        (inv) =>
+          inv.id !== id &&
+          inv.status !== "draft" &&
+          inv.subdomain !== null &&
+          inv.subdomain.toLowerCase() === normalized
+      );
+      if (conflict) {
+        const err = new Error(
+          `Subdomain '${normalized}' is already claimed by another invitation`
+        ) as Error & { code?: string };
+        err.code = "SUBDOMAIN_CONFLICT";
+        throw err;
+      }
+    }
+
     const updated: Invitation = {
       ...current,
       ...(patch.productId !== undefined ? { productId: patch.productId } : {}),
@@ -423,6 +556,121 @@ export class MemoryPersistence implements PersistencePort {
     }
     target.isHidden = isHidden;
     return structuredClone(target);
+  }
+
+  async createOrderWithItems(
+    input: CreateOrderWithItemsInput
+  ): Promise<{ order: Order; items: OrderItem[] }> {
+    const duplicate = this.orders.find(
+      (existing) => existing.midtransOrderId === input.order.midtransOrderId
+    );
+    if (duplicate) {
+      throw new Error(
+        `Order with midtransOrderId '${input.order.midtransOrderId}' already exists`
+      );
+    }
+
+    const nowIso = input.order.createdAt ?? new Date().toISOString();
+    const order: Order = {
+      id: globalThis.crypto.randomUUID(),
+      userId: input.order.userId,
+      midtransOrderId: input.order.midtransOrderId,
+      snapToken: input.order.snapToken ?? null,
+      totalAmount: input.order.totalAmount,
+      status: input.order.status ?? "pending",
+      checkoutContext: structuredClone(input.order.checkoutContext ?? {}),
+      paidAt: input.order.paidAt ?? null,
+      createdAt: nowIso,
+    };
+    this.orders.push(order);
+
+    const items: OrderItem[] = input.items.map((item) => ({
+      id: globalThis.crypto.randomUUID(),
+      orderId: order.id,
+      productId: item.productId,
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+      productSnapshot: structuredClone(item.productSnapshot),
+    }));
+    this.orderItems.push(...items);
+
+    return {
+      order: structuredClone(order),
+      items: items.map((item) => structuredClone(item)),
+    };
+  }
+
+  async getOrderByMidtransOrderId(
+    midtransOrderId: string
+  ): Promise<Order | null> {
+    const match = this.orders.find(
+      (order) => order.midtransOrderId === midtransOrderId
+    );
+    return match ? structuredClone(match) : null;
+  }
+
+  async getOrderById(orderId: string): Promise<Order | null> {
+    const match = this.orders.find((order) => order.id === orderId);
+    return match ? structuredClone(match) : null;
+  }
+
+  async listOrdersByUser(userId: string): Promise<Order[]> {
+    return this.orders
+      .filter((order) => order.userId === userId)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async listOrderItems(orderId: string): Promise<OrderItem[]> {
+    return this.orderItems
+      .filter((item) => item.orderId === orderId)
+      .map((item) => structuredClone(item));
+  }
+
+  async updateOrderStatus(
+    orderId: string,
+    patch: UpdateOrderStatusPatch
+  ): Promise<Order> {
+    const index = this.orders.findIndex((order) => order.id === orderId);
+    if (index < 0) {
+      throw new Error(`Order '${orderId}' not found`);
+    }
+
+    const current = this.orders[index]!;
+    const updated: Order = {
+      ...current,
+      ...(patch.status !== undefined ? { status: patch.status } : {}),
+      ...(patch.snapToken !== undefined ? { snapToken: patch.snapToken } : {}),
+      ...(patch.paidAt !== undefined ? { paidAt: patch.paidAt } : {}),
+      ...(patch.checkoutContext !== undefined
+        ? { checkoutContext: structuredClone(patch.checkoutContext) }
+        : {}),
+    };
+    this.orders[index] = updated;
+    return structuredClone(updated);
+  }
+
+  async listEntitlementsByUser(userId: string): Promise<Entitlement[]> {
+    return this.entitlements
+      .filter((entitlement) => entitlement.userId === userId)
+      .sort((a, b) => b.unlockedAt.localeCompare(a.unlockedAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async createEntitlement(
+    input: CreateEntitlementInput
+  ): Promise<Entitlement> {
+    const created: Entitlement = {
+      id: globalThis.crypto.randomUUID(),
+      userId: input.userId,
+      productId: input.productId,
+      invitationId: input.invitationId ?? null,
+      orderId: input.orderId ?? null,
+      status: input.status ?? "active",
+      unlockedAt: input.unlockedAt ?? new Date().toISOString(),
+    };
+    this.entitlements.push(created);
+    return structuredClone(created);
   }
 }
 

@@ -98,6 +98,29 @@ describe("Seam 2: Wildcard Subdomain Resolution, Live Hosting, Visit Tracking & 
       )
     ).toBeNull();
 
+    // Respects NEXT_PUBLIC_ROOT_DOMAIN env var used by Core Platform checkout/utils
+    const prevRoot = process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+    const prevInvRoot = process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+    try {
+      delete process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+      process.env.NEXT_PUBLIC_ROOT_DOMAIN = "nikahcustom.id";
+      expect(extractSubdomainFromHost("budi-ani.nikahcustom.id")).toBe(
+        "budi-ani"
+      );
+      expect(extractSubdomainFromHost("nikahcustom.id")).toBeNull();
+    } finally {
+      if (prevRoot === undefined) {
+        delete process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+      } else {
+        process.env.NEXT_PUBLIC_ROOT_DOMAIN = prevRoot;
+      }
+      if (prevInvRoot === undefined) {
+        delete process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN;
+      } else {
+        process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN = prevInvRoot;
+      }
+    }
+
     // Middleware internal rewrite preserving ?to= query parameter
     const liveReq = new NextRequest(
       "http://budi-ani.localhost:3001/?to=keluarga-bpk-hendra",

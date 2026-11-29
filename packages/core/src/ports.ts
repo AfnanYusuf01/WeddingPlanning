@@ -1,11 +1,17 @@
 import {
   normalizeSlug,
+  type CheckoutContext,
   type DeviceType,
+  type Entitlement,
+  type EntitlementStatus,
   type FeatureFlags,
   type Guest,
   type Invitation,
   type InvitationData,
   type InvitationStatus,
+  type Order,
+  type OrderItem,
+  type OrderStatus,
   type Product,
   type ProductType,
   type Profile,
@@ -108,9 +114,47 @@ export interface CreateRsvpInput {
   createdAt?: string;
 }
 
+export interface CreateOrderItemInput {
+  productId: string;
+  quantity: number;
+  unitPrice: number;
+  productSnapshot: OrderItem["productSnapshot"];
+}
+
+export interface CreateOrderWithItemsInput {
+  order: {
+    userId: string;
+    midtransOrderId: string;
+    snapToken?: string | null;
+    totalAmount: number;
+    status?: OrderStatus;
+    checkoutContext?: CheckoutContext;
+    paidAt?: string | null;
+    createdAt?: string;
+  };
+  items: CreateOrderItemInput[];
+}
+
+export interface UpdateOrderStatusPatch {
+  status?: OrderStatus;
+  snapToken?: string | null;
+  paidAt?: string | null;
+  checkoutContext?: CheckoutContext;
+}
+
+export interface CreateEntitlementInput {
+  userId: string;
+  productId: string;
+  invitationId?: string | null;
+  orderId?: string | null;
+  status?: EntitlementStatus;
+  unlockedAt?: string;
+}
+
 export interface PersistencePort {
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | null>;
+  getProductById(id: string): Promise<Product | null>;
   findInvitationBySubdomain(subdomain: string): Promise<Invitation | null>;
   getProfileById(userId: string): Promise<Profile | null>;
   upsertProfile(profile: UpsertProfileInput): Promise<Profile>;
@@ -138,6 +182,19 @@ export interface PersistencePort {
     rsvpId: string,
     isHidden: boolean
   ): Promise<Rsvp | null>;
+  createOrderWithItems(
+    input: CreateOrderWithItemsInput
+  ): Promise<{ order: Order; items: OrderItem[] }>;
+  getOrderByMidtransOrderId(midtransOrderId: string): Promise<Order | null>;
+  getOrderById(orderId: string): Promise<Order | null>;
+  listOrdersByUser(userId: string): Promise<Order[]>;
+  listOrderItems(orderId: string): Promise<OrderItem[]>;
+  updateOrderStatus(
+    orderId: string,
+    patch: UpdateOrderStatusPatch
+  ): Promise<Order>;
+  listEntitlementsByUser(userId: string): Promise<Entitlement[]>;
+  createEntitlement(input: CreateEntitlementInput): Promise<Entitlement>;
 }
 
 export interface CreateSnapTransactionInput {

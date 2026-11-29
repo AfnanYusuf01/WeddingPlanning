@@ -74,9 +74,10 @@ export function extractSubdomainFromHost(
   const configuredRoot = normalizeRootDomain(
     rootDomain !== undefined
       ? rootDomain
-      : (process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN ??
-          process.env.INVITATIONS_ROOT_DOMAIN ??
-          process.env.ROOT_DOMAIN ??
+      : (process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN?.trim() ||
+          process.env.INVITATIONS_ROOT_DOMAIN?.trim() ||
+          process.env.NEXT_PUBLIC_ROOT_DOMAIN?.trim() ||
+          process.env.ROOT_DOMAIN?.trim() ||
           "adansorganizer.id")
   );
 
