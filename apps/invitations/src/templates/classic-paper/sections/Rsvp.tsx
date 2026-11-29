@@ -1,57 +1,45 @@
 "use client";
 
-import type { RsvpAttendance } from "@adans/shared";
+import type { Rsvp, RsvpAttendance } from "@adans/shared";
 import { Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
 import {
   ATTENDANCE_LABELS,
-  INITIAL_PREVIEW_WISHES,
-  parseRsvpSubmission,
-  type PreviewWish,
+  useInvitationRsvp,
 } from "@/lib/template-helpers";
 
 interface RsvpSectionProps {
   defaultGuestName?: string;
+  invitationId?: string;
+  initialRsvps?: Rsvp[];
   isPreview?: boolean;
 }
 
 export function RsvpSection({
   defaultGuestName,
+  invitationId,
+  initialRsvps,
   isPreview = false,
 }: RsvpSectionProps) {
-  const [guestName, setGuestName] = useState(defaultGuestName ?? "");
-  const [attendance, setAttendance] = useState<RsvpAttendance>("hadir");
-  const [pax, setPax] = useState(1);
-  const [message, setMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [submittedNote, setSubmittedNote] = useState<string | null>(null);
-  const [wishes, setWishes] = useState<PreviewWish[]>(INITIAL_PREVIEW_WISHES);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setErrorMessage(null);
-    setSubmittedNote(null);
-
-    const result = parseRsvpSubmission({
-      guestName,
-      attendance,
-      pax,
-      message,
-    });
-
-    if (!result.success) {
-      setErrorMessage(result.errorMessage);
-      return;
-    }
-
-    setWishes((prev) => [result.wish, ...prev]);
-    setSubmittedNote(
-      isPreview
-        ? "Konfirmasi tercatat dalam mode preview."
-        : "Terima kasih, konfirmasi kehadiran Anda telah tersimpan."
-    );
-    setMessage("");
-  }
+  const {
+    guestName,
+    setGuestName,
+    attendance,
+    setAttendance,
+    pax,
+    setPax,
+    message,
+    setMessage,
+    submitting,
+    errorMessage,
+    submittedNote,
+    wishes,
+    handleSubmit,
+  } = useInvitationRsvp({
+    defaultGuestName,
+    invitationId,
+    initialRsvps,
+    isPreview,
+  });
 
   return (
     <section
@@ -160,33 +148,40 @@ export function RsvpSection({
 
         <button
           type="submit"
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-[#4A3728] bg-[#4A3728] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF5EC] transition-colors hover:bg-[#3A2B1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5A2B] focus-visible:ring-offset-2"
+          disabled={submitting}
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-[#4A3728] bg-[#4A3728] px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF5EC] transition-colors hover:bg-[#3A2B1F] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5A2B] focus-visible:ring-offset-2"
         >
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Kirim Konfirmasi</span>
+          <span>{submitting ? "Mengirim..." : "Kirim Konfirmasi"}</span>
         </button>
       </form>
 
       <div className="mt-8 space-y-3 border-t border-[#D8C7AE] pt-6">
-        {wishes.map((wish) => (
-          <article
-            key={wish.id}
-            className="border border-[#D8C7AE] bg-[#F4ECE0] p-3.5"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-[#4A3728]">
-                {wish.guestName}
+        {wishes.length === 0 ? (
+          <p className="text-center text-xs text-[#624B38]">
+            Belum ada ucapan. Jadilah yang pertama mengirimkan doa.
+          </p>
+        ) : (
+          wishes.map((wish) => (
+            <article
+              key={wish.id}
+              className="border border-[#D8C7AE] bg-[#F4ECE0] p-3.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#4A3728]">
+                  {wish.guestName}
+                </p>
+                <span className="border border-[#C9B292] bg-[#FAF5EC] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#624B38] tabular-nums">
+                  {ATTENDANCE_LABELS[wish.attendance]}
+                  {wish.attendance !== "tidak_hadir" ? ` (${wish.pax})` : ""}
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#624B38]">
+                {wish.message}
               </p>
-              <span className="border border-[#C9B292] bg-[#FAF5EC] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#624B38] tabular-nums">
-                {ATTENDANCE_LABELS[wish.attendance]}
-                {wish.attendance !== "tidak_hadir" ? ` (${wish.pax})` : ""}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#624B38]">
-              {wish.message}
-            </p>
-          </article>
-        ))}
+            </article>
+          ))
+        )}
       </div>
     </section>
   );

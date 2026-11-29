@@ -1,8 +1,10 @@
 import {
   rsvpInputSchema,
   type InvitationTemplateProps,
+  type Rsvp,
   type RsvpAttendance,
 } from "@adans/shared";
+import { useState, type FormEvent } from "react";
 
 export interface CountdownParts {
   days: number;
@@ -113,5 +115,120 @@ export function parseRsvpSubmission(input: {
         parsed.data.message ??
         "Terima kasih telah mengundang kami di hari istimewa ini.",
     },
+  };
+}
+
+export function mapRsvpToDisplayWish(rsvp: Rsvp): PreviewWish {
+  return {
+    id: rsvp.id,
+    guestName: rsvp.guestName,
+    attendance: rsvp.attendance,
+    pax: rsvp.pax,
+    message:
+      rsvp.message?.trim() ||
+      "Terima kasih telah mengundang kami di hari istimewa ini.",
+  };
+}
+
+export function useInvitationRsvp(options: {
+  defaultGuestName?: string;
+  invitationId?: string;
+  initialRsvps?: Rsvp[];
+  isPreview?: boolean;
+}) {
+  const isLivePersisted = !options.isPreview && Boolean(options.invitationId);
+  const [guestName, setGuestName] = useState(options.defaultGuestName ?? "");
+  const [attendance, setAttendance] = useState<RsvpAttendance>("hadir");
+  const [pax, setPax] = useState(1);
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submittedNote, setSubmittedNote] = useState<string | null>(null);
+  const [wishes, setWishes] = useState<PreviewWish[]>(() => {
+    if (!isLivePersisted && options.initialRsvps === undefined) {
+      return INITIAL_PREVIEW_WISHES;
+    }
+    return (options.initialRsvps ?? [])
+      .filter((item) => !item.isHidden)
+      .map(mapRsvpToDisplayWish);
+  });
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMessage(null);
+    setSubmittedNote(null);
+
+    const parsed = parseRsvpSubmission({
+      guestName,
+      attendance,
+      pax,
+      message,
+    });
+
+    if (!parsed.success) {
+      setErrorMessage(parsed.errorMessage);
+      return;
+    }
+
+    if (!isLivePersisted || !options.invitationId) {
+      setWishes((prev) => [parsed.wish, ...prev]);
+      setSubmittedNote("Konfirmasi tercatat dalam mode preview.");
+      setMessage("");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          invitationId: options.invitationId,
+          guestName: parsed.wish.guestName,
+          attendance: parsed.wish.attendance,
+          pax: parsed.wish.pax,
+          message: message.trim() || undefined,
+        }),
+      });
+      const json = (await response.json()) as {
+        rsvp?: Rsvp;
+        error?: string;
+      };
+
+      if (!response.ok || !json.rsvp) {
+        setErrorMessage(
+          json.error ?? "Gagal mengirim konfirmasi kehadiran. Silakan coba lagi."
+        );
+        return;
+      }
+
+      const persistedWish = mapRsvpToDisplayWish(json.rsvp);
+      setWishes((prev) => [
+        persistedWish,
+        ...prev.filter((item) => item.id !== persistedWish.id),
+      ]);
+      setSubmittedNote("Terima kasih, konfirmasi kehadiran Anda telah tersimpan.");
+      setMessage("");
+    } catch {
+      setErrorMessage("Terjadi kesalahan jaringan saat mengirim konfirmasi.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return {
+    guestName,
+    setGuestName,
+    attendance,
+    setAttendance,
+    pax,
+    setPax,
+    message,
+    setMessage,
+    submitting,
+    errorMessage,
+    submittedNote,
+    wishes,
+    handleSubmit,
   };
 }

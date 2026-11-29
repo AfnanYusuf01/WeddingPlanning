@@ -29,6 +29,8 @@ export function ModernMinimalTemplate(props: InvitationTemplateProps) {
     activeSections,
     guestName,
     features,
+    invitationId,
+    initialRsvps,
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
@@ -84,7 +86,12 @@ export function ModernMinimalTemplate(props: InvitationTemplateProps) {
         {activeSections.gifts ? <GiftsSection gifts={data.gifts} /> : null}
 
         {activeSections.rsvp ? (
-          <RsvpSection defaultGuestName={guestName} isPreview={isPreview} />
+          <RsvpSection
+            defaultGuestName={guestName}
+            invitationId={invitationId}
+            initialRsvps={initialRsvps}
+            isPreview={isPreview}
+          />
         ) : null}
 
         <footer className="border-t border-zinc-200 bg-zinc-50 px-6 py-8 text-center">

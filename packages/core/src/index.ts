@@ -12,6 +12,10 @@ import { SupabasePersistence } from "./adapters/supabase-persistence";
 import type { ClockPort, PaymentGatewayPort, PersistencePort } from "./ports";
 import { createCatalogService, type CatalogService } from "./services/catalog";
 import {
+  createGuestRsvpService,
+  type GuestRsvpService,
+} from "./services/guests-rsvp";
+import {
   createInvitationService,
   type InvitationService,
 } from "./services/invitations";
@@ -26,6 +30,7 @@ export * from "./adapters/supabase-persistence";
 export * from "./adapters/fake-midtrans";
 export * from "./adapters/midtrans-gateway";
 export * from "./services/catalog";
+export * from "./services/guests-rsvp";
 export * from "./services/invitations";
 export * from "./services/subdomain";
 export * from "./tokens";
@@ -34,12 +39,14 @@ export interface AdansAppDependencies {
   persistence: PersistencePort;
   payment: PaymentGatewayPort;
   clock?: ClockPort;
+  rsvpRateLimitStore?: Map<string, number[]>;
 }
 
 export interface AdansApp {
   catalog: CatalogService;
   subdomains: SubdomainService;
   invitations: InvitationService;
+  guestsRsvp: GuestRsvpService;
   persistence: PersistencePort;
   payment: PaymentGatewayPort;
   clock: ClockPort;
@@ -55,6 +62,9 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
     catalog: createCatalogService(deps.persistence),
     subdomains: createSubdomainService(deps.persistence),
     invitations: createInvitationService(deps.persistence, clock),
+    guestsRsvp: createGuestRsvpService(deps.persistence, clock, {
+      rateLimitStore: deps.rsvpRateLimitStore,
+    }),
     persistence: deps.persistence,
     payment: deps.payment,
     clock,
@@ -63,6 +73,7 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
 
 const globalForAdans = globalThis as unknown as {
   __adansDefaultApp?: AdansApp;
+  __adansRsvpRateLimitStore?: Map<string, number[]>;
 };
 
 /**
@@ -84,6 +95,10 @@ export function getAdansApp(): AdansApp {
     return globalForAdans.__adansDefaultApp;
   }
 
+  if (!globalForAdans.__adansRsvpRateLimitStore) {
+    globalForAdans.__adansRsvpRateLimitStore = new Map<string, number[]>();
+  }
+
   const persistence: PersistencePort = useSupabase
     ? new SupabasePersistence(createAdminSupabaseClient())
     : new MemoryPersistence();
@@ -99,5 +114,6 @@ export function getAdansApp(): AdansApp {
     persistence,
     payment,
     clock: new SystemClock(),
+    rsvpRateLimitStore: globalForAdans.__adansRsvpRateLimitStore,
   });
 }

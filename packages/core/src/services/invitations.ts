@@ -18,7 +18,9 @@ export type InvitationErrorCode =
   | "FORBIDDEN"
   | "TEMPLATE_UNAVAILABLE"
   | "TEMPLATE_LOCKED"
-  | "VALIDATION_ERROR";
+  | "VALIDATION_ERROR"
+  | "INVITATION_EXPIRED"
+  | "RATE_LIMITED";
 
 export class InvitationDomainError extends Error {
   constructor(
@@ -29,6 +31,29 @@ export class InvitationDomainError extends Error {
     super(message);
     this.name = "InvitationDomainError";
   }
+}
+
+export async function assertOwnedInvitation(
+  persistence: PersistencePort,
+  userId: string,
+  invitationId: string
+): Promise<Invitation> {
+  const invitation = await persistence.getInvitationById(invitationId);
+  if (!invitation) {
+    throw new InvitationDomainError(
+      "NOT_FOUND",
+      "Undangan tidak ditemukan.",
+      404
+    );
+  }
+  if (invitation.userId !== userId) {
+    throw new InvitationDomainError(
+      "FORBIDDEN",
+      "Anda tidak memiliki akses ke undangan ini.",
+      403
+    );
+  }
+  return invitation;
 }
 
 export interface UpdateDraftContentInput {
@@ -151,28 +176,6 @@ export function createInvitationService(
   persistence: PersistencePort,
   clock: ClockPort
 ): InvitationService {
-  async function requireOwnedInvitation(
-    userId: string,
-    invitationId: string
-  ): Promise<Invitation> {
-    const invitation = await persistence.getInvitationById(invitationId);
-    if (!invitation) {
-      throw new InvitationDomainError(
-        "NOT_FOUND",
-        "Undangan tidak ditemukan.",
-        404
-      );
-    }
-    if (invitation.userId !== userId) {
-      throw new InvitationDomainError(
-        "FORBIDDEN",
-        "Anda tidak memiliki akses ke undangan ini.",
-        403
-      );
-    }
-    return invitation;
-  }
-
   return {
     async listAvailableTemplates(userId: string): Promise<Product[]> {
       return persistence.listTemplatesForUser(userId);
@@ -206,7 +209,11 @@ export function createInvitationService(
       invitationId: string,
       newTemplateSlug: string
     ): Promise<Invitation> {
-      const invitation = await requireOwnedInvitation(userId, invitationId);
+      const invitation = await assertOwnedInvitation(
+        persistence,
+        userId,
+        invitationId
+      );
       if (invitation.status !== "draft") {
         throw new InvitationDomainError(
           "TEMPLATE_LOCKED",
@@ -233,7 +240,11 @@ export function createInvitationService(
       invitationId: string,
       input: UpdateDraftContentInput
     ): Promise<Invitation> {
-      const invitation = await requireOwnedInvitation(userId, invitationId);
+      const invitation = await assertOwnedInvitation(
+        persistence,
+        userId,
+        invitationId
+      );
       const validated = normalizeAndValidateDraftPayload(input);
 
       return persistence.updateInvitation(invitation.id, {
@@ -247,7 +258,7 @@ export function createInvitationService(
       userId: string,
       invitationId: string
     ): Promise<Invitation> {
-      return requireOwnedInvitation(userId, invitationId);
+      return assertOwnedInvitation(persistence, userId, invitationId);
     },
   };
 }

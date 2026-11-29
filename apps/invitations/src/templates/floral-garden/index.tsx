@@ -20,6 +20,8 @@ export function FloralGardenTemplate(props: InvitationTemplateProps) {
     activeSections,
     guestName,
     features,
+    invitationId,
+    initialRsvps,
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
@@ -75,7 +77,12 @@ export function FloralGardenTemplate(props: InvitationTemplateProps) {
         {activeSections.gifts ? <GiftsSection gifts={data.gifts} /> : null}
 
         {activeSections.rsvp ? (
-          <RsvpSection defaultGuestName={guestName} isPreview={isPreview} />
+          <RsvpSection
+            defaultGuestName={guestName}
+            invitationId={invitationId}
+            initialRsvps={initialRsvps}
+            isPreview={isPreview}
+          />
         ) : null}
 
         <footer className="relative overflow-hidden border-t border-[#D7E6DC] bg-[#E2EDE6] px-6 py-10 text-center">

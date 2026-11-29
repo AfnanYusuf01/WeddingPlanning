@@ -1,9 +1,21 @@
 import {
   DEFAULT_SECTIONS,
+  type Guest,
   type Invitation,
   type Product,
+  type Rsvp,
+  type VisitLog,
 } from "@adans/shared";
-import type { ClockPort, PersistencePort, ProductFilter } from "../ports";
+import {
+  allocateUniqueGuestSlug,
+  type ClockPort,
+  type CreateGuestItemInput,
+  type CreateRsvpInput,
+  type ListRsvpsOptions,
+  type PersistencePort,
+  type ProductFilter,
+  type RecordVisitInput,
+} from "../ports";
 
 const SEED_TIMESTAMP = "2026-01-01T00:00:00.000Z";
 
@@ -76,6 +88,9 @@ export interface MemorySeed {
   products?: Product[];
   invitations?: Invitation[];
   profiles?: Profile[];
+  guests?: Guest[];
+  rsvps?: Rsvp[];
+  visitLogs?: VisitLog[];
 }
 
 export class SystemClock implements ClockPort {
@@ -88,6 +103,10 @@ export class MemoryPersistence implements PersistencePort {
   private readonly products: Product[];
   private readonly invitations: Invitation[];
   private readonly profiles: Profile[];
+  private readonly guests: Guest[];
+  private readonly rsvps: Rsvp[];
+  private readonly visitLogs: VisitLog[];
+  private nextVisitLogId: number;
 
   constructor(seed: MemorySeed = {}) {
     this.products = (seed.products ?? SEED_PRODUCTS).map((item) =>
@@ -99,6 +118,13 @@ export class MemoryPersistence implements PersistencePort {
     this.profiles = (seed.profiles ?? []).map((item) =>
       structuredClone(item)
     );
+    this.guests = (seed.guests ?? []).map((item) => structuredClone(item));
+    this.rsvps = (seed.rsvps ?? []).map((item) => structuredClone(item));
+    this.visitLogs = (seed.visitLogs ?? []).map((item) =>
+      structuredClone(item)
+    );
+    this.nextVisitLogId =
+      this.visitLogs.reduce((max, item) => Math.max(max, item.id), 0) + 1;
   }
 
   async listProducts(filter?: ProductFilter): Promise<Product[]> {
@@ -258,6 +284,145 @@ export class MemoryPersistence implements PersistencePort {
     };
     this.invitations[index] = updated;
     return structuredClone(updated);
+  }
+
+  async listGuestsByInvitation(invitationId: string): Promise<Guest[]> {
+    return this.guests
+      .filter((guest) => guest.invitationId === invitationId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async findGuestBySlug(
+    invitationId: string,
+    slugName: string
+  ): Promise<Guest | null> {
+    const normalized = slugName.trim().toLowerCase();
+    const match = this.guests.find(
+      (guest) =>
+        guest.invitationId === invitationId &&
+        guest.slugName.toLowerCase() === normalized
+    );
+    return match ? structuredClone(match) : null;
+  }
+
+  async createGuests(
+    invitationId: string,
+    items: CreateGuestItemInput[]
+  ): Promise<Guest[]> {
+    if (items.length === 0) return [];
+
+    const usedSlugs = new Set(
+      this.guests
+        .filter((guest) => guest.invitationId === invitationId)
+        .map((guest) => guest.slugName.toLowerCase())
+    );
+
+    const created: Guest[] = [];
+    for (const item of items) {
+      const slugName = allocateUniqueGuestSlug(item.slugName, usedSlugs);
+      const guest: Guest = {
+        id: globalThis.crypto.randomUUID(),
+        invitationId,
+        name: item.name,
+        slugName,
+        phoneNumber: item.phoneNumber ?? null,
+        visitCount: 0,
+        lastVisitedAt: null,
+        createdAt: item.createdAt ?? new Date().toISOString(),
+      };
+      this.guests.push(guest);
+      created.push(structuredClone(guest));
+    }
+
+    return created;
+  }
+
+  async deleteGuest(invitationId: string, guestId: string): Promise<boolean> {
+    const index = this.guests.findIndex(
+      (guest) => guest.invitationId === invitationId && guest.id === guestId
+    );
+    if (index < 0) {
+      return false;
+    }
+    this.guests.splice(index, 1);
+    return true;
+  }
+
+  async recordVisit(input: RecordVisitInput): Promise<VisitLog> {
+    const log: VisitLog = {
+      id: this.nextVisitLogId++,
+      invitationId: input.invitationId,
+      guestId: input.guestId,
+      visitedAt: input.visitedAt,
+      deviceType: input.deviceType,
+      userAgent: input.userAgent,
+    };
+    this.visitLogs.push(log);
+
+    if (input.guestId) {
+      const guest = this.guests.find(
+        (item) =>
+          item.id === input.guestId && item.invitationId === input.invitationId
+      );
+      if (guest) {
+        guest.visitCount += 1;
+        guest.lastVisitedAt = input.visitedAt;
+      }
+    }
+
+    return structuredClone(log);
+  }
+
+  async listVisitLogsByInvitation(invitationId: string): Promise<VisitLog[]> {
+    return this.visitLogs
+      .filter((log) => log.invitationId === invitationId)
+      .sort((a, b) => b.visitedAt.localeCompare(a.visitedAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async listRsvpsByInvitation(
+    invitationId: string,
+    options: ListRsvpsOptions
+  ): Promise<Rsvp[]> {
+    return this.rsvps
+      .filter(
+        (rsvp) =>
+          rsvp.invitationId === invitationId &&
+          (options.includeHidden || !rsvp.isHidden)
+      )
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map((item) => structuredClone(item));
+  }
+
+  async createRsvp(input: CreateRsvpInput): Promise<Rsvp> {
+    const rsvp: Rsvp = {
+      id: globalThis.crypto.randomUUID(),
+      invitationId: input.invitationId,
+      guestName: input.guestName,
+      attendance: input.attendance,
+      pax: input.pax,
+      message: input.message ?? null,
+      isHidden: input.isHidden ?? false,
+      createdAt: input.createdAt ?? new Date().toISOString(),
+    };
+    this.rsvps.push(rsvp);
+    return structuredClone(rsvp);
+  }
+
+  async setRsvpHidden(
+    invitationId: string,
+    rsvpId: string,
+    isHidden: boolean
+  ): Promise<Rsvp | null> {
+    const target = this.rsvps.find(
+      (item) => item.invitationId === invitationId && item.id === rsvpId
+    );
+    if (!target) {
+      return null;
+    }
+    target.isHidden = isHidden;
+    return structuredClone(target);
   }
 }
 

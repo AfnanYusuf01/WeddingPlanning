@@ -15,6 +15,7 @@ import {
   Rocket,
   Save,
   Smartphone,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -219,6 +220,14 @@ export function InvitationEditor({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Link
+            href={`/dashboard/invitations/${savedInvitation.id}/guests`}
+            className={buttonClasses("outline", "md")}
+          >
+            <Users className="h-4 w-4 text-[#2D5A47]" aria-hidden="true" />
+            <span>Tamu, WA &amp; RSVP</span>
+          </Link>
+
           <Button
             type="button"
             variant="outline"

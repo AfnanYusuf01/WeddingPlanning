@@ -1,17 +1,32 @@
 import type { Database, TypedSupabaseClient } from "@adans/database";
-import type { Invitation, Product, Profile } from "@adans/shared";
 import type {
-  CreateDraftInvitationInput,
-  PersistencePort,
-  ProductFilter,
-  UpdateInvitationPatch,
-  UpsertProfileInput,
+  Guest,
+  Invitation,
+  Product,
+  Profile,
+  Rsvp,
+  VisitLog,
+} from "@adans/shared";
+import {
+  allocateUniqueGuestSlug,
+  type CreateDraftInvitationInput,
+  type CreateGuestItemInput,
+  type CreateRsvpInput,
+  type ListRsvpsOptions,
+  type PersistencePort,
+  type ProductFilter,
+  type RecordVisitInput,
+  type UpdateInvitationPatch,
+  type UpsertProfileInput,
 } from "../ports";
 
 type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 type InvitationRow = Database["public"]["Tables"]["invitations"]["Row"];
 type InvitationUpdate = Database["public"]["Tables"]["invitations"]["Update"];
+type GuestRow = Database["public"]["Tables"]["guests"]["Row"];
+type RsvpRow = Database["public"]["Tables"]["rsvps"]["Row"];
+type VisitLogRow = Database["public"]["Tables"]["visit_logs"]["Row"];
 
 function mapProfileRow(row: ProfileRow): Profile {
   return {
@@ -55,6 +70,43 @@ function mapInvitationRow(row: InvitationRow): Invitation {
     features: row.features,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+  };
+}
+
+function mapGuestRow(row: GuestRow): Guest {
+  return {
+    id: row.id,
+    invitationId: row.invitation_id,
+    name: row.name,
+    slugName: row.slug_name,
+    phoneNumber: row.phone_number,
+    visitCount: row.visit_count,
+    lastVisitedAt: row.last_visited_at,
+    createdAt: row.created_at,
+  };
+}
+
+function mapVisitLogRow(row: VisitLogRow): VisitLog {
+  return {
+    id: row.id,
+    invitationId: row.invitation_id,
+    guestId: row.guest_id,
+    visitedAt: row.visited_at,
+    deviceType: row.device_type,
+    userAgent: row.user_agent,
+  };
+}
+
+function mapRsvpRow(row: RsvpRow): Rsvp {
+  return {
+    id: row.id,
+    invitationId: row.invitation_id,
+    guestName: row.guest_name,
+    attendance: row.attendance,
+    pax: row.pax,
+    message: row.message,
+    isHidden: row.is_hidden,
+    createdAt: row.created_at,
   };
 }
 
@@ -283,6 +335,235 @@ export class SupabasePersistence implements PersistencePort {
     }
 
     return mapInvitationRow(data);
+  }
+
+  async listGuestsByInvitation(invitationId: string): Promise<Guest[]> {
+    const { data, error } = await this.client
+      .from("guests")
+      .select("*")
+      .eq("invitation_id", invitationId)
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      throw new Error(
+        `Failed to list guests for invitation '${invitationId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapGuestRow);
+  }
+
+  async findGuestBySlug(
+    invitationId: string,
+    slugName: string
+  ): Promise<Guest | null> {
+    const normalized = slugName.trim().toLowerCase();
+    const { data, error } = await this.client
+      .from("guests")
+      .select("*")
+      .eq("invitation_id", invitationId)
+      .eq("slug_name", normalized)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(
+        `Failed to find guest '${normalized}' on '${invitationId}': ${error.message}`
+      );
+    }
+
+    return data ? mapGuestRow(data) : null;
+  }
+
+  async createGuests(
+    invitationId: string,
+    items: CreateGuestItemInput[]
+  ): Promise<Guest[]> {
+    if (items.length === 0) return [];
+
+    const { data: existingRows, error: listError } = await this.client
+      .from("guests")
+      .select("slug_name")
+      .eq("invitation_id", invitationId);
+
+    if (listError) {
+      throw new Error(
+        `Failed to inspect existing guests for '${invitationId}': ${listError.message}`
+      );
+    }
+
+    const usedSlugs = new Set(
+      (existingRows ?? []).map((row) => row.slug_name.toLowerCase())
+    );
+
+    const payload = items.map((item) => ({
+      invitation_id: invitationId,
+      name: item.name,
+      slug_name: allocateUniqueGuestSlug(item.slugName, usedSlugs),
+      phone_number: item.phoneNumber ?? null,
+    }));
+
+    const { data, error } = await this.client
+      .from("guests")
+      .insert(payload)
+      .select("*");
+
+    if (error) {
+      throw new Error(
+        `Failed to create guests for '${invitationId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapGuestRow);
+  }
+
+  async deleteGuest(invitationId: string, guestId: string): Promise<boolean> {
+    const { data, error } = await this.client
+      .from("guests")
+      .delete()
+      .eq("invitation_id", invitationId)
+      .eq("id", guestId)
+      .select("id");
+
+    if (error) {
+      throw new Error(
+        `Failed to delete guest '${guestId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).length > 0;
+  }
+
+  async recordVisit(input: RecordVisitInput): Promise<VisitLog> {
+    const { data, error } = await this.client
+      .from("visit_logs")
+      .insert({
+        invitation_id: input.invitationId,
+        guest_id: input.guestId,
+        device_type: input.deviceType,
+        user_agent: input.userAgent,
+        visited_at: input.visitedAt,
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to record visit log: ${error.message}`);
+    }
+
+    if (input.guestId) {
+      // Optimistic compare-and-set retry so concurrent opens increment visit_count reliably
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        const { data: currentGuest, error: loadError } = await this.client
+          .from("guests")
+          .select("visit_count")
+          .eq("id", input.guestId)
+          .eq("invitation_id", input.invitationId)
+          .maybeSingle();
+
+        if (loadError || !currentGuest) {
+          break;
+        }
+
+        const { data: updatedGuest, error: updateError } = await this.client
+          .from("guests")
+          .update({
+            visit_count: currentGuest.visit_count + 1,
+            last_visited_at: input.visitedAt,
+          })
+          .eq("id", input.guestId)
+          .eq("invitation_id", input.invitationId)
+          .eq("visit_count", currentGuest.visit_count)
+          .select("id")
+          .maybeSingle();
+
+        if (!updateError && updatedGuest) {
+          break;
+        }
+      }
+    }
+
+    return mapVisitLogRow(data);
+  }
+
+  async listVisitLogsByInvitation(invitationId: string): Promise<VisitLog[]> {
+    const { data, error } = await this.client
+      .from("visit_logs")
+      .select("*")
+      .eq("invitation_id", invitationId)
+      .order("visited_at", { ascending: false });
+
+    if (error) {
+      throw new Error(
+        `Failed to list visit logs for '${invitationId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapVisitLogRow);
+  }
+
+  async listRsvpsByInvitation(
+    invitationId: string,
+    options: ListRsvpsOptions
+  ): Promise<Rsvp[]> {
+    let query = this.client
+      .from("rsvps")
+      .select("*")
+      .eq("invitation_id", invitationId)
+      .order("created_at", { ascending: false });
+
+    if (!options.includeHidden) {
+      query = query.eq("is_hidden", false);
+    }
+
+    const { data, error } = await query;
+    if (error) {
+      throw new Error(
+        `Failed to list RSVPs for '${invitationId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapRsvpRow);
+  }
+
+  async createRsvp(input: CreateRsvpInput): Promise<Rsvp> {
+    const { data, error } = await this.client
+      .from("rsvps")
+      .insert({
+        invitation_id: input.invitationId,
+        guest_name: input.guestName,
+        attendance: input.attendance,
+        pax: input.pax,
+        message: input.message ?? null,
+        is_hidden: input.isHidden ?? false,
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to create RSVP: ${error.message}`);
+    }
+
+    return mapRsvpRow(data);
+  }
+
+  async setRsvpHidden(
+    invitationId: string,
+    rsvpId: string,
+    isHidden: boolean
+  ): Promise<Rsvp | null> {
+    const { data, error } = await this.client
+      .from("rsvps")
+      .update({ is_hidden: isHidden })
+      .eq("invitation_id", invitationId)
+      .eq("id", rsvpId)
+      .select("*")
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Failed to moderate RSVP '${rsvpId}': ${error.message}`);
+    }
+
+    return data ? mapRsvpRow(data) : null;
   }
 }
 
