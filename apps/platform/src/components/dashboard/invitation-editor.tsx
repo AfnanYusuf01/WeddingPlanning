@@ -291,7 +291,7 @@ export function InvitationEditor({
       <Tabs defaultValue="mempelai">
         <TabsList className="w-full justify-start overflow-x-auto rounded-2xl p-1.5">
           <TabsTrigger value="mempelai">Mempelai</TabsTrigger>
-          <TabsTrigger value="kutipan-tema">Kutipan &amp; Tema</TabsTrigger>
+          <TabsTrigger value="kutipan-tema">Kutipan &amp; Template</TabsTrigger>
           <TabsTrigger value="acara">Acara &amp; Maps</TabsTrigger>
           <TabsTrigger value="galeri">Galeri Foto</TabsTrigger>
           <TabsTrigger value="amplop-musik">Amplop &amp; Musik</TabsTrigger>
@@ -353,8 +353,9 @@ export function InvitationEditor({
             <div className="inline-flex rounded-full border border-[#E7DFD5] bg-[#F4EDE4] p-1">
               <button
                 type="button"
+                aria-pressed={previewViewport === "mobile"}
                 onClick={() => setPreviewViewport("mobile")}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
                   previewViewport === "mobile"
                     ? "bg-white text-[#1C1917] shadow-sm"
                     : "text-[#57534E]"
@@ -365,8 +366,9 @@ export function InvitationEditor({
               </button>
               <button
                 type="button"
+                aria-pressed={previewViewport === "desktop"}
                 onClick={() => setPreviewViewport("desktop")}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
                   previewViewport === "desktop"
                     ? "bg-white text-[#1C1917] shadow-sm"
                     : "text-[#57534E]"

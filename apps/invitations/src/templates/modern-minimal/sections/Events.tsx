@@ -1,6 +1,6 @@
 "use client";
 
-import type { InvitationEvent } from "@adans/shared";
+import { sanitizeHttpUrl, type InvitationEvent } from "@adans/shared";
 import { Calendar, Clock, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -139,17 +139,21 @@ export function EventsSection({ events }: EventsSectionProps) {
               </div>
             </div>
 
-            {event.mapsUrl ? (
-              <a
-                href={event.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 border border-zinc-300 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-              >
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Buka Peta Lokasi</span>
-              </a>
-            ) : null}
+            {(() => {
+              const safeMapsUrl = sanitizeHttpUrl(event.mapsUrl);
+              if (!safeMapsUrl) return null;
+              return (
+                <a
+                  href={safeMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 border border-zinc-300 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-900 transition-colors hover:border-zinc-900 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+                >
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Buka Peta Lokasi</span>
+                </a>
+              );
+            })()}
           </article>
         ))}
       </div>

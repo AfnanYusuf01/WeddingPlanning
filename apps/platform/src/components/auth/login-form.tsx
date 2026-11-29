@@ -277,18 +277,20 @@ export function LoginForm({
                   <span>Masuk dengan Google</span>
                 </Button>
 
-                <div className="relative flex items-center justify-center">
-                  <div className="h-px w-full bg-[#E7DFD5]" aria-hidden="true" />
-                  <span className="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                <div className="flex items-center gap-3">
+                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
+                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
                     Atau Email
                   </span>
+                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
                 </div>
 
                 <div className="flex rounded-full border border-[#E7DFD5] bg-[#F4EDE4] p-1">
                   <button
                     type="button"
+                    aria-pressed={authMode === "magic"}
                     onClick={() => setAuthMode("magic")}
-                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
                       authMode === "magic"
                         ? "bg-white text-[#1C1917] shadow-sm"
                         : "text-[#57534E]"
@@ -298,8 +300,9 @@ export function LoginForm({
                   </button>
                   <button
                     type="button"
+                    aria-pressed={authMode === "password"}
                     onClick={() => setAuthMode("password")}
-                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
                       authMode === "password"
                         ? "bg-white text-[#1C1917] shadow-sm"
                         : "text-[#57534E]"
@@ -420,11 +423,12 @@ export function LoginForm({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
-                <div className="relative flex items-center justify-center">
-                  <div className="h-px w-full bg-[#E7DFD5]" aria-hidden="true" />
-                  <span className="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                <div className="flex items-center gap-3">
+                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
+                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
                     Atau Kustom Akun Demo
                   </span>
+                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
                 </div>
 
                 <form onSubmit={handleDemoFormSubmit} className="space-y-3.5">

@@ -123,6 +123,7 @@ export function AdminConsoleView({
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("150000");
   const [newDescription, setNewDescription] = useState("");
+  const [newThumbnailUrl, setNewThumbnailUrl] = useState("");
   const [newDeliveryUrl, setNewDeliveryUrl] = useState("");
   const [newIsPublic, setNewIsPublic] = useState(true);
   const [creatingProduct, setCreatingProduct] = useState(false);
@@ -200,6 +201,7 @@ export function AdminConsoleView({
           name: newName.trim(),
           description: newDescription.trim() || null,
           price: Math.round(Number(newPrice || "0")),
+          thumbnailUrl: newThumbnailUrl.trim() || null,
           isPublic: newIsPublic,
           isActive: true,
           metadata,
@@ -224,6 +226,7 @@ export function AdminConsoleView({
       setNewSlug("");
       setNewName("");
       setNewDescription("");
+      setNewThumbnailUrl("");
       setNewDeliveryUrl("");
       setFeedback({
         type: "success",
@@ -629,7 +632,22 @@ export function AdminConsoleView({
                       id="prod-desc"
                       value={newDescription}
                       onChange={(e) => setNewDescription(e.target.value)}
-                      placeholder="Deskripsi produk atau tema..."
+                      placeholder="Deskripsi produk atau template..."
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="prod-thumbnail-url"
+                      className="block text-xs font-semibold text-[#1C1917]"
+                    >
+                      Thumbnail URL (Opsional)
+                    </label>
+                    <Input
+                      id="prod-thumbnail-url"
+                      value={newThumbnailUrl}
+                      onChange={(e) => setNewThumbnailUrl(e.target.value)}
+                      placeholder="https://cdn.example.com/template-thumb.webp"
                     />
                   </div>
 
@@ -653,7 +671,7 @@ export function AdminConsoleView({
                       type="checkbox"
                       checked={newIsPublic}
                       onChange={(e) => setNewIsPublic(e.target.checked)}
-                      className="h-4 w-4 accent-[#BE185D]"
+                      className="h-4 w-4 accent-[#BE185D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1"
                     />
                     <span>Tampilkan di katalog publik (is_public)</span>
                   </label>

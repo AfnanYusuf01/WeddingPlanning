@@ -127,7 +127,7 @@ export function createDraftPreviewToken(
   const ttlSeconds = input.ttlSeconds ?? DEFAULT_PREVIEW_TTL_SECONDS;
   const signingSecret = resolveSigningSecret(
     secret,
-    ["DRAFT_PREVIEW_SECRET", "SUPABASE_SERVICE_ROLE_KEY"],
+    ["DRAFT_PREVIEW_SECRET"],
     DEFAULT_DEV_PREVIEW_SECRET
   );
 
@@ -147,7 +147,7 @@ export function verifyDraftPreviewToken(
 ): DraftPreviewTokenPayload | null {
   const signingSecret = resolveSigningSecret(
     options.secret,
-    ["DRAFT_PREVIEW_SECRET", "SUPABASE_SERVICE_ROLE_KEY"],
+    ["DRAFT_PREVIEW_SECRET"],
     DEFAULT_DEV_PREVIEW_SECRET
   );
   const nowMs = options.nowMs ?? Date.now();

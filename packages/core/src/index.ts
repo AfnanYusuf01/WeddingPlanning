@@ -88,6 +88,7 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
 
 const globalForAdans = globalThis as unknown as {
   __adansDefaultApp?: AdansApp;
+  __adansConfiguredApps?: Map<string, AdansApp>;
   __adansRsvpRateLimitStore?: Map<string, number[]>;
 };
 
@@ -114,6 +115,16 @@ export function getAdansApp(): AdansApp {
     globalForAdans.__adansRsvpRateLimitStore = new Map<string, number[]>();
   }
 
+  if (!globalForAdans.__adansConfiguredApps) {
+    globalForAdans.__adansConfiguredApps = new Map<string, AdansApp>();
+  }
+
+  const cacheKey = `${useSupabase ? "sb" : "mem"}:${midtransKey ?? "fake"}:${process.env.MIDTRANS_IS_PRODUCTION ?? "false"}`;
+  const cached = globalForAdans.__adansConfiguredApps.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
   const persistence: PersistencePort = useSupabase
     ? new SupabasePersistence(createAdminSupabaseClient())
     : new MemoryPersistence();
@@ -125,10 +136,12 @@ export function getAdansApp(): AdansApp {
       })
     : new FakeMidtransGateway();
 
-  return createAdansApp({
+  const app = createAdansApp({
     persistence,
     payment,
     clock: new SystemClock(),
     rsvpRateLimitStore: globalForAdans.__adansRsvpRateLimitStore,
   });
+  globalForAdans.__adansConfiguredApps.set(cacheKey, app);
+  return app;
 }

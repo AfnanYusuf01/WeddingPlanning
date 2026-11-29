@@ -80,6 +80,21 @@ export const invitationPartySchema = z.object({
   photoUrl: z.string().trim().optional(),
 });
 
+export function sanitizeHttpUrl(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 export const invitationEventSchema = z.object({
   id: z.string().trim().min(1),
   title: z.string().trim().min(1, "Judul acara wajib diisi"),
@@ -88,7 +103,14 @@ export const invitationEventSchema = z.object({
   endTime: z.string().trim().optional(),
   venueName: z.string().trim().min(1, "Nama lokasi wajib diisi"),
   address: z.string().trim().min(1, "Alamat lokasi wajib diisi"),
-  mapsUrl: z.string().trim().optional(),
+  mapsUrl: z
+    .string()
+    .trim()
+    .optional()
+    .refine(
+      (val) => !val || sanitizeHttpUrl(val) !== null,
+      "URL Google Maps harus diawali http:// atau https://"
+    ),
 });
 
 export const invitationGiftAccountSchema = z.object({

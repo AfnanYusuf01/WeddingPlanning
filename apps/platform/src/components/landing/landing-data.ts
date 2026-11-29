@@ -17,7 +17,7 @@ export interface FaqEntry {
   defaultOpen?: boolean;
 }
 
-export interface TemplateVisualPreset {
+export interface TemplateVisualConfig {
   badge: string;
   backdropClass: string;
   phoneClass: string;
@@ -42,7 +42,7 @@ export const DEFAULT_ADDON_OPTIONS: readonly AddonOption[] = [
     badgeLabel: "+Rp49rb",
   },
   {
-    slug: "remove_watermark",
+    slug: "remove-watermark",
     name: "Hapus Watermark Platform",
     description: "Tampilan footer bersih 100% atas nama mempelai.",
     price: 35000,
@@ -68,7 +68,7 @@ export const TEMPLATE_FILTER_CHIPS: ReadonlyArray<{
   { key: "botanical", label: "Botanical" },
 ];
 
-export const TEMPLATE_VISUAL_PRESETS: Record<string, TemplateVisualPreset> = {
+export const TEMPLATE_VISUAL_CONFIGS: Record<string, TemplateVisualConfig> = {
   "modern-minimal": {
     badge: "Minimalis Editorial",
     backdropClass: "bg-gradient-to-br from-[#F3F4F6] to-[#E5E7EB]",
@@ -161,21 +161,21 @@ export function resolveTemplateCategory(
   return "minimalist";
 }
 
-export function resolveTemplateVisual(product: Product): TemplateVisualPreset {
-  const preset = TEMPLATE_VISUAL_PRESETS[product.slug];
-  if (preset) {
-    return preset;
+export function resolveTemplateVisual(product: Product): TemplateVisualConfig {
+  const config = TEMPLATE_VISUAL_CONFIGS[product.slug];
+  if (config) {
+    return config;
   }
 
   const category = resolveTemplateCategory(product);
   if (category === "vintage") {
-    return TEMPLATE_VISUAL_PRESETS["classic-paper"];
+    return TEMPLATE_VISUAL_CONFIGS["classic-paper"];
   }
   if (category === "botanical") {
-    return TEMPLATE_VISUAL_PRESETS["floral-garden"];
+    return TEMPLATE_VISUAL_CONFIGS["floral-garden"];
   }
   return {
-    ...TEMPLATE_VISUAL_PRESETS["modern-minimal"],
+    ...TEMPLATE_VISUAL_CONFIGS["modern-minimal"],
     badge:
       typeof product.metadata.tagline === "string"
         ? product.metadata.tagline
@@ -184,28 +184,35 @@ export function resolveTemplateVisual(product: Product): TemplateVisualPreset {
   };
 }
 
+function toAddonOption(product: Product, fallbackDescription = ""): AddonOption {
+  const shortPrice =
+    product.price >= 1000 && product.price % 1000 === 0
+      ? `+Rp${product.price / 1000}rb`
+      : `+Rp${product.price.toLocaleString("id-ID")}`;
+
+  return {
+    slug: product.slug,
+    name: product.name,
+    description: product.description ?? fallbackDescription,
+    price: product.price,
+    badgeLabel: shortPrice,
+  };
+}
+
 export function resolveCatalogAddons(publicProducts: Product[]): AddonOption[] {
   const bySlug = new Map(publicProducts.map((product) => [product.slug, product]));
 
-  return DEFAULT_ADDON_OPTIONS.map((fallback) => {
+  const coreOptions = DEFAULT_ADDON_OPTIONS.map((fallback) => {
     const product = bySlug.get(fallback.slug);
-    if (!product) {
-      return fallback;
-    }
-
-    const shortPrice =
-      product.price >= 1000 && product.price % 1000 === 0
-        ? `+Rp${product.price / 1000}rb`
-        : `+Rp${product.price.toLocaleString("id-ID")}`;
-
-    return {
-      slug: product.slug,
-      name: product.name,
-      description: product.description ?? fallback.description,
-      price: product.price,
-      badgeLabel: shortPrice,
-    };
+    return product ? toAddonOption(product, fallback.description) : fallback;
   });
+
+  const coreSlugs = new Set(DEFAULT_ADDON_OPTIONS.map((item) => item.slug));
+  const extraOptions = publicProducts
+    .filter((product) => product.type !== "template" && !coreSlugs.has(product.slug))
+    .map((product) => toAddonOption(product));
+
+  return [...coreOptions, ...extraOptions];
 }
 
 export function getSubdomainStatusLabel(

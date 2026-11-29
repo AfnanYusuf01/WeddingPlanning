@@ -1,7 +1,7 @@
 "use client";
 
 import type { EnrichedEntitlement } from "@adans/core";
-import type { Invitation, Product } from "@adans/shared";
+import { sanitizeHttpUrl, type Invitation, type Product } from "@adans/shared";
 import {
   ArrowRight,
   CalendarClock,
@@ -196,11 +196,7 @@ export function AddonsStoreView({
                 typeof product.metadata.internal_route === "string"
                   ? product.metadata.internal_route
                   : "/dashboard/addons/budget-planner";
-              const deliveryUrl =
-                typeof product.metadata.delivery_url === "string" &&
-                product.metadata.delivery_url.trim().length > 0
-                  ? product.metadata.delivery_url.trim()
-                  : null;
+              const deliveryUrl = sanitizeHttpUrl(product.metadata.delivery_url);
               const whatsappNumber =
                 typeof product.metadata.whatsapp_number === "string"
                   ? product.metadata.whatsapp_number

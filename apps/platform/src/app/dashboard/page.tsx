@@ -6,7 +6,10 @@ import { requireServerAuthSession } from "@/lib/auth-session";
 export const dynamic = "force-dynamic";
 
 interface DashboardPageProps {
-  searchParams: Promise<{ template?: string | string[] }>;
+  searchParams: Promise<{
+    template?: string | string[];
+    addons?: string | string[];
+  }>;
 }
 
 function firstParam(raw?: string | string[]): string | undefined {
@@ -20,9 +23,17 @@ export default async function DashboardPage({
 }: DashboardPageProps) {
   const params = await searchParams;
   const requestedTemplate = firstParam(params.template);
-  const nextTarget = requestedTemplate
-    ? `/dashboard?template=${encodeURIComponent(requestedTemplate)}`
-    : "/dashboard";
+  const requestedAddons = firstParam(params.addons);
+
+  const queryParts: string[] = [];
+  if (requestedTemplate) {
+    queryParts.push(`template=${encodeURIComponent(requestedTemplate)}`);
+  }
+  if (requestedAddons) {
+    queryParts.push(`addons=${encodeURIComponent(requestedAddons)}`);
+  }
+  const nextTarget =
+    queryParts.length > 0 ? `/dashboard?${queryParts.join("&")}` : "/dashboard";
   const session = await requireServerAuthSession(nextTarget);
 
   const app = getAdansApp();
@@ -45,6 +56,11 @@ export default async function DashboardPage({
     }
 
     if (createdId) {
+      if (requestedAddons) {
+        redirect(
+          `/checkout?invitationId=${createdId}&addons=${encodeURIComponent(requestedAddons)}`
+        );
+      }
       redirect(`/dashboard/invitations/${createdId}`);
     }
   }

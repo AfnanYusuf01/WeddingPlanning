@@ -457,8 +457,8 @@ describe("Core Platform Auth & Draft Invitation API Seams", () => {
     const groomNickInput = screen.getByLabelText(/Nama Panggilan Mempelai Pria/i);
     fireEvent.change(groomNickInput, { target: { value: "Bagas" } });
 
-    // Switch to Kutipan & Tema tab and pick Classic Paper
-    fireEvent.click(screen.getByRole("tab", { name: /Kutipan & Tema/i }));
+    // Switch to Kutipan & Template tab and pick Classic Paper
+    fireEvent.click(screen.getByRole("tab", { name: /Kutipan & Template/i }));
     fireEvent.click(
       screen.getByRole("button", { name: /Pilih Classic Paper/i })
     );
@@ -538,7 +538,7 @@ describe("Core Platform Auth & Draft Invitation API Seams", () => {
       />
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: /Kutipan & Tema/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /Kutipan & Template/i }));
     expect(
       screen.getByText(/Template Terkunci karena status undangan sudah/i)
     ).toBeInTheDocument();

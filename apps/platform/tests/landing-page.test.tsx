@@ -468,7 +468,7 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       })
     ).toHaveAttribute(
       "href",
-      "/dashboard?template=classic-paper&addons=wedding-budget-planner,remove_watermark,jasa-terima-beres"
+      "/dashboard?template=classic-paper&addons=wedding-budget-planner,remove-watermark,jasa-terima-beres"
     );
 
     // Selecting a Template from the catalog updates calculator base price
