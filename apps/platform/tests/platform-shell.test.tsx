@@ -7,20 +7,25 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 describe("Core Platform walking skeleton", () => {
-  it("renders seeded modern-minimal template metadata from getAdansApp()", async () => {
+  it("renders seeded MVP templates metadata from getAdansApp()", async () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
     expect(screen.getByText("Modern Minimal")).toBeInTheDocument();
     expect(screen.getByText(/Rp99\.000/)).toBeInTheDocument();
+    expect(screen.getByText("Classic Paper")).toBeInTheDocument();
+    expect(screen.getByText(/Rp129\.000/)).toBeInTheDocument();
+    expect(screen.getByText("Floral Garden")).toBeInTheDocument();
+    expect(screen.getByText(/Rp119\.000/)).toBeInTheDocument();
 
-    const previewLink = screen.getByRole("link", {
+    const previewLinks = screen.getAllByRole("link", {
       name: /Buka Live Preview/i,
     });
-    expect(previewLink).toHaveAttribute(
-      "href",
-      "http://localhost:3001/preview/modern-minimal"
-    );
+    expect(previewLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "http://localhost:3001/preview/modern-minimal",
+      "http://localhost:3001/preview/classic-paper",
+      "http://localhost:3001/preview/floral-garden",
+    ]);
   });
 
   it("provides accessible Switch, Tabs, and Dialog primitives", () => {

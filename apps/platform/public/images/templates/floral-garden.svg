@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" fill="none">
+  <rect width="480" height="640" fill="#F7FAF8"/>
+  <path d="M72 576V268C72 175.216 147.216 100 240 100C332.784 100 408 175.216 408 268V576H72Z" fill="#E2EDE6" stroke="#2D5A47" stroke-width="1.4"/>
+  <path d="M96 556V270C96 190.471 160.471 126 240 126C319.529 126 384 190.471 384 270V556H96Z" fill="#F7FAF8" stroke="#C4D9CB" stroke-width="1"/>
+  <path d="M96 144C118 110 154 90 194 86" stroke="#2D5A47" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M126 116C114 104 114 88 128 84C138 94 138 108 126 116Z" fill="#E2EDE6" stroke="#2D5A47" stroke-width="1.1"/>
+  <circle cx="154" cy="96" r="5" fill="#D9B2BA" stroke="#2D5A47" stroke-width="1"/>
+  <path d="M384 144C362 110 326 90 286 86" stroke="#2D5A47" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M354 116C366 104 366 88 352 84C342 94 342 108 354 116Z" fill="#E2EDE6" stroke="#2D5A47" stroke-width="1.1"/>
+  <circle cx="326" cy="96" r="5" fill="#D9B2BA" stroke="#2D5A47" stroke-width="1"/>
+  <text x="240" y="216" text-anchor="middle" fill="#2D5A47" font-family="sans-serif" font-size="11" letter-spacing="4">THE WEDDING OF</text>
+  <text x="240" y="302" text-anchor="middle" fill="#1B3429" font-family="Georgia, serif" font-size="42" font-style="italic">Raka &amp; Nadia</text>
+  <line x1="156" y1="336" x2="324" y2="336" stroke="#C4D9CB" stroke-width="1.2"/>
+  <text x="240" y="378" text-anchor="middle" fill="#3F5D4F" font-family="sans-serif" font-size="12" letter-spacing="2">20 . 12 . 2026</text>
+  <rect x="142" y="456" width="196" height="44" rx="22" fill="#2D5A47"/>
+  <text x="240" y="483" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" letter-spacing="2">FLORAL GARDEN</text>
+</svg>

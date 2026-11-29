@@ -27,6 +27,44 @@ export const SEED_PRODUCTS: Product[] = [
     createdAt: SEED_TIMESTAMP,
     updatedAt: SEED_TIMESTAMP,
   },
+  {
+    id: "00000000-0000-4000-8000-000000000002",
+    slug: "classic-paper",
+    type: "template",
+    name: "Classic Paper",
+    description:
+      "Nuansa kertas bertekstur ivory hangat bergaya vintage deckle-edge dengan pembuka amplop segel lilin dan tipografi klasik beraksen emas tua.",
+    price: 129000,
+    thumbnailUrl: "/images/templates/classic-paper.svg",
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      category: "vintage",
+      tagline: "Vintage Deckle-Edge",
+      default_sections: { ...DEFAULT_SECTIONS },
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
+  {
+    id: "00000000-0000-4000-8000-000000000003",
+    slug: "floral-garden",
+    type: "template",
+    name: "Floral Garden",
+    description:
+      "Desain botani romantis dengan palet sage green dan krem pastel, bingkai arch elegan, serta ornamen dedaunan SVG ringan.",
+    price: 119000,
+    thumbnailUrl: "/images/templates/floral-garden.svg",
+    isPublic: true,
+    isActive: true,
+    metadata: {
+      category: "botanical",
+      tagline: "Romantic Botanical",
+      default_sections: { ...DEFAULT_SECTIONS },
+    },
+    createdAt: SEED_TIMESTAMP,
+    updatedAt: SEED_TIMESTAMP,
+  },
 ];
 
 export interface MemorySeed {
