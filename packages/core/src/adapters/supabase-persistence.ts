@@ -1,10 +1,21 @@
 import type { Database, TypedSupabaseClient } from "@adans/database";
-import type { Invitation, Product, Profile } from "@adans/shared";
+import type {
+  Entitlement,
+  Invitation,
+  Order,
+  OrderItem,
+  Product,
+  ProductType,
+  Profile,
+} from "@adans/shared";
 import type {
   CreateDraftInvitationInput,
+  CreateEntitlementInput,
+  CreateOrderWithItemsInput,
   PersistencePort,
   ProductFilter,
   UpdateInvitationPatch,
+  UpdateOrderStatusPatch,
   UpsertProfileInput,
 } from "../ports";
 
@@ -12,6 +23,10 @@ type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 type InvitationRow = Database["public"]["Tables"]["invitations"]["Row"];
 type InvitationUpdate = Database["public"]["Tables"]["invitations"]["Update"];
+type OrderRow = Database["public"]["Tables"]["orders"]["Row"];
+type OrderUpdate = Database["public"]["Tables"]["orders"]["Update"];
+type OrderItemRow = Database["public"]["Tables"]["order_items"]["Row"];
+type EntitlementRow = Database["public"]["Tables"]["entitlements"]["Row"];
 
 function mapProfileRow(row: ProfileRow): Profile {
   return {
@@ -58,6 +73,52 @@ function mapInvitationRow(row: InvitationRow): Invitation {
   };
 }
 
+function mapOrderRow(row: OrderRow): Order {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    midtransOrderId: row.midtrans_order_id,
+    snapToken: row.snap_token,
+    totalAmount: row.total_amount,
+    status: row.status,
+    checkoutContext: row.checkout_context ?? {},
+    paidAt: row.paid_at,
+    createdAt: row.created_at,
+  };
+}
+
+function mapOrderItemRow(row: OrderItemRow): OrderItem {
+  const snapshot = row.product_snapshot ?? {};
+  return {
+    id: row.id,
+    orderId: row.order_id,
+    productId: row.product_id,
+    quantity: row.quantity,
+    unitPrice: row.unit_price,
+    productSnapshot: {
+      ...snapshot,
+      slug: typeof snapshot.slug === "string" ? snapshot.slug : "",
+      name: typeof snapshot.name === "string" ? snapshot.name : "",
+      type:
+        typeof snapshot.type === "string"
+          ? (snapshot.type as ProductType)
+          : "digital_product",
+    },
+  };
+}
+
+function mapEntitlementRow(row: EntitlementRow): Entitlement {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    productId: row.product_id,
+    invitationId: row.invitation_id,
+    orderId: row.order_id,
+    status: row.status,
+    unlockedAt: row.unlocked_at,
+  };
+}
+
 export class SupabasePersistence implements PersistencePort {
   constructor(private readonly client: TypedSupabaseClient) {}
 
@@ -94,6 +155,20 @@ export class SupabasePersistence implements PersistencePort {
 
     if (error) {
       throw new Error(`Failed to load product '${slug}': ${error.message}`);
+    }
+
+    return data ? mapProductRow(data) : null;
+  }
+
+  async getProductById(id: string): Promise<Product | null> {
+    const { data, error } = await this.client
+      .from("products")
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Failed to load product '${id}': ${error.message}`);
     }
 
     return data ? mapProductRow(data) : null;
@@ -279,10 +354,194 @@ export class SupabasePersistence implements PersistencePort {
       .single();
 
     if (error) {
-      throw new Error(`Failed to update invitation '${id}': ${error.message}`);
+      const err = new Error(
+        `Failed to update invitation '${id}': ${error.message}`
+      ) as Error & { code?: string };
+      if (error.code) {
+        err.code = error.code;
+      }
+      throw err;
     }
 
     return mapInvitationRow(data);
+  }
+
+  async createOrderWithItems(
+    input: CreateOrderWithItemsInput
+  ): Promise<{ order: Order; items: OrderItem[] }> {
+    const { data: orderData, error: orderError } = await this.client
+      .from("orders")
+      .insert({
+        user_id: input.order.userId,
+        midtrans_order_id: input.order.midtransOrderId,
+        snap_token: input.order.snapToken ?? null,
+        total_amount: input.order.totalAmount,
+        status: input.order.status ?? "pending",
+        checkout_context: input.order.checkoutContext ?? {},
+        paid_at: input.order.paidAt ?? null,
+        ...(input.order.createdAt ? { created_at: input.order.createdAt } : {}),
+      })
+      .select("*")
+      .single();
+
+    if (orderError) {
+      throw new Error(`Failed to create order: ${orderError.message}`);
+    }
+
+    if (input.items.length === 0) {
+      return { order: mapOrderRow(orderData), items: [] };
+    }
+
+    const { data: itemData, error: itemError } = await this.client
+      .from("order_items")
+      .insert(
+        input.items.map((item) => ({
+          order_id: orderData.id,
+          product_id: item.productId,
+          quantity: item.quantity,
+          unit_price: item.unitPrice,
+          product_snapshot: item.productSnapshot,
+        }))
+      )
+      .select("*");
+
+    if (itemError) {
+      throw new Error(`Failed to create order items: ${itemError.message}`);
+    }
+
+    return {
+      order: mapOrderRow(orderData),
+      items: (itemData ?? []).map(mapOrderItemRow),
+    };
+  }
+
+  async getOrderByMidtransOrderId(
+    midtransOrderId: string
+  ): Promise<Order | null> {
+    const { data, error } = await this.client
+      .from("orders")
+      .select("*")
+      .eq("midtrans_order_id", midtransOrderId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(
+        `Failed to load order '${midtransOrderId}': ${error.message}`
+      );
+    }
+
+    return data ? mapOrderRow(data) : null;
+  }
+
+  async getOrderById(orderId: string): Promise<Order | null> {
+    const { data, error } = await this.client
+      .from("orders")
+      .select("*")
+      .eq("id", orderId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Failed to load order '${orderId}': ${error.message}`);
+    }
+
+    return data ? mapOrderRow(data) : null;
+  }
+
+  async listOrdersByUser(userId: string): Promise<Order[]> {
+    const { data, error } = await this.client
+      .from("orders")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(
+        `Failed to list orders for user '${userId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapOrderRow);
+  }
+
+  async listOrderItems(orderId: string): Promise<OrderItem[]> {
+    const { data, error } = await this.client
+      .from("order_items")
+      .select("*")
+      .eq("order_id", orderId);
+
+    if (error) {
+      throw new Error(
+        `Failed to list items for order '${orderId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapOrderItemRow);
+  }
+
+  async updateOrderStatus(
+    orderId: string,
+    patch: UpdateOrderStatusPatch
+  ): Promise<Order> {
+    const updatePayload: OrderUpdate = {
+      ...(patch.status !== undefined ? { status: patch.status } : {}),
+      ...(patch.snapToken !== undefined ? { snap_token: patch.snapToken } : {}),
+      ...(patch.paidAt !== undefined ? { paid_at: patch.paidAt } : {}),
+      ...(patch.checkoutContext !== undefined
+        ? { checkout_context: patch.checkoutContext }
+        : {}),
+    };
+
+    const { data, error } = await this.client
+      .from("orders")
+      .update(updatePayload)
+      .eq("id", orderId)
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to update order '${orderId}': ${error.message}`);
+    }
+
+    return mapOrderRow(data);
+  }
+
+  async listEntitlementsByUser(userId: string): Promise<Entitlement[]> {
+    const { data, error } = await this.client
+      .from("entitlements")
+      .select("*")
+      .eq("user_id", userId)
+      .order("unlocked_at", { ascending: false });
+
+    if (error) {
+      throw new Error(
+        `Failed to list entitlements for user '${userId}': ${error.message}`
+      );
+    }
+
+    return (data ?? []).map(mapEntitlementRow);
+  }
+
+  async createEntitlement(
+    input: CreateEntitlementInput
+  ): Promise<Entitlement> {
+    const { data, error } = await this.client
+      .from("entitlements")
+      .insert({
+        user_id: input.userId,
+        product_id: input.productId,
+        invitation_id: input.invitationId ?? null,
+        order_id: input.orderId ?? null,
+        status: input.status ?? "active",
+        ...(input.unlockedAt ? { unlocked_at: input.unlockedAt } : {}),
+      })
+      .select("*")
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to create entitlement: ${error.message}`);
+    }
+
+    return mapEntitlementRow(data);
   }
 }
 

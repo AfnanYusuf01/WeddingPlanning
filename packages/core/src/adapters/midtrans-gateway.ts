@@ -64,6 +64,15 @@ export class MidtransGateway implements PaymentGatewayPort {
   }
 
   verifyWebhookSignature(payload: MidtransWebhookPayload): boolean {
+    if (
+      !payload.order_id ||
+      !payload.status_code ||
+      !payload.gross_amount ||
+      typeof payload.signature_key !== "string"
+    ) {
+      return false;
+    }
+
     const expected = crypto
       .createHash("sha512")
       .update(

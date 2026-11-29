@@ -16,3 +16,21 @@ export function resolveInvitationsOrigin(): string {
     "http://localhost:3001";
   return configured.replace(/\/$/, "");
 }
+
+export function resolveRootDomain(): string {
+  const configured = process.env.NEXT_PUBLIC_ROOT_DOMAIN?.trim();
+  if (configured) {
+    return configured;
+  }
+  return resolveInvitationsOrigin().replace(/^https?:\/\//, "");
+}
+
+export function buildInvitationPublicUrl(
+  subdomain: string,
+  rootDomain = resolveRootDomain()
+): string {
+  const cleanHost = rootDomain.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const isLocal =
+    cleanHost.startsWith("localhost") || cleanHost.startsWith("127.0.0.1");
+  return `${isLocal ? "http" : "https"}://${subdomain}.${cleanHost}`;
+}

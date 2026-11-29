@@ -12,6 +12,10 @@ import { SupabasePersistence } from "./adapters/supabase-persistence";
 import type { ClockPort, PaymentGatewayPort, PersistencePort } from "./ports";
 import { createCatalogService, type CatalogService } from "./services/catalog";
 import {
+  createCommerceService,
+  type CommerceService,
+} from "./services/commerce";
+import {
   createInvitationService,
   type InvitationService,
 } from "./services/invitations";
@@ -26,6 +30,7 @@ export * from "./adapters/supabase-persistence";
 export * from "./adapters/fake-midtrans";
 export * from "./adapters/midtrans-gateway";
 export * from "./services/catalog";
+export * from "./services/commerce";
 export * from "./services/invitations";
 export * from "./services/subdomain";
 export * from "./tokens";
@@ -38,6 +43,7 @@ export interface AdansAppDependencies {
 
 export interface AdansApp {
   catalog: CatalogService;
+  commerce: CommerceService;
   subdomains: SubdomainService;
   invitations: InvitationService;
   persistence: PersistencePort;
@@ -53,6 +59,7 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
 
   return {
     catalog: createCatalogService(deps.persistence),
+    commerce: createCommerceService(deps.persistence, deps.payment, clock),
     subdomains: createSubdomainService(deps.persistence),
     invitations: createInvitationService(deps.persistence, clock),
     persistence: deps.persistence,

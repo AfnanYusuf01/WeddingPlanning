@@ -1,6 +1,12 @@
 "use client";
 
-import { HeartHandshake, LayoutDashboard, LogOut, User } from "lucide-react";
+import {
+  HeartHandshake,
+  LayoutDashboard,
+  LogOut,
+  ShoppingBag,
+  User,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -42,13 +48,23 @@ export function DashboardShell({ session, children }: DashboardShellProps) {
               <span>Adans Organizer</span>
             </Link>
 
-            <nav aria-label="Navigasi Dashboard" className="hidden sm:flex items-center gap-1">
+            <nav
+              aria-label="Navigasi Dashboard"
+              className="flex flex-wrap items-center gap-1.5"
+            >
               <Link
                 href="/dashboard"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#F4EDE4] px-3.5 py-1.5 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#E7DFD5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
               >
                 <LayoutDashboard className="h-3.5 w-3.5 text-[#BE185D]" aria-hidden="true" />
                 <span>Undangan Saya</span>
+              </Link>
+              <Link
+                href="/dashboard/addons"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E7DFD5] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1C1917] transition-colors hover:border-[#D6CBBF] hover:bg-[#F4EDE4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+              >
+                <ShoppingBag className="h-3.5 w-3.5 text-[#2D5A47]" aria-hidden="true" />
+                <span>Produk &amp; Add-on</span>
               </Link>
             </nav>
           </div>

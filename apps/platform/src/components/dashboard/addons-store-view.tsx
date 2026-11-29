@@ -1,0 +1,454 @@
+"use client";
+
+import type { EnrichedEntitlement } from "@adans/core";
+import type { Invitation, Product } from "@adans/shared";
+import {
+  ArrowRight,
+  CalendarClock,
+  CheckCircle2,
+  ExternalLink,
+  MessageCircle,
+  PackageCheck,
+  ShoppingBag,
+  Sparkles,
+} from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { buttonClasses } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { formatIdr } from "@/lib/utils";
+
+export interface AddonsStoreViewProps {
+  userEmail: string;
+  userFullName: string | null;
+  entitlements: EnrichedEntitlement[];
+  addonProducts: Product[];
+  invitations: Invitation[];
+}
+
+function getShortProductName(product: Product): string {
+  switch (product.slug) {
+    case "remove-watermark":
+      return "Hapus Watermark";
+    case "extend-1-year":
+      return "Perpanjang +1 Tahun";
+    case "jasa-terima-beres":
+      return "Terima Beres";
+    default:
+      return product.name;
+  }
+}
+
+function isInvitationScopedAddon(
+  product: Product,
+  productBySlug: Map<string, Product>
+): boolean {
+  if (product.type === "feature_upgrade") return true;
+  if (
+    product.type === "bundle" &&
+    Array.isArray(product.metadata.included_slugs)
+  ) {
+    return product.metadata.included_slugs.some((slug) => {
+      const included =
+        typeof slug === "string" ? productBySlug.get(slug) : undefined;
+      return included?.type === "feature_upgrade";
+    });
+  }
+  return false;
+}
+
+function buildTerimaBeresWhatsappUrl(
+  whatsappNumber: string,
+  userLabel: string,
+  invitation?: Invitation
+): string {
+  const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "") || "6281234567890";
+  const invitationPart = invitation
+    ? ` untuk undangan ${invitation.contentData.groom.nickName} & ${invitation.contentData.bride.nickName}${
+        invitation.subdomain ? ` (${invitation.subdomain})` : ""
+      }`
+    : "";
+  const message = `Halo Admin Adans Organizer, saya ${userLabel} sudah mengaktifkan Jasa Terima Beres${invitationPart}. Berikut data mempelai, jadwal acara, dan foto untuk dibantu setup.`;
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function AddonsStoreView({
+  userEmail,
+  userFullName,
+  entitlements,
+  addonProducts,
+  invitations,
+}: AddonsStoreViewProps) {
+  const activeInvitations = useMemo(
+    () => invitations.filter((inv) => inv.status !== "draft"),
+    [invitations]
+  );
+  const draftInvitations = useMemo(
+    () => invitations.filter((inv) => inv.status === "draft"),
+    [invitations]
+  );
+
+  const [selectedInvitationId, setSelectedInvitationId] = useState<string>(
+    activeInvitations[0]?.id ?? ""
+  );
+
+  const invitationById = useMemo(
+    () => new Map(invitations.map((inv) => [inv.id, inv])),
+    [invitations]
+  );
+
+  const productBySlug = useMemo(
+    () => new Map(addonProducts.map((p) => [p.slug, p])),
+    [addonProducts]
+  );
+
+  const unlockedProductSlugs = useMemo(
+    () =>
+      new Set(
+        entitlements
+          .map((item) => item.product?.slug)
+          .filter((slug): slug is string => Boolean(slug))
+      ),
+    [entitlements]
+  );
+
+  const selectedInvitation = invitationById.get(selectedInvitationId);
+  const userLabel = userFullName?.trim() || userEmail;
+
+  return (
+    <div className="space-y-10">
+      <section className="flex flex-col gap-4 border-b border-[#E7DFD5] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Badge variant="blush">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Ekosistem Add-on &amp; Entitlement</span>
+          </Badge>
+          <h1 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#1C1917] sm:text-4xl">
+            Produk Saya &amp; Add-on Store
+          </h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            Kelola produk digital dan layanan yang sudah terbuka untuk akun Anda,
+            atau tambahkan upgrade fitur pada undangan yang sudah aktif.
+          </p>
+        </div>
+
+        <div className="text-left sm:text-right">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#78716C]">
+            Entitlement Aktif
+          </p>
+          <p className="font-serif text-3xl font-bold text-[#1C1917] tabular-nums">
+            {entitlements.length}
+          </p>
+        </div>
+      </section>
+
+      {/* Produk Saya (Unlocked Entitlements) */}
+      <section aria-labelledby="my-products-heading" className="space-y-4">
+        <div className="flex items-center gap-2">
+          <PackageCheck
+            className="h-5 w-5 text-[#2D5A47]"
+            aria-hidden="true"
+          />
+          <h2
+            id="my-products-heading"
+            className="font-serif text-2xl font-semibold text-[#1C1917]"
+          >
+            Produk Saya
+          </h2>
+        </div>
+
+        {entitlements.length === 0 ? (
+          <Card className="border-dashed bg-white/75 p-8 text-center">
+            <p className="font-serif text-xl font-semibold text-[#1C1917]">
+              Belum ada Add-on yang terbuka
+            </p>
+            <p className="mt-1.5 text-sm text-[#57534E]">
+              Pilih Wedding Budget Planner, Hapus Watermark, Perpanjang +1
+              Tahun, atau Jasa Terima Beres di etalase bawah ini.
+            </p>
+          </Card>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {entitlements.map((ent) => {
+              const product = ent.product;
+              if (!product) return null;
+
+              const targetInv = ent.invitationId
+                ? invitationById.get(ent.invitationId)
+                : undefined;
+
+              const isBudgetPlanner =
+                product.slug === "wedding-budget-planner" ||
+                typeof product.metadata.internal_route === "string";
+              const isTerimaBeres =
+                product.slug === "jasa-terima-beres" ||
+                product.metadata.service_key === "terima_beres";
+
+              const internalRoute =
+                typeof product.metadata.internal_route === "string"
+                  ? product.metadata.internal_route
+                  : "/dashboard/addons/budget-planner";
+              const deliveryUrl =
+                typeof product.metadata.delivery_url === "string" &&
+                product.metadata.delivery_url.trim().length > 0
+                  ? product.metadata.delivery_url.trim()
+                  : null;
+              const whatsappNumber =
+                typeof product.metadata.whatsapp_number === "string"
+                  ? product.metadata.whatsapp_number
+                  : "6281234567890";
+
+              return (
+                <Card key={ent.id} className="flex flex-col">
+                  <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="sage">
+                        <CheckCircle2
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        <span>Aktif</span>
+                      </Badge>
+                      {targetInv ? (
+                        <Badge variant="default">
+                          {targetInv.subdomain ??
+                            `${targetInv.contentData.groom.nickName} & ${targetInv.contentData.bride.nickName}`}
+                        </Badge>
+                      ) : (
+                        <Badge variant="default">Akses Akun</Badge>
+                      )}
+                    </div>
+                    <CardTitle className="mt-3 text-xl">
+                      {product.name}
+                    </CardTitle>
+                    <CardDescription>{product.description}</CardDescription>
+                  </CardHeader>
+
+                  <CardContent className="flex-1 text-xs text-[#57534E]">
+                    {targetInv && product.metadata.feature_key === "extend_1_year" && targetInv.expiresAt ? (
+                      <p className="inline-flex items-center gap-1.5 font-medium text-[#2D5A47]">
+                        <CalendarClock
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          Aktif hingga{" "}
+                          {new Date(targetInv.expiresAt).toLocaleDateString(
+                            "id-ID",
+                            {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            }
+                          )}
+                        </span>
+                      </p>
+                    ) : null}
+                  </CardContent>
+
+                  {(isBudgetPlanner || deliveryUrl || isTerimaBeres) ? (
+                    <CardFooter className="flex-wrap border-t border-[#E7DFD5] pt-4">
+                      {isBudgetPlanner ? (
+                        <Link
+                          href={internalRoute}
+                          className={buttonClasses("sage", "sm")}
+                        >
+                          <span>Buka Wedding Budget Planner</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ) : null}
+
+                      {deliveryUrl ? (
+                        <a
+                          href={deliveryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={buttonClasses("outline", "sm")}
+                        >
+                          <span>Buka Spreadsheet Eksternal</span>
+                          <ExternalLink
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : null}
+
+                      {isTerimaBeres ? (
+                        <a
+                          href={buildTerimaBeresWhatsappUrl(
+                            whatsappNumber,
+                            userLabel,
+                            targetInv
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={buttonClasses("sage", "sm")}
+                        >
+                          <MessageCircle
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                          <span>Kirim Data via WhatsApp ke Admin</span>
+                        </a>
+                      ) : null}
+                    </CardFooter>
+                  ) : null}
+                </Card>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* Add-on Store */}
+      <section aria-labelledby="addon-store-heading" className="space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-2">
+            <ShoppingBag
+              className="h-5 w-5 text-[#BE185D]"
+              aria-hidden="true"
+            />
+            <h2
+              id="addon-store-heading"
+              className="font-serif text-2xl font-semibold text-[#1C1917]"
+            >
+              Add-on Store
+            </h2>
+          </div>
+
+          {activeInvitations.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <label
+                htmlFor="store-target-invitation"
+                className="text-xs font-semibold text-[#57534E]"
+              >
+                Terapkan upgrade ke undangan:
+              </label>
+              <select
+                id="store-target-invitation"
+                value={selectedInvitationId}
+                onChange={(e) => setSelectedInvitationId(e.target.value)}
+                className="h-9 rounded-full border border-[#D6CBBF] bg-white px-3.5 text-xs font-semibold text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+              >
+                {activeInvitations.map((inv) => (
+                  <option key={inv.id} value={inv.id}>
+                    {inv.subdomain ?? inv.templateSlug} (
+                    {inv.contentData.groom.nickName} &amp;{" "}
+                    {inv.contentData.bride.nickName})
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {addonProducts.map((addon) => {
+            const scoped = isInvitationScopedAddon(addon, productBySlug);
+            const alreadyBudgetUnlocked =
+              addon.slug === "wedding-budget-planner" &&
+              unlockedProductSlugs.has("wedding-budget-planner");
+            const alreadyWatermarkRemoved =
+              addon.slug === "remove-watermark" &&
+              Boolean(selectedInvitation?.features.remove_watermark);
+
+            const targetId = selectedInvitationId || draftInvitations[0]?.id;
+            const checkoutHref =
+              scoped && targetId
+                ? `/checkout?addon=${encodeURIComponent(addon.slug)}&invitationId=${encodeURIComponent(targetId)}`
+                : `/checkout?addon=${encodeURIComponent(addon.slug)}`;
+
+            return (
+              <Card key={addon.id} className="flex flex-col">
+                <CardHeader>
+                  <div className="flex items-center justify-between gap-2">
+                    <Badge
+                      variant={addon.type === "bundle" ? "blush" : "default"}
+                    >
+                      {addon.type === "bundle"
+                        ? "Hemat Paket"
+                        : addon.type === "feature_upgrade"
+                          ? "Upgrade Undangan"
+                          : addon.type === "service"
+                            ? "Layanan Admin"
+                            : "Produk Digital"}
+                    </Badge>
+                    <span className="font-serif text-xl font-bold text-[#1C1917] tabular-nums">
+                      {formatIdr(addon.price)}
+                    </span>
+                  </div>
+                  <CardTitle className="mt-3 text-xl">{addon.name}</CardTitle>
+                  <CardDescription>{addon.description}</CardDescription>
+                </CardHeader>
+
+                <CardContent className="flex-1 text-xs text-[#57534E]">
+                  {Array.isArray(addon.metadata.included_slugs) ? (
+                    <ul className="space-y-1 text-[#2D5A47]">
+                      {addon.metadata.included_slugs.map((slug) => {
+                        const slugStr = String(slug);
+                        return (
+                          <li key={slugStr} className="flex items-center gap-1.5">
+                            <CheckCircle2
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>
+                              {productBySlug.get(slugStr)?.name ?? slugStr}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+                </CardContent>
+
+                <CardFooter className="border-t border-[#E7DFD5] pt-4">
+                  {alreadyBudgetUnlocked ? (
+                    <Link
+                      href="/dashboard/addons/budget-planner"
+                      className={buttonClasses("sage", "md", "w-full")}
+                    >
+                      <span>Buka Budget Planner</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ) : alreadyWatermarkRemoved ? (
+                    <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#ECF4F0] px-4 py-2 text-xs font-semibold text-[#2D5A47]">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                      <span>Watermark Sudah Dihapus</span>
+                    </span>
+                  ) : scoped && !targetId ? (
+                    <Link
+                      href="/dashboard"
+                      className={buttonClasses("outline", "md", "w-full")}
+                    >
+                      <span>Buat Draft Undangan Dulu</span>
+                    </Link>
+                  ) : (
+                    <Link
+                      href={checkoutHref}
+                      className={buttonClasses("primary", "md", "w-full")}
+                    >
+                      <span>Beli {getShortProductName(addon)}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}
