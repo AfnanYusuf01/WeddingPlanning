@@ -1,4 +1,5 @@
 import {
+  AdminDomainError,
   BudgetDomainError,
   CommerceDomainError,
   InvitationDomainError,
@@ -11,8 +12,18 @@ export function unauthorizedResponse(
   return NextResponse.json({ error: message }, { status: 401 });
 }
 
+export function forbiddenResponse(
+  message = "Akses ditolak. Hanya Administrator yang dapat mengakses fitur ini."
+): NextResponse {
+  return NextResponse.json(
+    { error: message, code: "FORBIDDEN" },
+    { status: 403 }
+  );
+}
+
 export function handleApiError(error: unknown): NextResponse {
   if (
+    error instanceof AdminDomainError ||
     error instanceof InvitationDomainError ||
     error instanceof CommerceDomainError ||
     error instanceof BudgetDomainError

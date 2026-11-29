@@ -15,6 +15,7 @@ import {
   type OrderItem,
   type OrderStatus,
   type Product,
+  type ProductMetadata,
   type ProductType,
   type Profile,
   type Rsvp,
@@ -172,15 +173,45 @@ export interface UpdateBudgetItemPatch {
   updatedAt?: string;
 }
 
+export interface CreateProductInput {
+  slug: string;
+  type: ProductType;
+  name: string;
+  description?: string | null;
+  price: number;
+  thumbnailUrl?: string | null;
+  isPublic?: boolean;
+  isActive?: boolean;
+  metadata?: ProductMetadata;
+  createdAt?: string;
+}
+
+export interface UpdateProductPatch {
+  slug?: string;
+  type?: ProductType;
+  name?: string;
+  description?: string | null;
+  price?: number;
+  thumbnailUrl?: string | null;
+  isPublic?: boolean;
+  isActive?: boolean;
+  metadata?: ProductMetadata;
+  updatedAt?: string;
+}
+
 export interface PersistencePort {
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | null>;
   getProductById(id: string): Promise<Product | null>;
+  createProduct(input: CreateProductInput): Promise<Product>;
+  updateProduct(id: string, patch: UpdateProductPatch): Promise<Product>;
   findInvitationBySubdomain(subdomain: string): Promise<Invitation | null>;
   getProfileById(userId: string): Promise<Profile | null>;
+  listAllProfiles(): Promise<Profile[]>;
   upsertProfile(profile: UpsertProfileInput): Promise<Profile>;
   listTemplatesForUser(userId: string): Promise<Product[]>;
   listInvitationsByUser(userId: string): Promise<Invitation[]>;
+  listAllInvitations(): Promise<Invitation[]>;
   getInvitationById(id: string): Promise<Invitation | null>;
   createDraftInvitation(input: CreateDraftInvitationInput): Promise<Invitation>;
   updateInvitation(id: string, patch: UpdateInvitationPatch): Promise<Invitation>;
@@ -209,6 +240,7 @@ export interface PersistencePort {
   getOrderByMidtransOrderId(midtransOrderId: string): Promise<Order | null>;
   getOrderById(orderId: string): Promise<Order | null>;
   listOrdersByUser(userId: string): Promise<Order[]>;
+  listAllOrders(): Promise<Order[]>;
   listOrderItems(orderId: string): Promise<OrderItem[]>;
   updateOrderStatus(
     orderId: string,

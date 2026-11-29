@@ -10,6 +10,7 @@ import {
 import { MidtransGateway } from "./adapters/midtrans-gateway";
 import { SupabasePersistence } from "./adapters/supabase-persistence";
 import type { ClockPort, PaymentGatewayPort, PersistencePort } from "./ports";
+import { createAdminService, type AdminService } from "./services/admin";
 import { createBudgetService, type BudgetService } from "./services/budget";
 import { createCatalogService, type CatalogService } from "./services/catalog";
 import {
@@ -34,6 +35,7 @@ export * from "./adapters/memory-persistence";
 export * from "./adapters/supabase-persistence";
 export * from "./adapters/fake-midtrans";
 export * from "./adapters/midtrans-gateway";
+export * from "./services/admin";
 export * from "./services/budget";
 export * from "./services/catalog";
 export * from "./services/guests-rsvp";
@@ -50,6 +52,7 @@ export interface AdansAppDependencies {
 }
 
 export interface AdansApp {
+  admin: AdminService;
   budget: BudgetService;
   catalog: CatalogService;
   commerce: CommerceService;
@@ -68,6 +71,7 @@ export function createAdansApp(deps: AdansAppDependencies): AdansApp {
   const clock = deps.clock ?? new SystemClock();
 
   return {
+    admin: createAdminService(deps.persistence, clock),
     budget: createBudgetService(deps.persistence, clock),
     catalog: createCatalogService(deps.persistence),
     commerce: createCommerceService(deps.persistence, deps.payment, clock),

@@ -4,6 +4,7 @@ import {
   HeartHandshake,
   LayoutDashboard,
   LogOut,
+  ShieldCheck,
   ShoppingBag,
   User,
 } from "lucide-react";
@@ -66,6 +67,15 @@ export function DashboardShell({ session, children }: DashboardShellProps) {
                 <ShoppingBag className="h-3.5 w-3.5 text-[#2D5A47]" aria-hidden="true" />
                 <span>Produk &amp; Add-on</span>
               </Link>
+              {session.role === "admin" ? (
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FBCFE8] bg-[#FDF2F6] px-3.5 py-1.5 text-xs font-semibold text-[#BE185D] transition-colors hover:bg-[#FCE7F3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Admin Console</span>
+                </Link>
+              ) : null}
             </nav>
           </div>
 
