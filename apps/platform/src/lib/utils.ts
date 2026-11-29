@@ -16,3 +16,19 @@ export function resolveInvitationsOrigin(): string {
     "http://localhost:3001";
   return configured.replace(/\/$/, "");
 }
+
+export function resolveInvitationsRootDomain(): string {
+  const explicit = process.env.NEXT_PUBLIC_INVITATIONS_ROOT_DOMAIN?.trim();
+  if (explicit) {
+    return explicit
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/.*$/, "")
+      .toLowerCase();
+  }
+  const origin = resolveInvitationsOrigin();
+  try {
+    return new URL(origin).host;
+  } catch {
+    return "adansorganizer.id";
+  }
+}

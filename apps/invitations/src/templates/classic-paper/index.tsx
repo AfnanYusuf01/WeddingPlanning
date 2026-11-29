@@ -20,6 +20,8 @@ export function ClassicPaperTemplate(props: InvitationTemplateProps) {
     activeSections,
     guestName,
     features,
+    invitationId,
+    initialRsvps,
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
@@ -79,7 +81,12 @@ export function ClassicPaperTemplate(props: InvitationTemplateProps) {
         {activeSections.gifts ? <GiftsSection gifts={data.gifts} /> : null}
 
         {activeSections.rsvp ? (
-          <RsvpSection defaultGuestName={guestName} isPreview={isPreview} />
+          <RsvpSection
+            defaultGuestName={guestName}
+            invitationId={invitationId}
+            initialRsvps={initialRsvps}
+            isPreview={isPreview}
+          />
         ) : null}
 
         <footer className="border-t border-[#D8C7AE] bg-[#F4ECE0] px-6 py-8 text-center">

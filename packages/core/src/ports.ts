@@ -1,14 +1,43 @@
-import type {
-  FeatureFlags,
-  Invitation,
-  InvitationData,
-  InvitationStatus,
-  Product,
-  ProductType,
-  Profile,
-  SectionConfig,
-  UserRole,
+import {
+  normalizeSlug,
+  type DeviceType,
+  type FeatureFlags,
+  type Guest,
+  type Invitation,
+  type InvitationData,
+  type InvitationStatus,
+  type Product,
+  type ProductType,
+  type Profile,
+  type Rsvp,
+  type RsvpAttendance,
+  type SectionConfig,
+  type UserRole,
+  type VisitLog,
 } from "@adans/shared";
+
+export function normalizeGuestSlug(input: string): string {
+  return normalizeSlug(input) || "tamu";
+}
+
+export function allocateUniqueGuestSlug(
+  desiredSlug: string,
+  usedSlugs: Set<string>
+): string {
+  const base = normalizeGuestSlug(desiredSlug);
+  if (!usedSlugs.has(base)) {
+    usedSlugs.add(base);
+    return base;
+  }
+
+  let suffix = 2;
+  while (usedSlugs.has(`${base}-${suffix}`)) {
+    suffix += 1;
+  }
+  const unique = `${base}-${suffix}`;
+  usedSlugs.add(unique);
+  return unique;
+}
 
 export interface ClockPort {
   now(): Date;
@@ -50,6 +79,35 @@ export interface UpdateInvitationPatch {
   updatedAt?: string;
 }
 
+export interface CreateGuestItemInput {
+  name: string;
+  slugName: string;
+  phoneNumber?: string | null;
+  createdAt?: string;
+}
+
+export interface RecordVisitInput {
+  invitationId: string;
+  guestId: string | null;
+  deviceType: DeviceType | null;
+  userAgent: string | null;
+  visitedAt: string;
+}
+
+export interface ListRsvpsOptions {
+  includeHidden: boolean;
+}
+
+export interface CreateRsvpInput {
+  invitationId: string;
+  guestName: string;
+  attendance: RsvpAttendance;
+  pax: number;
+  message?: string | null;
+  isHidden?: boolean;
+  createdAt?: string;
+}
+
 export interface PersistencePort {
   listProducts(filter?: ProductFilter): Promise<Product[]>;
   getProductBySlug(slug: string): Promise<Product | null>;
@@ -61,6 +119,25 @@ export interface PersistencePort {
   getInvitationById(id: string): Promise<Invitation | null>;
   createDraftInvitation(input: CreateDraftInvitationInput): Promise<Invitation>;
   updateInvitation(id: string, patch: UpdateInvitationPatch): Promise<Invitation>;
+  listGuestsByInvitation(invitationId: string): Promise<Guest[]>;
+  findGuestBySlug(invitationId: string, slugName: string): Promise<Guest | null>;
+  createGuests(
+    invitationId: string,
+    items: CreateGuestItemInput[]
+  ): Promise<Guest[]>;
+  deleteGuest(invitationId: string, guestId: string): Promise<boolean>;
+  recordVisit(input: RecordVisitInput): Promise<VisitLog>;
+  listVisitLogsByInvitation(invitationId: string): Promise<VisitLog[]>;
+  listRsvpsByInvitation(
+    invitationId: string,
+    options: ListRsvpsOptions
+  ): Promise<Rsvp[]>;
+  createRsvp(input: CreateRsvpInput): Promise<Rsvp>;
+  setRsvpHidden(
+    invitationId: string,
+    rsvpId: string,
+    isHidden: boolean
+  ): Promise<Rsvp | null>;
 }
 
 export interface CreateSnapTransactionInput {

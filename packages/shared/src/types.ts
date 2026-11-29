@@ -62,6 +62,7 @@ export interface InvitationTemplateProps {
   invitationId?: string;
   schemaVersion?: number;
   isPreview?: boolean;
+  initialRsvps?: Rsvp[];
 }
 
 export type UserRole = "user" | "admin";
