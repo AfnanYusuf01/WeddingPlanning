@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none">
+  <rect width="480" height="600" fill="#F4F4F5"/>
+  <rect x="20" y="20" width="440" height="560" stroke="#D4D4D8" stroke-width="1"/>
+  <rect x="115" y="135" width="250" height="280" stroke="#18181B" stroke-width="1.2"/>
+  <line x1="115" y1="275" x2="365" y2="275" stroke="#D4D4D8" stroke-width="1"/>
+  <line x1="240" y1="135" x2="240" y2="415" stroke="#D4D4D8" stroke-width="1"/>
+  <text x="240" y="472" text-anchor="middle" fill="#52525B" font-family="Georgia, serif" font-size="13" letter-spacing="3">MOMEN III — DETAIL</text>
+</svg>

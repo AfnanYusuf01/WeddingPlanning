@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#FAFAFA"/>
+  <rect x="28" y="28" width="544" height="744" stroke="#E4E4E7" stroke-width="1.5"/>
+  <path d="M180 620V320C180 253.726 233.726 200 300 200C366.274 200 420 253.726 420 320V620" stroke="#18181B" stroke-width="1.2"/>
+  <circle cx="300" cy="340" r="68" stroke="#D4D4D8" stroke-width="1"/>
+  <path d="M245 485C268 448 332 448 355 485" stroke="#18181B" stroke-width="1.2"/>
+  <line x1="220" y1="620" x2="380" y2="620" stroke="#18181B" stroke-width="1.2"/>
+  <text x="300" y="672" text-anchor="middle" fill="#71717A" font-family="Georgia, serif" font-size="14" letter-spacing="4">EDITORIAL PORTRAIT</text>
+</svg>
