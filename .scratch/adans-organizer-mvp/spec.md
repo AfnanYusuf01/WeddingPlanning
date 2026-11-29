@@ -165,3 +165,8 @@ export interface InvitationTemplateProps {
   2. **Phase 2**: Invitation Engine wildcard `Subdomain` resolution, dynamic `Template` registry, visit tracking + `RSVP` endpoints, template authoring skill, and the 3 MVP `Template` designs.
   3. **Phase 3**: Core Platform landing page + interactive preview modal, checkout + real-time `Subdomain` checker + Midtrans Snap & idempotent webhook, and the persistent Wedding Budget Planner add-on.
   4. **Phase 4**: Multi-`Invitation` User Dashboard (structured editor, section toggles, `Guest` + `wa.me`, visit analytics, `RSVP` moderation, Add-on store) and Admin Console (revenue metrics, catalog public/private management, private `Template` assignment, and `Terima Beres` impersonate edit).
+
+## Comments
+
+- Implemented across tickets `01`–`08` on branch `feat/adans-organizer-mvp` (merged through `684eebd`, review and visual hardening in `d4ec971`).
+- Final verification: `pnpm turbo run typecheck test build --force` passed 14/14 tasks (93 tests across 20 files in `@adans/shared`, `@adans/core`, `@adans/invitations`, `@adans/platform`; Next.js production builds succeeded for both apps) plus Chromium `1440x900` and `390x844` visual verification.
