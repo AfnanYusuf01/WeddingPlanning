@@ -1,6 +1,7 @@
 "use client";
 
 import type { InvitationData, InvitationParty } from "@adans/shared";
+import { Tilt3DFrame } from "@/lib/motion-3d";
 
 interface CoupleSectionProps {
   data: InvitationData;
@@ -16,9 +17,16 @@ function CoupleCard({
   party: InvitationParty;
 }) {
   return (
-    <div className="space-y-3 border border-zinc-200 bg-white p-6 text-center">
+    <Tilt3DFrame
+      intensity={6}
+      sheenColor="rgba(24,24,27,0.12)"
+      innerClassName="space-y-3 border border-zinc-200 bg-white p-6 text-center shadow-xs"
+    >
       {party.photoUrl ? (
-        <div className="mx-auto h-24 w-24 overflow-hidden rounded-full border border-zinc-200 bg-zinc-50">
+        <div
+          style={{ transform: "translateZ(20px)" }}
+          className="mx-auto h-24 w-24 overflow-hidden rounded-full border border-zinc-200 bg-zinc-50"
+        >
           <img
             src={party.photoUrl}
             alt={party.fullName}
@@ -45,7 +53,7 @@ function CoupleCard({
           @{party.instagram.replace(/^@/, "")}
         </p>
       ) : null}
-    </div>
+    </Tilt3DFrame>
   );
 }
 

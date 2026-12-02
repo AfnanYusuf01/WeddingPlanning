@@ -146,17 +146,15 @@ export function Section3DReveal({
     setHasObserver(canUseIntersectionObserver());
   }, []);
 
-  if (reduceMotion || !hasObserver) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldAnimate = !reduceMotion && hasObserver;
 
   return (
     <motion.div
-      initial={{ opacity: 0.94, y: 20, rotateX: 5 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      initial={shouldAnimate ? { opacity: 0.94, y: 20, rotateX: 5 } : false}
+      whileInView={shouldAnimate ? { opacity: 1, y: 0, rotateX: 0 } : undefined}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ type: "spring", stiffness: 170, damping: 24 }}
-      style={{ transformPerspective: 1100 }}
+      style={shouldAnimate ? { transformPerspective: 1100 } : undefined}
       className={className}
     >
       {children}

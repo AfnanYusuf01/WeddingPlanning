@@ -4,6 +4,7 @@ import type { InvitationTemplateProps } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Volume2 } from "lucide-react";
 import { useRef, useState } from "react";
+import { AmbientParticles, Section3DReveal } from "@/lib/motion-3d";
 import { resolveNextSectionHref } from "@/lib/template-helpers";
 import { DeckleEdgeStrip } from "./ornaments";
 import { CoupleSection } from "./sections/Couple";
@@ -54,8 +55,10 @@ export function ClassicPaperTemplate(props: InvitationTemplateProps) {
         initial={shouldReduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
-        className="relative mx-auto min-h-dvh w-full max-w-[430px] border-x border-[#C9B292] bg-[#FAF5EC] text-[#4A3728] shadow-[0_10px_48px_rgba(74,55,40,0.12)]"
+        className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip border-x border-[#C9B292] bg-[#FAF5EC] text-[#4A3728] shadow-[0_10px_48px_rgba(74,55,40,0.12)]"
       >
+        <AmbientParticles variant="vintage" />
+
         <div className="bg-[#EAE0CE]">
           <DeckleEdgeStrip fill="#FAF5EC" />
         </div>
@@ -68,25 +71,45 @@ export function ClassicPaperTemplate(props: InvitationTemplateProps) {
           />
         ) : null}
 
-        {activeSections.quote ? <QuoteSection quote={data.quote} /> : null}
-
-        {activeSections.couple ? <CoupleSection data={data} /> : null}
-
-        {activeSections.events ? <EventsSection events={data.events} /> : null}
-
-        {activeSections.gallery ? (
-          <GallerySection photos={data.gallery} coupleLabel={coupleLabel} />
+        {activeSections.quote ? (
+          <Section3DReveal>
+            <QuoteSection quote={data.quote} />
+          </Section3DReveal>
         ) : null}
 
-        {activeSections.gifts ? <GiftsSection gifts={data.gifts} /> : null}
+        {activeSections.couple ? (
+          <Section3DReveal>
+            <CoupleSection data={data} />
+          </Section3DReveal>
+        ) : null}
+
+        {activeSections.events ? (
+          <Section3DReveal>
+            <EventsSection events={data.events} />
+          </Section3DReveal>
+        ) : null}
+
+        {activeSections.gallery ? (
+          <Section3DReveal>
+            <GallerySection photos={data.gallery} coupleLabel={coupleLabel} />
+          </Section3DReveal>
+        ) : null}
+
+        {activeSections.gifts ? (
+          <Section3DReveal>
+            <GiftsSection gifts={data.gifts} />
+          </Section3DReveal>
+        ) : null}
 
         {activeSections.rsvp ? (
-          <RsvpSection
-            defaultGuestName={guestName}
-            invitationId={invitationId}
-            initialRsvps={initialRsvps}
-            isPreview={isPreview}
-          />
+          <Section3DReveal>
+            <RsvpSection
+              defaultGuestName={guestName}
+              invitationId={invitationId}
+              initialRsvps={initialRsvps}
+              isPreview={isPreview}
+            />
+          </Section3DReveal>
         ) : null}
 
         <footer className="border-t border-[#D8C7AE] bg-[#F4ECE0] px-6 py-8 text-center">
