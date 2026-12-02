@@ -34,6 +34,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  WiseScrollReveal,
+  WiseTilt3DCard,
+} from "@/components/ui/wise-3d-motion";
 import { formatIdr } from "@/lib/utils";
 
 export interface BudgetPlannerViewProps {
@@ -117,103 +121,115 @@ export function BudgetPlannerView({
 
   if (!entitled) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-6 overflow-x-clip">
         <div>
           <Link
             href="/dashboard/addons"
-            className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold text-[#57534E] transition-colors hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Kembali ke Produk &amp; Add-on</span>
           </Link>
         </div>
 
-        <Card className="mx-auto max-w-3xl overflow-hidden border-[#E7DFD5] bg-white">
-          <CardHeader className="border-b border-[#E7DFD5] bg-[#FDF2F6]/60 pb-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Badge variant="blush">
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Add-on Terkunci</span>
-              </Badge>
-              <span className="font-serif text-2xl font-bold text-[#1C1917] tabular-nums">
-                {formatIdr(addonPrice)}
-              </span>
-            </div>
-            <CardTitle className="mt-4 flex items-center gap-2.5 text-3xl">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#ECF4F0] text-[#2D5A47]">
-                <Wallet className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span>Wedding Budget Planner</span>
-            </CardTitle>
-            <CardDescription className="max-w-2xl text-sm">
-              Kelola rencana anggaran pernikahan bersama pasangan dalam satu
-              workspace tersinkronisasi lintas ponsel dan laptop, lengkap dengan
-              perbandingan estimasi vs aktual serta ekspor CSV.
-            </CardDescription>
-          </CardHeader>
+        <WiseScrollReveal>
+          <WiseTilt3DCard
+            intensity={4}
+            ambientFloat={false}
+            className="mx-auto max-w-3xl"
+            innerClassName="rounded-3xl"
+          >
+            <Card className="overflow-hidden border-[#D8DFD4] bg-white">
+              <CardHeader className="border-b border-[#163300] bg-[#163300] pb-6 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Badge
+                    variant="blush"
+                    className="border-[#9FE870] bg-[#9FE870] text-[#163300]"
+                  >
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Add-on Terkunci</span>
+                  </Badge>
+                  <span className="font-display text-2xl font-extrabold text-[#9FE870] tabular-nums">
+                    {formatIdr(addonPrice)}
+                  </span>
+                </div>
+                <CardTitle className="mt-4 flex items-center gap-2.5 text-3xl uppercase text-white">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#9FE870] text-[#163300]">
+                    <Wallet className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span>Wedding Budget Planner</span>
+                </CardTitle>
+                <CardDescription className="max-w-2xl text-sm text-[#E8EBE6]">
+                  Kelola rencana anggaran pernikahan bersama pasangan dalam satu
+                  workspace tersinkronisasi lintas ponsel dan laptop, lengkap
+                  dengan perbandingan estimasi vs aktual serta ekspor CSV.
+                </CardDescription>
+              </CardHeader>
 
-          <CardContent className="space-y-4 pt-6">
-            <ul className="grid gap-3 sm:grid-cols-2">
-              <li className="flex items-start gap-2.5 rounded-2xl border border-[#E7DFD5] bg-[#FCF9F5] p-4 text-sm text-[#1C1917]">
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A47]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Catat pos vendor per kategori bawaan (Venue, Catering,
-                  Decoration, Attire/MUA, Documentation, Souvenir) maupun
-                  kategori kustom.
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5 rounded-2xl border border-[#E7DFD5] bg-[#FCF9F5] p-4 text-sm text-[#1C1917]">
-                <CheckCircle2
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A47]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Pantau status pembayaran Belum, DP, dan Lunas serta sisa
-                  anggaran secara real-time.
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5 rounded-2xl border border-[#E7DFD5] bg-[#FCF9F5] p-4 text-sm text-[#1C1917]">
-                <FileSpreadsheet
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#2D5A47]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Unduh rekap CSV siap olah untuk Excel atau Google Sheets kapan
-                  saja.
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5 rounded-2xl border border-[#E7DFD5] bg-[#FCF9F5] p-4 text-sm text-[#1C1917]">
-                <Sparkles
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#BE185D]"
-                  aria-hidden="true"
-                />
-                <span>
-                  Sekali buka langsung aktif selamanya di akun Anda—termasuk
-                  dalam Bundle Hemat Nikah.
-                </span>
-              </li>
-            </ul>
-          </CardContent>
+              <CardContent className="space-y-4 pt-6">
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Catat pos vendor per kategori bawaan (Venue, Catering,
+                      Decoration, Attire/MUA, Documentation, Souvenir) maupun
+                      kategori kustom.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Pantau status pembayaran Belum, DP, dan Lunas serta sisa
+                      anggaran secara real-time.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                    <FileSpreadsheet
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Unduh rekap CSV siap olah untuk Excel atau Google Sheets
+                      kapan saja.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                    <Sparkles
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Sekali buka langsung aktif selamanya di akun Anda—termasuk
+                      dalam Bundle Hemat Nikah.
+                    </span>
+                  </li>
+                </ul>
+              </CardContent>
 
-          <CardFooter className="flex-wrap justify-between gap-3 border-t border-[#E7DFD5] bg-[#FAF6F0]/60 pt-5">
-            <Link
-              href="/checkout?addon=wedding-budget-planner"
-              className={buttonClasses("primary", "lg")}
-            >
-              <span>Buka Akses Wedding Budget Planner</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/dashboard/addons"
-              className={buttonClasses("outline", "md")}
-            >
-              <span>Lihat Add-on Lainnya</span>
-            </Link>
-          </CardFooter>
-        </Card>
+              <CardFooter className="flex-wrap justify-between gap-3 border-t border-[#D8DFD4] bg-[#F2F5F0]/75 pt-5">
+                <Link
+                  href="/checkout?addon=wedding-budget-planner"
+                  className={buttonClasses("primary", "lg")}
+                >
+                  <span>Buka Akses Wedding Budget Planner</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/dashboard/addons"
+                  className={buttonClasses("outline", "md")}
+                >
+                  <span>Lihat Add-on Lainnya</span>
+                </Link>
+              </CardFooter>
+            </Card>
+          </WiseTilt3DCard>
+        </WiseScrollReveal>
       </div>
     );
   }
@@ -383,161 +399,199 @@ export function BudgetPlannerView({
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 border-b border-[#E7DFD5] pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2">
-          <Link
-            href="/dashboard/addons"
-            className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold text-[#57534E] transition-colors hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Kembali ke Produk &amp; Add-on</span>
-          </Link>
+    <div className="space-y-8 overflow-x-clip">
+      <WiseScrollReveal>
+        <div className="flex flex-col gap-4 border-b border-[#D8DFD4] pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2">
+            <Link
+              href="/dashboard/addons"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kembali ke Produk &amp; Add-on</span>
+            </Link>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Badge variant="sage">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Entitlement Aktif</span>
-            </Badge>
-            <span className="text-xs font-medium text-[#57534E] tabular-nums">
-              {summary.totalItems} pos tercatat
-            </span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Badge variant="sage">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Entitlement Aktif</span>
+              </Badge>
+              <span className="text-xs font-semibold text-[#3B4238] tabular-nums">
+                {summary.totalItems} pos tercatat
+              </span>
+            </div>
+
+            <h1 className="font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+              Wedding Budget Planner
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-[#3B4238]">
+              Pantau estimasi vs biaya aktual pernikahan Anda di seluruh
+              perangkat dengan status pembayaran terstruktur.
+            </p>
           </div>
 
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-[#1C1917] sm:text-4xl">
-            Wedding Budget Planner
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            Pantau estimasi vs biaya aktual pernikahan Anda di seluruh
-            perangkat dengan status pembayaran terstruktur.
-          </p>
-        </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {externalDeliveryUrl ? (
+              <a
+                href={externalDeliveryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses("outline", "md")}
+              >
+                <FileSpreadsheet
+                  className="h-4 w-4 text-[#163300]"
+                  aria-hidden="true"
+                />
+                <span>Buka Template Eksternal (Sheets / Notion)</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {externalDeliveryUrl ? (
             <a
-              href={externalDeliveryUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClasses("outline", "md")}
+              href="/api/addons/budget-planner/export"
+              download="wedding-budget-planner.csv"
+              className={buttonClasses("sage", "md")}
             >
-              <FileSpreadsheet
-                className="h-4 w-4 text-[#2D5A47]"
-                aria-hidden="true"
-              />
-              <span>Buka Template Eksternal (Sheets / Notion)</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Unduh CSV</span>
             </a>
-          ) : null}
-
-          <a
-            href="/api/addons/budget-planner/export"
-            download="wedding-budget-planner.csv"
-            className={buttonClasses("sage", "md")}
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Unduh CSV</span>
-          </a>
+          </div>
         </div>
-      </div>
+      </WiseScrollReveal>
 
       {/* KPI Summary Cards */}
       <section
         aria-label="Ringkasan Anggaran"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardDescription className="text-xs font-semibold uppercase tracking-wider text-[#78716C]">
-              Total Estimasi
-            </CardDescription>
-            <CardTitle className="text-2xl tabular-nums">
-              {formatIdr(summary.totalEstimated)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-[#57534E]">
-            Target anggaran dari seluruh kategori
-          </CardContent>
-        </Card>
+        <WiseScrollReveal>
+          <WiseTilt3DCard
+            intensity={5}
+            ambientFloat={false}
+            className="h-full"
+            innerClassName="h-full rounded-3xl"
+          >
+            <Card className="h-full border-[#D8DFD4] bg-white">
+              <CardHeader className="pb-2">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#5D6658]">
+                  Total Estimasi
+                </CardDescription>
+                <CardTitle className="text-2xl font-extrabold text-[#0E0F0C] tabular-nums">
+                  {formatIdr(summary.totalEstimated)}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-[#3B4238]">
+                Target anggaran dari seluruh kategori
+              </CardContent>
+            </Card>
+          </WiseTilt3DCard>
+        </WiseScrollReveal>
 
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardDescription className="text-xs font-semibold uppercase tracking-wider text-[#78716C]">
-              Realisasi Aktual
-            </CardDescription>
-            <CardTitle className="text-2xl text-[#BE185D] tabular-nums">
-              {formatIdr(summary.totalActual)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-[#57534E]">
-            Total biaya tercatat sudah keluar
-          </CardContent>
-        </Card>
+        <WiseScrollReveal delay={0.04}>
+          <WiseTilt3DCard
+            intensity={5}
+            ambientFloat={false}
+            className="h-full"
+            innerClassName="h-full rounded-3xl"
+          >
+            <Card className="h-full border-[#163300] bg-[#163300] text-white shadow-[0_18px_40px_-24px_rgba(22,51,0,0.65)]">
+              <CardHeader className="pb-2">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#9FE870]">
+                  Realisasi Aktual
+                </CardDescription>
+                <CardTitle className="text-2xl font-extrabold text-white tabular-nums">
+                  {formatIdr(summary.totalActual)}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-[#E8EBE6]">
+                Total biaya tercatat sudah keluar
+              </CardContent>
+            </Card>
+          </WiseTilt3DCard>
+        </WiseScrollReveal>
 
-        <Card className="bg-white">
-          <CardHeader className="pb-2">
-            <CardDescription className="text-xs font-semibold uppercase tracking-wider text-[#78716C]">
-              Sisa / Selisih Anggaran
-            </CardDescription>
-            <CardTitle
-              className={`text-2xl tabular-nums ${
-                summary.remainingVariance < 0
-                  ? "text-[#B91C1C]"
-                  : "text-[#2D5A47]"
-              }`}
-            >
-              {formatIdr(summary.remainingVariance)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-[#57534E]">
-            {summary.remainingVariance < 0
-              ? "Melebihi estimasi awal"
-              : "Masih dalam batas estimasi"}
-          </CardContent>
-        </Card>
+        <WiseScrollReveal delay={0.08}>
+          <WiseTilt3DCard
+            intensity={5}
+            ambientFloat={false}
+            className="h-full"
+            innerClassName="h-full rounded-3xl"
+          >
+            <Card className="h-full border-[#D8DFD4] bg-white">
+              <CardHeader className="pb-2">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#5D6658]">
+                  Sisa / Selisih Anggaran
+                </CardDescription>
+                <CardTitle
+                  className={`text-2xl font-extrabold tabular-nums ${
+                    summary.remainingVariance < 0
+                      ? "text-[#B91C1C]"
+                      : "text-[#163300]"
+                  }`}
+                >
+                  {formatIdr(summary.remainingVariance)}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-[#3B4238]">
+                {summary.remainingVariance < 0
+                  ? "Melebihi estimasi awal"
+                  : "Masih dalam batas estimasi"}
+              </CardContent>
+            </Card>
+          </WiseTilt3DCard>
+        </WiseScrollReveal>
 
-        <Card className="bg-[#ECF4F0]/60">
-          <CardHeader className="pb-2">
-            <CardDescription className="text-xs font-semibold uppercase tracking-wider text-[#2D5A47]">
-              Status Pembayaran
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-1.5 text-xs tabular-nums">
-            <div className="flex items-center justify-between">
-              <span className="text-[#57534E]">
-                Belum ({summary.byStatus.belum.count})
-              </span>
-              <span className="font-semibold text-[#1C1917]">
-                {formatIdr(summary.byStatus.belum.estimatedAmount)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[#9A5B13]">
-                DP ({summary.byStatus.dp.count})
-              </span>
-              <span className="font-semibold text-[#9A5B13]">
-                {formatIdr(summary.byStatus.dp.actualAmount)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[#2D5A47]">
-                Lunas ({summary.byStatus.lunas.count})
-              </span>
-              <span className="font-semibold text-[#2D5A47]">
-                {formatIdr(summary.byStatus.lunas.actualAmount)}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
+        <WiseScrollReveal delay={0.12}>
+          <WiseTilt3DCard
+            intensity={5}
+            ambientFloat={false}
+            className="h-full"
+            innerClassName="h-full rounded-3xl"
+          >
+            <Card className="h-full border-[#9FE870] bg-[#EDFCE4]">
+              <CardHeader className="pb-2">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#163300]">
+                  Status Pembayaran
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-1.5 text-xs tabular-nums">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#3B4238]">
+                    Belum ({summary.byStatus.belum.count})
+                  </span>
+                  <span className="font-bold text-[#0E0F0C]">
+                    {formatIdr(summary.byStatus.belum.estimatedAmount)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#9A5B13]">
+                    DP ({summary.byStatus.dp.count})
+                  </span>
+                  <span className="font-bold text-[#9A5B13]">
+                    {formatIdr(summary.byStatus.dp.actualAmount)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#163300]">
+                    Lunas ({summary.byStatus.lunas.count})
+                  </span>
+                  <span className="font-bold text-[#163300]">
+                    {formatIdr(summary.byStatus.lunas.actualAmount)}
+                  </span>
+                </div>
+              </CardContent>
+            </Card>
+          </WiseTilt3DCard>
+        </WiseScrollReveal>
       </section>
 
       {feedback ? (
         <div
           role={feedback.type === "error" ? "alert" : "status"}
-          className={`rounded-2xl border px-4 py-3 text-xs font-medium ${
+          className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
             feedback.type === "error"
               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-              : "border-[#C3DDD0] bg-[#ECF4F0] text-[#2D5A47]"
+              : "border-[#9FE870] bg-[#EDFCE4] text-[#163300]"
           }`}
         >
           {feedback.message}
@@ -545,10 +599,10 @@ export function BudgetPlannerView({
       ) : null}
 
       {/* Add Budget Item Form */}
-      <Card>
+      <Card className="border-[#D8DFD4]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-xl">
-            <Plus className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
+          <CardTitle className="flex items-center gap-2 text-xl uppercase">
+            <Plus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
             <span>Tambah Pos Anggaran (Budget Item)</span>
           </CardTitle>
           <CardDescription>
@@ -557,11 +611,14 @@ export function BudgetPlannerView({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleCreateItem} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <form
+            onSubmit={handleCreateItem}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6"
+          >
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-category"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-bold text-[#0E0F0C]"
               >
                 Kategori
               </label>
@@ -569,7 +626,7 @@ export function BudgetPlannerView({
                 id="budget-category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="flex h-10 w-full rounded-xl border border-[#D6CBBF] bg-white px-3 text-sm text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+                className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
               >
                 {DEFAULT_BUDGET_CATEGORIES.map((category) => (
                   <option key={category} value={category}>
@@ -584,7 +641,7 @@ export function BudgetPlannerView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="budget-custom-category"
-                  className="block text-xs font-semibold text-[#1C1917]"
+                  className="block text-xs font-bold text-[#0E0F0C]"
                 >
                   Nama Kategori Kustom
                 </label>
@@ -601,7 +658,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5 lg:col-span-2">
               <label
                 htmlFor="budget-item-name"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-bold text-[#0E0F0C]"
               >
                 Nama Pos / Vendor
               </label>
@@ -617,7 +674,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-estimated"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-bold text-[#0E0F0C]"
               >
                 Estimasi (Rp)
               </label>
@@ -637,7 +694,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-actual"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-bold text-[#0E0F0C]"
               >
                 Aktual (Rp)
               </label>
@@ -657,7 +714,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-status"
-                className="block text-xs font-semibold text-[#1C1917]"
+                className="block text-xs font-bold text-[#0E0F0C]"
               >
                 Status
               </label>
@@ -667,7 +724,7 @@ export function BudgetPlannerView({
                 onChange={(e) =>
                   setStatus(e.target.value as BudgetPaymentStatus)
                 }
-                className="flex h-10 w-full rounded-xl border border-[#D6CBBF] bg-white px-3 text-sm text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+                className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
               >
                 <option value="belum">Belum</option>
                 <option value="dp">DP</option>
@@ -675,7 +732,7 @@ export function BudgetPlannerView({
               </select>
             </div>
 
-            <div className="sm:col-span-2 lg:col-span-6 flex justify-end">
+            <div className="flex justify-end sm:col-span-2 lg:col-span-6">
               <Button type="submit" disabled={submitting}>
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>{submitting ? "Menyimpan..." : "Tambah Item"}</span>
@@ -686,9 +743,11 @@ export function BudgetPlannerView({
       </Card>
 
       {/* Budget Items Table */}
-      <Card>
+      <Card className="border-[#D8DFD4]">
         <CardHeader>
-          <CardTitle className="text-xl">Daftar Pos Anggaran</CardTitle>
+          <CardTitle className="text-xl uppercase">
+            Daftar Pos Anggaran
+          </CardTitle>
           <CardDescription>
             Perbarui nominal aktual atau ubah status pembayaran langsung di
             tabel.
@@ -696,7 +755,7 @@ export function BudgetPlannerView({
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D6CBBF] bg-[#FCF9F5] px-6 py-10 text-center text-sm text-[#57534E]">
+            <div className="rounded-2xl border border-dashed border-[#D8DFD4] bg-[#F2F5F0] px-6 py-10 text-center text-sm text-[#3B4238]">
               Belum ada pos anggaran tercatat. Mulai tambahkan kebutuhan
               pernikahan pertama Anda di formulir atas.
             </div>
@@ -704,7 +763,7 @@ export function BudgetPlannerView({
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E7DFD5] text-xs font-semibold uppercase tracking-wider text-[#78716C]">
+                  <tr className="border-b border-[#D8DFD4] text-xs font-bold uppercase tracking-wider text-[#5D6658]">
                     <th className="py-3 pr-4">Kategori</th>
                     <th className="py-3 pr-4">Nama Pos</th>
                     <th className="py-3 pr-4 text-right">Estimasi</th>
@@ -713,15 +772,18 @@ export function BudgetPlannerView({
                     <th className="py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7DFD5]">
+                <tbody className="divide-y divide-[#D8DFD4]">
                   {items.map((item) => {
                     const isEditing = editingId === item.id && editDraft !== null;
                     const isBusy = busyItemId === item.id;
                     const meta = STATUS_META[item.status];
 
                     return (
-                      <tr key={item.id} className="align-middle">
-                        <td className="py-3 pr-4 font-medium text-[#1C1917]">
+                      <tr
+                        key={item.id}
+                        className="align-middle transition-colors hover:bg-[#F2F5F0]/60"
+                      >
+                        <td className="py-3 pr-4 font-semibold text-[#0E0F0C]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit kategori"
@@ -738,7 +800,7 @@ export function BudgetPlannerView({
                             item.category
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-[#1C1917]">
+                        <td className="py-3 pr-4 text-[#0E0F0C]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit nama pos"
@@ -755,7 +817,7 @@ export function BudgetPlannerView({
                             item.itemName
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-right tabular-nums text-[#57534E]">
+                        <td className="py-3 pr-4 text-right tabular-nums text-[#3B4238]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit estimasi"
@@ -774,7 +836,7 @@ export function BudgetPlannerView({
                             formatIdr(item.estimatedAmount)
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-right font-semibold tabular-nums text-[#1C1917]">
+                        <td className="py-3 pr-4 text-right font-bold tabular-nums text-[#0E0F0C]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit aktual"
@@ -804,7 +866,7 @@ export function BudgetPlannerView({
                                   status: e.target.value as BudgetPaymentStatus,
                                 })
                               }
-                              className="h-9 rounded-xl border border-[#D6CBBF] bg-white px-2.5 text-xs font-semibold text-[#1C1917]"
+                              className="h-9 rounded-xl border border-[#D8DFD4] bg-white px-2.5 text-xs font-bold text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
                             >
                               <option value="belum">Belum</option>
                               <option value="dp">DP</option>

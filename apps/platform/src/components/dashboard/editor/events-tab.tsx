@@ -52,17 +52,17 @@ export function EventsTab({ data, onChange }: EventsTabProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-[#1C1917]">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C]">
             Rangkaian Acara &amp; Peta Lokasi
           </h2>
-          <p className="text-xs text-[#57534E]">
+          <p className="text-xs text-[#3B4238]">
             Tambahkan jadwal Akad Nikah, Pemberkatan, Resepsi, atau Ngunduh
             Mantu beserta tautan Google Maps.
           </p>
         </div>
 
         <Button type="button" variant="outline" size="md" onClick={addEvent}>
-          <CalendarPlus className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
+          <CalendarPlus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
           <span>Tambah Acara</span>
         </Button>
       </div>

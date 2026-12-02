@@ -115,9 +115,9 @@ function PartyEditorCard({
             <div className="flex items-center gap-2">
               <label
                 htmlFor={`${idPrefix}-photo`}
-                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#D6CBBF] bg-white px-3.5 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FAF6F0]"
+                className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#D8DFD4] bg-white px-4 text-xs font-bold text-[#0E0F0C] transition-colors hover:border-[#163300] hover:bg-[#EDFCE4]"
               >
-                <ImagePlus className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
+                <ImagePlus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
                 <span>{uploading ? "Mengunggah..." : "Pilih Foto"}</span>
                 <input
                   id={`${idPrefix}-photo`}
@@ -234,9 +234,9 @@ export function CoupleTab({ invitationId, data, onChange }: CoupleTabProps) {
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor="cover-image-upload"
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#D6CBBF] bg-white px-4 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FAF6F0]"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-[#D8DFD4] bg-white px-4 text-xs font-bold text-[#0E0F0C] transition-colors hover:border-[#163300] hover:bg-[#EDFCE4]"
             >
-              <ImagePlus className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
+              <ImagePlus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
               <span>
                 {uploadingTarget === "cover"
                   ? "Mengompresi & Mengunggah..."
