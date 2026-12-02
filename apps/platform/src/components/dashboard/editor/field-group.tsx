@@ -17,15 +17,15 @@ export function FieldGroup({
     <div className="space-y-1.5">
       <label
         htmlFor={htmlFor}
-        className="block text-xs font-semibold text-[#1C1917]"
+        className="block text-xs font-bold text-[#0E0F0C]"
       >
         {label}
       </label>
       {children}
-      {hint ? <p className="text-[11px] text-[#78716C]">{hint}</p> : null}
+      {hint ? <p className="text-[11px] text-[#5D6658]">{hint}</p> : null}
     </div>
   );
 }
 
 export const TEXTAREA_CLASSES =
-  "flex min-h-[96px] w-full rounded-xl border border-[#D6CBBF] bg-white px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#78716C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2";
+  "flex min-h-[96px] w-full rounded-xl border border-[#D8DFD4] bg-white px-3.5 py-2.5 text-sm text-[#0E0F0C] placeholder:text-[#5D6658] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2";

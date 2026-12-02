@@ -32,6 +32,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import {
+  WiseScrollReveal,
+  WiseTilt3DCard,
+} from "@/components/ui/wise-3d-motion";
 import { buildInvitationPublicUrl, cn, formatIdr } from "@/lib/utils";
 
 declare global {
@@ -422,7 +426,7 @@ export function CheckoutView({
     : "https://app.sandbox.midtrans.com/snap/snap.js";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 overflow-x-clip">
       {isMidtransConfigured && midtransClientKey ? (
         <Script
           src={snapScriptUrl}
@@ -431,41 +435,43 @@ export function CheckoutView({
         />
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-[#57534E] hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Kembali ke Dashboard</span>
-          </Link>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-[#1C1917] sm:text-4xl">
-            {isDraftActivation
-              ? "Aktivasi Undangan & Checkout"
-              : "Checkout Add-on Ekosistem"}
-          </h1>
-          <p className="mt-1 text-sm text-[#57534E]">
-            {isDraftActivation
-              ? "Pilih Subdomain publik Anda, tambahkan Add-on opsional, lalu selesaikan pembayaran via Midtrans Snap."
-              : "Buka akses Produk Digital, layanan Terima Beres, atau upgrade fitur untuk undangan aktif Anda."}
-          </p>
-        </div>
+      <WiseScrollReveal>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8DFD4] pb-5">
+          <div>
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kembali ke Dashboard</span>
+            </Link>
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+              {isDraftActivation
+                ? "Aktivasi Undangan & Checkout"
+                : "Checkout Add-on Ekosistem"}
+            </h1>
+            <p className="mt-1 text-sm text-[#3B4238]">
+              {isDraftActivation
+                ? "Pilih Subdomain publik Anda, tambahkan Add-on opsional, lalu selesaikan pembayaran via Midtrans Snap."
+                : "Buka akses Produk Digital, layanan Terima Beres, atau upgrade fitur untuk undangan aktif Anda."}
+            </p>
+          </div>
 
-        <Badge variant={isMidtransConfigured ? "blush" : "sage"}>
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>
-            {isMidtransConfigured
-              ? "Midtrans Snap Aktif"
-              : "Mode Demo Lokal Midtrans"}
-          </span>
-        </Badge>
-      </div>
+          <Badge variant={isMidtransConfigured ? "blush" : "sage"}>
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>
+              {isMidtransConfigured
+                ? "Midtrans Snap Aktif"
+                : "Mode Demo Lokal Midtrans"}
+            </span>
+          </Badge>
+        </div>
+      </WiseScrollReveal>
 
       {errorMessage ? (
         <div
           role="alert"
-          className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#B91C1C]"
+          className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-semibold text-[#B91C1C]"
         >
           {errorMessage}
         </div>
@@ -484,16 +490,16 @@ export function CheckoutView({
                 aria-hidden="true"
               />
               <div>
-                <CardTitle className="text-xl text-[#1C1917]">
+                <CardTitle className="text-xl uppercase text-[#0E0F0C]">
                   Pembayaran Lunas — Pilih Subdomain Pengganti
                 </CardTitle>
-                <CardDescription className="text-[#57534E]">
+                <CardDescription className="text-[#3B4238]">
                   Transaksi{" "}
-                  <strong className="text-[#1C1917]">
+                  <strong className="text-[#0E0F0C]">
                     {conflictOrder.midtransOrderId}
                   </strong>{" "}
                   telah berhasil dibayar, namun subdomain{" "}
-                  <strong className="text-[#1C1917]">
+                  <strong className="text-[#0E0F0C]">
                     {String(
                       conflictOrder.checkoutContext.conflict_subdomain ??
                         conflictOrder.checkoutContext.subdomain ??
@@ -510,12 +516,12 @@ export function CheckoutView({
           <CardContent className="space-y-3">
             <label
               htmlFor={conflictInputId}
-              className="block text-xs font-semibold text-[#1C1917]"
+              className="block text-xs font-bold text-[#0E0F0C]"
             >
               Subdomain Pengganti
             </label>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D6CBBF] bg-white px-3">
+              <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D8DFD4] bg-white px-3 focus-within:border-[#163300] focus-within:ring-2 focus-within:ring-[#163300]/25">
                 <Input
                   id={conflictInputId}
                   value={conflictChecker.value}
@@ -523,7 +529,7 @@ export function CheckoutView({
                   placeholder="misal: budi-ani-2026"
                   className="border-0 px-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
-                <span className="shrink-0 text-xs font-medium text-[#57534E]">
+                <span className="shrink-0 text-xs font-semibold text-[#3B4238]">
                   .{rootDomain}
                 </span>
               </div>
@@ -563,26 +569,26 @@ export function CheckoutView({
 
       {/* Paid / Activated Success Panel */}
       {paidOrder ? (
-        <Card className="border-[#C3DDD0] bg-[#ECF4F0]/60">
+        <Card className="border-[#9FE870] bg-[#EDFCE4]">
           <CardHeader>
             <div className="flex items-start gap-3">
               <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#2D5A47]"
+                className="mt-0.5 h-6 w-6 shrink-0 text-[#163300]"
                 aria-hidden="true"
               />
               <div>
-                <CardTitle className="text-2xl text-[#1C1917]">
+                <CardTitle className="text-2xl uppercase text-[#163300]">
                   {activatedInvitation
                     ? "Pembayaran Lunas & Undangan Berhasil Diaktifkan"
                     : "Pembayaran Lunas & Add-on Berhasil Dibuka"}
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-[#3B4238]">
                   Order{" "}
-                  <strong className="text-[#1C1917]">
+                  <strong className="text-[#0E0F0C]">
                     {paidOrder.midtransOrderId}
                   </strong>{" "}
                   sebesar{" "}
-                  <strong className="tabular-nums text-[#1C1917]">
+                  <strong className="tabular-nums text-[#0E0F0C]">
                     {formatIdr(paidOrder.totalAmount)}
                   </strong>{" "}
                   telah tercatat lunas.
@@ -592,9 +598,9 @@ export function CheckoutView({
           </CardHeader>
 
           {activatedInvitation && activatedInvitation.subdomain ? (
-            <CardContent className="space-y-2 text-sm text-[#1C1917]">
-              <div className="rounded-xl border border-[#C3DDD0] bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#2D5A47]">
+            <CardContent className="space-y-2 text-sm text-[#0E0F0C]">
+              <div className="rounded-2xl border border-[#9FE870] bg-white p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#163300]">
                   Tautan Undangan Publik
                 </p>
                 <a
@@ -604,16 +610,16 @@ export function CheckoutView({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 font-semibold text-[#BE185D] underline-offset-2 hover:underline"
+                  className="mt-1 inline-flex items-center gap-1.5 font-bold text-[#163300] underline decoration-[#9FE870] decoration-2 underline-offset-4 hover:text-[#224E00]"
                 >
                   <span>
                     {activatedInvitation.subdomain}.{rootDomain}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
-                <p className="mt-2 text-xs text-[#57534E]">
+                <p className="mt-2 text-xs text-[#3B4238]">
                   Masa aktif berlaku hingga{" "}
-                  <strong className="text-[#1C1917]">
+                  <strong className="text-[#0E0F0C]">
                     {formatExpiryDate(activatedInvitation.expiresAt)}
                   </strong>
                   {activatedInvitation.features.remove_watermark
@@ -627,7 +633,7 @@ export function CheckoutView({
           <CardFooter className="flex-wrap">
             <Link
               href="/dashboard/addons"
-              className={buttonClasses("primary", "md")}
+              className={buttonClasses("sage", "md")}
             >
               <span>Buka Produk &amp; Add-on Saya</span>
             </Link>
@@ -645,342 +651,364 @@ export function CheckoutView({
         </Card>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-6">
           {/* Case A: Target Draft Invitation & Subdomain Checker */}
           {isDraftActivation && targetInvitation ? (
-            <Card>
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="gold">Draft Siap Aktivasi</Badge>
-                  <span className="text-xs font-medium text-[#57534E]">
-                    Template terkunci otomatis setelah lunas
-                  </span>
-                </div>
-                <CardTitle className="mt-2 text-2xl">
-                  {targetInvitation.contentData.groom.nickName} &amp;{" "}
-                  {targetInvitation.contentData.bride.nickName}
-                </CardTitle>
-                <CardDescription>
-                  Template:{" "}
-                  <strong className="text-[#1C1917]">
-                    {targetTemplate?.name ?? targetInvitation.templateSlug}
-                  </strong>{" "}
-                  (
-                  <span className="tabular-nums font-semibold text-[#1C1917]">
-                    {formatIdr(targetTemplate?.price ?? 0)}
-                  </span>{" "}
-                  / 1 tahun aktif)
-                </CardDescription>
-              </CardHeader>
-
-              <CardContent className="space-y-3 border-t border-[#E7DFD5] pt-5">
-                <label
-                  htmlFor={subInputId}
-                  className="flex items-center gap-2 text-xs font-semibold text-[#1C1917]"
-                >
-                  <Globe
-                    className="h-4 w-4 text-[#BE185D]"
-                    aria-hidden="true"
-                  />
-                  <span>Pilih Subdomain Undangan</span>
-                </label>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D6CBBF] bg-[#FCF9F5] px-3 focus-within:border-[#BE185D] focus-within:ring-2 focus-within:ring-[#BE185D]/30">
-                    <Input
-                      id={subInputId}
-                      value={subdomainChecker.value}
-                      onChange={(e) =>
-                        subdomainChecker.handleChange(e.target.value)
-                      }
-                      placeholder="nama-pasangan"
-                      disabled={Boolean(pendingOrder || paidOrder)}
-                      className="border-0 bg-transparent px-0 font-semibold focus-visible:ring-0 focus-visible:ring-offset-0"
-                    />
-                    <span className="shrink-0 text-xs font-medium text-[#57534E]">
-                      .{rootDomain}
+            <WiseScrollReveal>
+              <Card className="border-[#D8DFD4]">
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge variant="gold">Draft Siap Aktivasi</Badge>
+                    <span className="text-xs font-semibold text-[#5D6658]">
+                      Template terkunci otomatis setelah lunas
                     </span>
                   </div>
+                  <CardTitle className="mt-2 text-2xl">
+                    {targetInvitation.contentData.groom.nickName} &amp;{" "}
+                    {targetInvitation.contentData.bride.nickName}
+                  </CardTitle>
+                  <CardDescription>
+                    Template:{" "}
+                    <strong className="text-[#0E0F0C]">
+                      {targetTemplate?.name ?? targetInvitation.templateSlug}
+                    </strong>{" "}
+                    (
+                    <span className="font-bold text-[#163300] tabular-nums">
+                      {formatIdr(targetTemplate?.price ?? 0)}
+                    </span>{" "}
+                    / 1 tahun aktif)
+                  </CardDescription>
+                </CardHeader>
 
-                  {subBadge ? (
-                    <span
-                      role="status"
-                      aria-live="polite"
-                      className={cn(
-                        "rounded-full px-3 py-1 text-xs font-semibold",
-                        subBadge.tone === "sage" &&
-                          "bg-[#ECF4F0] text-[#2D5A47]",
-                        subBadge.tone === "destructive" &&
-                          "bg-[#FEF2F2] text-[#B91C1C]",
-                        subBadge.tone === "neutral" &&
-                          "bg-[#F4EDE4] text-[#57534E]"
-                      )}
-                    >
-                      {subBadge.label}
-                    </span>
-                  ) : null}
-                </div>
+                <CardContent className="space-y-3 border-t border-[#D8DFD4] pt-5">
+                  <label
+                    htmlFor={subInputId}
+                    className="flex items-center gap-2 text-xs font-bold text-[#0E0F0C]"
+                  >
+                    <Globe
+                      className="h-4 w-4 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>Pilih Subdomain Undangan</span>
+                  </label>
 
-                <p className="text-xs text-[#57534E]">
-                  Minimal 3 huruf kecil, angka, atau tanda hubung. Kata sistem
-                  seperti <code className="font-semibold">www</code>,{" "}
-                  <code className="font-semibold">admin</code>,{" "}
-                  <code className="font-semibold">api</code> otomatis ditolak.
-                </p>
-              </CardContent>
-            </Card>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D8DFD4] bg-[#F2F5F0] px-3 focus-within:border-[#163300] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#163300]/25">
+                      <Input
+                        id={subInputId}
+                        value={subdomainChecker.value}
+                        onChange={(e) =>
+                          subdomainChecker.handleChange(e.target.value)
+                        }
+                        placeholder="nama-pasangan"
+                        disabled={Boolean(pendingOrder || paidOrder)}
+                        className="border-0 bg-transparent px-0 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
+                      />
+                      <span className="shrink-0 text-xs font-semibold text-[#3B4238]">
+                        .{rootDomain}
+                      </span>
+                    </div>
+
+                    {subBadge ? (
+                      <span
+                        role="status"
+                        aria-live="polite"
+                        className={cn(
+                          "rounded-full border px-3 py-1 text-xs font-bold",
+                          subBadge.tone === "sage" &&
+                            "border-[#9FE870] bg-[#EDFCE4] text-[#163300]",
+                          subBadge.tone === "destructive" &&
+                            "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]",
+                          subBadge.tone === "neutral" &&
+                            "border-[#D8DFD4] bg-[#E8EBE6] text-[#3B4238]"
+                        )}
+                      >
+                        {subBadge.label}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <p className="text-xs text-[#3B4238]">
+                    Minimal 3 huruf kecil, angka, atau tanda hubung. Kata sistem
+                    seperti <code className="font-bold text-[#0E0F0C]">www</code>
+                    , <code className="font-bold text-[#0E0F0C]">admin</code>,{" "}
+                    <code className="font-bold text-[#0E0F0C]">api</code>{" "}
+                    otomatis ditolak.
+                  </p>
+                </CardContent>
+              </Card>
+            </WiseScrollReveal>
           ) : null}
 
           {/* Add-on Selection Checkboxes */}
-          <Card>
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Layers
-                  className="h-5 w-5 text-[#BE185D]"
-                  aria-hidden="true"
-                />
-                <CardTitle className="text-2xl">
-                  {isDraftActivation
-                    ? "Tambah Add-on Ekosistem (Opsional)"
-                    : "Pilih Add-on untuk Dibeli"}
-                </CardTitle>
-              </div>
-              <CardDescription>
-                Centang fitur atau produk digital tambahan. Total biaya
-                dihitung otomatis secara real-time.
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="space-y-3">
-              {addonProducts.map((addon) => {
-                const checked = selectedSlugs.includes(addon.slug);
-                const includedList = Array.isArray(
-                  addon.metadata.included_slugs
-                )
-                  ? addon.metadata.included_slugs.filter(
-                      (s): s is string => typeof s === "string"
-                    )
-                  : [];
-
-                return (
-                  <label
-                    key={addon.id}
-                    className={cn(
-                      "flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-4 transition-colors",
-                      checked
-                        ? "border-[#BE185D] bg-[#FDF2F6]/55"
-                        : "border-[#E7DFD5] bg-[#FCF9F5] hover:border-[#D6CBBF]"
-                    )}
-                  >
-                    <div className="flex items-start gap-3">
-                      <input
-                        type="checkbox"
-                        aria-label={addon.name}
-                        checked={checked}
-                        disabled={Boolean(pendingOrder || paidOrder)}
-                        onChange={() => toggleAddon(addon.slug)}
-                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#BE185D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
-                      />
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-bold text-[#1C1917]">
-                            {addon.name}
-                          </span>
-                          <Badge variant="default" className="px-2 py-0 text-[10px]">
-                            {getAddonTypeLabel(addon)}
-                          </Badge>
-                        </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#57534E]">
-                          {addon.description}
-                        </p>
-                        {includedList.length > 0 ? (
-                          <p className="mt-1.5 text-[11px] font-medium text-[#2D5A47]">
-                            Termasuk:{" "}
-                            {includedList
-                              .map((s) => productBySlug.get(s)?.name ?? s)
-                              .join(" + ")}
-                          </p>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    <span className="shrink-0 text-sm font-bold text-[#1C1917] tabular-nums">
-                      +{formatIdr(addon.price)}
-                    </span>
-                  </label>
-                );
-              })}
-
-              {/* Case B: Target Invitation selector when feature_upgrade is selected */}
-              {needsInvitationScope ? (
-                <div className="mt-4 rounded-2xl border border-[#E7DFD5] bg-[#F4EDE4]/70 p-4">
-                  <label
-                    htmlFor={targetSelectId}
-                    className="block text-xs font-semibold text-[#1C1917]"
-                  >
-                    Undangan Tujuan untuk Upgrade Fitur
-                  </label>
-
-                  {eligibleInvitations.length === 0 ? (
-                    <p className="mt-1.5 text-xs text-[#B91C1C]">
-                      Anda belum memiliki Undangan berstatus aktif/kedaluwarsa.{" "}
-                      <Link href="/dashboard" className="underline">
-                        Aktifkan draft undangan terlebih dahulu
-                      </Link>{" "}
-                      untuk membeli Hapus Watermark atau Perpanjang +1 Tahun.
-                    </p>
-                  ) : (
-                    <select
-                      id={targetSelectId}
-                      value={selectedTargetInvId}
-                      disabled={Boolean(pendingOrder || paidOrder)}
-                      onChange={(e) => setSelectedTargetInvId(e.target.value)}
-                      className="mt-2 flex h-10 w-full rounded-xl border border-[#D6CBBF] bg-white px-3 text-sm text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
-                    >
-                      {eligibleInvitations.map((inv) => (
-                        <option key={inv.id} value={inv.id}>
-                          {inv.contentData.groom.nickName} &amp;{" "}
-                          {inv.contentData.bride.nickName} (
-                          {inv.subdomain ?? inv.templateSlug})
-                        </option>
-                      ))}
-                    </select>
-                  )}
+          <WiseScrollReveal delay={0.04}>
+            <Card className="border-[#D8DFD4]">
+              <CardHeader>
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#EDFCE4] text-[#163300]">
+                    <Layers className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <CardTitle className="text-xl uppercase sm:text-2xl">
+                    {isDraftActivation
+                      ? "Tambah Add-on Ekosistem (Opsional)"
+                      : "Pilih Add-on untuk Dibeli"}
+                  </CardTitle>
                 </div>
-              ) : null}
-            </CardContent>
-          </Card>
+                <CardDescription>
+                  Centang fitur atau produk digital tambahan. Total biaya
+                  dihitung otomatis secara real-time.
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent className="space-y-3">
+                {addonProducts.map((addon) => {
+                  const checked = selectedSlugs.includes(addon.slug);
+                  const includedList = Array.isArray(
+                    addon.metadata.included_slugs
+                  )
+                    ? addon.metadata.included_slugs.filter(
+                        (s): s is string => typeof s === "string"
+                      )
+                    : [];
+
+                  return (
+                    <label
+                      key={addon.id}
+                      className={cn(
+                        "flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-4 transition-all",
+                        checked
+                          ? "border-[#163300] bg-[#EDFCE4] shadow-[0_6px_16px_-12px_rgba(22,51,0,0.4)]"
+                          : "border-[#D8DFD4] bg-[#F2F5F0]/75 hover:border-[#163300]/45 hover:bg-white"
+                      )}
+                    >
+                      <div className="flex items-start gap-3">
+                        <input
+                          type="checkbox"
+                          aria-label={addon.name}
+                          checked={checked}
+                          disabled={Boolean(pendingOrder || paidOrder)}
+                          onChange={() => toggleAddon(addon.slug)}
+                          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                        />
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-sm font-bold text-[#0E0F0C]">
+                              {addon.name}
+                            </span>
+                            <Badge
+                              variant={
+                                addon.type === "bundle" ? "blush" : "default"
+                              }
+                              className="px-2 py-0 text-[10px]"
+                            >
+                              {getAddonTypeLabel(addon)}
+                            </Badge>
+                          </div>
+                          <p className="mt-1 text-xs leading-relaxed text-[#3B4238]">
+                            {addon.description}
+                          </p>
+                          {includedList.length > 0 ? (
+                            <p className="mt-1.5 text-[11px] font-semibold text-[#163300]">
+                              Termasuk:{" "}
+                              {includedList
+                                .map((s) => productBySlug.get(s)?.name ?? s)
+                                .join(" + ")}
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <span className="shrink-0 text-sm font-extrabold text-[#163300] tabular-nums">
+                        +{formatIdr(addon.price)}
+                      </span>
+                    </label>
+                  );
+                })}
+
+                {/* Case B: Target Invitation selector when feature_upgrade is selected */}
+                {needsInvitationScope ? (
+                  <div className="mt-4 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4">
+                    <label
+                      htmlFor={targetSelectId}
+                      className="block text-xs font-bold text-[#0E0F0C]"
+                    >
+                      Undangan Tujuan untuk Upgrade Fitur
+                    </label>
+
+                    {eligibleInvitations.length === 0 ? (
+                      <p className="mt-1.5 text-xs text-[#B91C1C]">
+                        Anda belum memiliki Undangan berstatus
+                        aktif/kedaluwarsa.{" "}
+                        <Link href="/dashboard" className="font-bold underline">
+                          Aktifkan draft undangan terlebih dahulu
+                        </Link>{" "}
+                        untuk membeli Hapus Watermark atau Perpanjang +1 Tahun.
+                      </p>
+                    ) : (
+                      <select
+                        id={targetSelectId}
+                        value={selectedTargetInvId}
+                        disabled={Boolean(pendingOrder || paidOrder)}
+                        onChange={(e) => setSelectedTargetInvId(e.target.value)}
+                        className="mt-2 flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                      >
+                        {eligibleInvitations.map((inv) => (
+                          <option key={inv.id} value={inv.id}>
+                            {inv.contentData.groom.nickName} &amp;{" "}
+                            {inv.contentData.bride.nickName} (
+                            {inv.subdomain ?? inv.templateSlug})
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
+                ) : null}
+              </CardContent>
+            </Card>
+          </WiseScrollReveal>
         </div>
 
         {/* Order Summary & Payment Column */}
         <div className="space-y-4">
-          <Card className="sticky top-24 border-2 border-[#E7DFD5]">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <CreditCard
-                  className="h-5 w-5 text-[#BE185D]"
-                  aria-hidden="true"
-                />
-                <CardTitle className="text-2xl">Ringkasan Pembayaran</CardTitle>
-              </div>
-              <CardDescription>
-                Akun: <strong className="text-[#1C1917]">{userFullName || userEmail}</strong>
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent className="space-y-4">
-              <div className="space-y-2 border-b border-[#E7DFD5] pb-4 text-sm">
-                {isDraftActivation && targetTemplate ? (
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[#57534E]">
-                      Aktivasi Template {targetTemplate.name}
-                    </span>
-                    <span className="font-semibold text-[#1C1917] tabular-nums">
-                      {formatIdr(targetTemplate.price)}
-                    </span>
-                  </div>
-                ) : null}
-
-                {selectedAddons.map((addon) => (
-                  <div
-                    key={addon.id}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="text-[#57534E]">{addon.name}</span>
-                    <span className="font-semibold text-[#1C1917] tabular-nums">
-                      {formatIdr(addon.price)}
-                    </span>
-                  </div>
-                ))}
-
-                {!isDraftActivation && selectedAddons.length === 0 ? (
-                  <p className="text-xs text-[#78716C]">
-                    Belum ada Add-on yang dipilih.
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#57534E]">
-                  Total Tagihan
-                </span>
-                <span
-                  data-testid="checkout-total-idr"
-                  className="font-serif text-3xl font-bold text-[#1C1917] tabular-nums"
-                >
-                  {formatIdr(totalAmount)}
-                </span>
-              </div>
-
-              {pendingOrder && snapToken ? (
-                <div className="space-y-3 rounded-2xl border border-[#FBCFE8] bg-[#FDF2F6]/65 p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge variant="gold">Menunggu Pembayaran</Badge>
-                    <span className="text-[11px] font-mono text-[#57534E]">
-                      {pendingOrder.midtransOrderId}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#57534E]">
-                    Snap Token siap:{" "}
-                    <code className="font-semibold text-[#1C1917]">
-                      {snapToken}
-                    </code>
-                  </p>
-
-                  {isMidtransConfigured ? (
-                    <Button
-                      type="button"
-                      variant="primary"
-                      size="lg"
-                      className="w-full"
-                      onClick={() => window.snap?.pay(snapToken)}
-                    >
-                      <span>Buka Popup Midtrans Snap</span>
-                    </Button>
-                  ) : (
-                    <Button
-                      type="button"
-                      variant="sage"
-                      size="lg"
-                      className="w-full"
-                      disabled={simulating}
-                      onClick={handleSimulateSettlement}
-                    >
-                      <Sparkles className="h-4 w-4" aria-hidden="true" />
-                      <span>
-                        {simulating
-                          ? "Memproses Webhook Settlement..."
-                          : "Simulasi Pembayaran Lunas (Demo Lokal)"}
-                      </span>
-                    </Button>
-                  )}
-                </div>
-              ) : null}
-            </CardContent>
-
-            {!pendingOrder && !paidOrder && !conflictOrder ? (
-              <CardFooter className="flex-col items-stretch gap-2 border-t border-[#E7DFD5] pt-4">
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  className="w-full"
-                  disabled={!canCreateOrder}
-                  onClick={handleCreateCheckoutOrder}
-                >
-                  <span>
-                    {submitting
-                      ? "Membuat Tagihan Midtrans..."
-                      : "Bayar via Midtrans Snap"}
+          <WiseTilt3DCard
+            intensity={4}
+            ambientFloat={false}
+            className="sticky top-24"
+            innerClassName="rounded-3xl"
+          >
+            <Card className="border-[#163300] bg-[#163300] text-white shadow-[0_28px_58px_-28px_rgba(22,51,0,0.65)]">
+              <CardHeader>
+                <div className="flex items-center gap-2.5">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
+                    <CreditCard className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
-                </Button>
-                <p className="text-center text-[11px] text-[#78716C]">
-                  QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), &amp; E-Wallet
-                </p>
-              </CardFooter>
-            ) : null}
-          </Card>
+                  <CardTitle className="text-xl uppercase text-white sm:text-2xl">
+                    Ringkasan Pembayaran
+                  </CardTitle>
+                </div>
+                <CardDescription className="text-[#E8EBE6]">
+                  Akun:{" "}
+                  <strong className="font-bold text-[#9FE870]">
+                    {userFullName || userEmail}
+                  </strong>
+                </CardDescription>
+              </CardHeader>
+
+              <CardContent className="space-y-4">
+                <div className="space-y-2.5 border-b border-white/15 pb-4 text-sm">
+                  {isDraftActivation && targetTemplate ? (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#E8EBE6]">
+                        Aktivasi Template {targetTemplate.name}
+                      </span>
+                      <span className="font-bold text-white tabular-nums">
+                        {formatIdr(targetTemplate.price)}
+                      </span>
+                    </div>
+                  ) : null}
+
+                  {selectedAddons.map((addon) => (
+                    <div
+                      key={addon.id}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[#E8EBE6]">{addon.name}</span>
+                      <span className="font-bold text-white tabular-nums">
+                        {formatIdr(addon.price)}
+                      </span>
+                    </div>
+                  ))}
+
+                  {!isDraftActivation && selectedAddons.length === 0 ? (
+                    <p className="text-xs text-[#E8EBE6]/75">
+                      Belum ada Add-on yang dipilih.
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#9FE870]">
+                    Total Tagihan
+                  </span>
+                  <span
+                    data-testid="checkout-total-idr"
+                    className="font-display text-3xl font-extrabold text-white tabular-nums"
+                  >
+                    {formatIdr(totalAmount)}
+                  </span>
+                </div>
+
+                {pendingOrder && snapToken ? (
+                  <div className="space-y-3 rounded-2xl border border-[#9FE870]/45 bg-white/10 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="gold">Menunggu Pembayaran</Badge>
+                      <span className="font-mono text-[11px] text-[#E8EBE6]">
+                        {pendingOrder.midtransOrderId}
+                      </span>
+                    </div>
+                    <p className="break-all text-xs text-[#E8EBE6]">
+                      Snap Token siap:{" "}
+                      <code className="font-bold text-[#9FE870]">
+                        {snapToken}
+                      </code>
+                    </p>
+
+                    {isMidtransConfigured ? (
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="lg"
+                        className="w-full"
+                        onClick={() => window.snap?.pay(snapToken)}
+                      >
+                        <span>Buka Popup Midtrans Snap</span>
+                      </Button>
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="lg"
+                        className="w-full"
+                        disabled={simulating}
+                        onClick={handleSimulateSettlement}
+                      >
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
+                        <span>
+                          {simulating
+                            ? "Memproses Webhook Settlement..."
+                            : "Simulasi Pembayaran Lunas (Demo Lokal)"}
+                        </span>
+                      </Button>
+                    )}
+                  </div>
+                ) : null}
+              </CardContent>
+
+              {!pendingOrder && !paidOrder && !conflictOrder ? (
+                <CardFooter className="flex-col items-stretch gap-2 border-t border-white/15 pt-4">
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={!canCreateOrder}
+                    onClick={handleCreateCheckoutOrder}
+                  >
+                    <span>
+                      {submitting
+                        ? "Membuat Tagihan Midtrans..."
+                        : "Bayar via Midtrans Snap"}
+                    </span>
+                  </Button>
+                  <p className="text-center text-[11px] text-[#E8EBE6]/80">
+                    QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), &amp;
+                    E-Wallet
+                  </p>
+                </CardFooter>
+              ) : null}
+            </Card>
+          </WiseTilt3DCard>
         </div>
       </div>
     </div>

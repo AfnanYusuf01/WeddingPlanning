@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { WiseScrollReveal } from "@/components/ui/wise-3d-motion";
 import { CoupleTab } from "./editor/couple-tab";
 import { EventsTab } from "./editor/events-tab";
 import { GalleryTab } from "./editor/gallery-tab";
@@ -183,105 +184,109 @@ export function InvitationEditor({
   const coupleTitle = `${contentData.groom.nickName || "Mempelai Pria"} & ${contentData.bride.nickName || "Mempelai Wanita"}`;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 rounded-3xl border border-[#E7DFD5] bg-white p-5 shadow-[0_2px_8px_rgba(28,25,23,0.04)] lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-2">
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#57534E] hover:text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2 rounded-md"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Kembali ke Daftar Undangan</span>
-          </Link>
+    <div className="space-y-6 overflow-x-clip">
+      <WiseScrollReveal>
+        <div className="flex flex-col gap-4 rounded-3xl border border-[#D8DFD4] bg-white p-5 shadow-[0_8px_24px_-16px_rgba(14,15,12,0.12)] lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Kembali ke Daftar Undangan</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-3xl">
+                {coupleTitle}
+              </h1>
+              <Badge
+                variant={
+                  savedInvitation.status === "active"
+                    ? "sage"
+                    : savedInvitation.status === "expired"
+                      ? "destructive"
+                      : "gold"
+                }
+              >
+                {savedInvitation.status === "active"
+                  ? `Aktif · ${savedInvitation.subdomain}`
+                  : savedInvitation.status === "expired"
+                    ? "Kedaluwarsa"
+                    : "Draft · Belum Publik"}
+              </Badge>
+              <Badge variant="default">
+                Template: {currentTemplate?.name ?? savedInvitation.templateSlug}
+              </Badge>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-2xl font-bold text-[#1C1917] sm:text-3xl">
-              {coupleTitle}
-            </h1>
-            <Badge
-              variant={
-                savedInvitation.status === "active"
-                  ? "sage"
-                  : savedInvitation.status === "expired"
-                    ? "destructive"
-                    : "gold"
-              }
+            <Link
+              href={`/dashboard/invitations/${savedInvitation.id}/guests`}
+              className={buttonClasses("outline", "md")}
             >
-              {savedInvitation.status === "active"
-                ? `Aktif · ${savedInvitation.subdomain}`
-                : savedInvitation.status === "expired"
-                  ? "Kedaluwarsa"
-                  : "Draft · Belum Publik"}
-            </Badge>
-            <Badge variant="default">
-              Template: {currentTemplate?.name ?? savedInvitation.templateSlug}
-            </Badge>
+              <Users className="h-4 w-4 text-[#163300]" aria-hidden="true" />
+              <span>Tamu, WA &amp; RSVP</span>
+            </Link>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              disabled={openingPreview || saving}
+              onClick={handleOpenPrivatePreview}
+            >
+              <Eye className="h-4 w-4 text-[#163300]" aria-hidden="true" />
+              <span>
+                {openingPreview
+                  ? "Menyiapkan Preview..."
+                  : "Preview Draft Privat"}
+              </span>
+            </Button>
+
+            <Button
+              type="button"
+              variant="sage"
+              size="md"
+              disabled={saving || switchingTemplate}
+              onClick={() => saveChanges()}
+            >
+              {saving ? (
+                <span>Menyimpan...</span>
+              ) : isDirty ? (
+                <>
+                  <Save className="h-4 w-4" aria-hidden="true" />
+                  <span>Simpan Perubahan</span>
+                </>
+              ) : (
+                <>
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <span>Tersimpan</span>
+                </>
+              )}
+            </Button>
+
+            {savedInvitation.status === "draft" ? (
+              <Link
+                href={`/checkout?invitationId=${savedInvitation.id}`}
+                className={buttonClasses("primary", "md")}
+              >
+                <Rocket className="h-4 w-4" aria-hidden="true" />
+                <span>Checkout &amp; Pilih Subdomain</span>
+              </Link>
+            ) : null}
           </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            href={`/dashboard/invitations/${savedInvitation.id}/guests`}
-            className={buttonClasses("outline", "md")}
-          >
-            <Users className="h-4 w-4 text-[#2D5A47]" aria-hidden="true" />
-            <span>Tamu, WA &amp; RSVP</span>
-          </Link>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            disabled={openingPreview || saving}
-            onClick={handleOpenPrivatePreview}
-          >
-            <Eye className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
-            <span>
-              {openingPreview ? "Menyiapkan Preview..." : "Preview Draft Privat"}
-            </span>
-          </Button>
-
-          <Button
-            type="button"
-            variant="sage"
-            size="md"
-            disabled={saving || switchingTemplate}
-            onClick={() => saveChanges()}
-          >
-            {saving ? (
-              <span>Menyimpan...</span>
-            ) : isDirty ? (
-              <>
-                <Save className="h-4 w-4" aria-hidden="true" />
-                <span>Simpan Perubahan</span>
-              </>
-            ) : (
-              <>
-                <Check className="h-4 w-4" aria-hidden="true" />
-                <span>Tersimpan</span>
-              </>
-            )}
-          </Button>
-
-          {savedInvitation.status === "draft" ? (
-            <Link
-              href={`/checkout?invitationId=${savedInvitation.id}`}
-              className={buttonClasses("primary", "md")}
-            >
-              <Rocket className="h-4 w-4" aria-hidden="true" />
-              <span>Checkout &amp; Pilih Subdomain</span>
-            </Link>
-          ) : null}
-        </div>
-      </div>
+      </WiseScrollReveal>
 
       {statusFeedback ? (
         <div
           role={statusFeedback.type === "error" ? "alert" : "status"}
-          className={`rounded-2xl border px-4 py-3 text-xs font-medium ${
+          className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
             statusFeedback.type === "error"
               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-              : "border-[#C3DDD0] bg-[#ECF4F0] text-[#2D5A47]"
+              : "border-[#9FE870] bg-[#EDFCE4] text-[#163300]"
           }`}
         >
           {statusFeedback.message}
@@ -350,15 +355,15 @@ export function InvitationEditor({
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-full border border-[#E7DFD5] bg-[#F4EDE4] p-1">
+            <div className="inline-flex rounded-full border border-[#D8DFD4] bg-[#E8EBE6] p-1">
               <button
                 type="button"
                 aria-pressed={previewViewport === "mobile"}
                 onClick={() => setPreviewViewport("mobile")}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-1 ${
                   previewViewport === "mobile"
-                    ? "bg-white text-[#1C1917] shadow-sm"
-                    : "text-[#57534E]"
+                    ? "bg-[#163300] text-[#9FE870] shadow-sm"
+                    : "text-[#3B4238] hover:text-[#0E0F0C]"
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -368,10 +373,10 @@ export function InvitationEditor({
                 type="button"
                 aria-pressed={previewViewport === "desktop"}
                 onClick={() => setPreviewViewport("desktop")}
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-1 ${
                   previewViewport === "desktop"
-                    ? "bg-white text-[#1C1917] shadow-sm"
-                    : "text-[#57534E]"
+                    ? "bg-[#163300] text-[#9FE870] shadow-sm"
+                    : "text-[#3B4238] hover:text-[#0E0F0C]"
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
@@ -393,11 +398,11 @@ export function InvitationEditor({
           </div>
 
           {previewUrl ? (
-            <div className="flex justify-center rounded-2xl border border-[#E7DFD5] bg-[#F4EDE4] p-4">
+            <div className="flex justify-center overflow-x-auto rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4">
               <iframe
                 title="Preview Draft Privat Undangan"
                 src={previewUrl}
-                className={`h-[640px] rounded-2xl border border-[#D6CBBF] bg-white shadow-lg transition-all ${
+                className={`h-[640px] max-w-full rounded-2xl border border-[#D8DFD4] bg-white shadow-lg transition-all ${
                   previewViewport === "mobile" ? "w-[390px]" : "w-full"
                 }`}
               />

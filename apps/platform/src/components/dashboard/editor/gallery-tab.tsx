@@ -131,13 +131,13 @@ export function GalleryTab({
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-[#D6CBBF] bg-[#FCF9F5] p-5">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-[#D8DFD4] bg-[#F2F5F0] p-5">
           <label
             htmlFor="gallery-upload-input"
-            className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-semibold transition-colors ${
+            className={`inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-bold transition-all ${
               isAtLimit || uploading
-                ? "cursor-not-allowed bg-[#E7DFD5] text-[#78716C]"
-                : "cursor-pointer bg-[#BE185D] text-white hover:bg-[#9D174D]"
+                ? "cursor-not-allowed bg-[#E8EBE6] text-[#5D6658]"
+                : "cursor-pointer border border-[#163300]/15 bg-[#9FE870] text-[#163300] hover:bg-[#8ADD5C]"
             }`}
           >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
@@ -158,14 +158,16 @@ export function GalleryTab({
               className="sr-only"
             />
           </label>
-          <p className="text-xs text-[#57534E]">
+          <p className="text-xs text-[#3B4238]">
             Format JPG, PNG, atau WebP &middot; Sisa slot:{" "}
-            <strong className="text-[#1C1917] tabular-nums">{remaining}</strong>
+            <strong className="font-bold text-[#0E0F0C] tabular-nums">
+              {remaining}
+            </strong>
           </p>
         </div>
 
         {data.gallery.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#78716C]">
+          <p className="py-6 text-center text-sm text-[#5D6658]">
             Belum ada foto galeri. Tambahkan foto atau matikan section Galeri
             di Pengaturan Section.
           </p>
@@ -174,15 +176,15 @@ export function GalleryTab({
             {data.gallery.map((photoUrl, index) => (
               <figure
                 key={`${photoUrl.slice(0, 48)}-${index}`}
-                className="group relative overflow-hidden rounded-2xl border border-[#E7DFD5] bg-[#F4EDE4]"
+                className="group relative overflow-hidden rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0]"
               >
                 <img
                   src={photoUrl}
                   alt={`Foto galeri ${index + 1}`}
                   className="aspect-[4/5] w-full object-cover"
                 />
-                <div className="flex items-center justify-between border-t border-[#E7DFD5] bg-white px-2.5 py-2">
-                  <span className="text-[11px] font-medium text-[#57534E] tabular-nums">
+                <div className="flex items-center justify-between border-t border-[#D8DFD4] bg-white px-2.5 py-2">
+                  <span className="text-[11px] font-semibold text-[#3B4238] tabular-nums">
                     Foto #{index + 1}
                   </span>
                   <Button
