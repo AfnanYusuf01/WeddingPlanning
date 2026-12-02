@@ -1,6 +1,7 @@
 "use client";
 
 import type { InvitationData, InvitationParty } from "@adans/shared";
+import { Tilt3DFrame } from "@/lib/motion-3d";
 import { BotanicalLeafDivider } from "../ornaments";
 
 interface CoupleSectionProps {
@@ -17,9 +18,16 @@ function CoupleArchCard({
   party: InvitationParty;
 }) {
   return (
-    <div className="space-y-3 rounded-t-[120px] rounded-b-3xl border border-[#C4D9CB] bg-white px-6 py-8 text-center shadow-xs">
+    <Tilt3DFrame
+      intensity={6}
+      sheenColor="rgba(45,90,71,0.2)"
+      innerClassName="space-y-3 rounded-t-[120px] rounded-b-3xl border border-[#C4D9CB] bg-white px-6 py-8 text-center shadow-xs"
+    >
       {party.photoUrl ? (
-        <div className="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#C4D9CB] bg-[#E2EDE6] p-1">
+        <div
+          style={{ transform: "translateZ(20px)" }}
+          className="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#C4D9CB] bg-[#E2EDE6] p-1"
+        >
           <img
             src={party.photoUrl}
             alt={party.fullName}
@@ -46,7 +54,7 @@ function CoupleArchCard({
           @{party.instagram.replace(/^@/, "")}
         </p>
       ) : null}
-    </div>
+    </Tilt3DFrame>
   );
 }
 

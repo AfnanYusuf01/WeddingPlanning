@@ -221,6 +221,21 @@ describe("Seam 2: All MVP Templates Contract (modern-minimal, classic-paper, flo
 
       expect(screen.queryByText(/Adans Organizer/i)).not.toBeInTheDocument();
     });
+
+    it("renders 3D perspective stage containers (.perspective-1200 and .preserve-3d) without structural emojis", () => {
+      const { container } = render(
+        <Component
+          data={DUMMY_INVITATION_DATA}
+          activeSections={DEFAULT_SECTIONS}
+          features={DEFAULT_FEATURES}
+          isPreview
+        />
+      );
+
+      expect(container.querySelectorAll(".perspective-1200").length).toBeGreaterThan(0);
+      expect(container.querySelectorAll(".preserve-3d").length).toBeGreaterThan(0);
+      expect(container.textContent).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
+    });
   });
 
   it("opens the classic-paper wax-seal envelope interactively and honors prefers-reduced-motion", () => {
