@@ -30,3 +30,6 @@ Rebuild **Core Platform** (`apps/platform`) to mirror the visual system, layout 
 2. `02-wise-dashboard-checkout-and-admin-ui.md` — Wise UI + motion overhaul for User Dashboard, Checkout, Budget Planner, and Admin Console.
 3. `03-3d-minimal-and-classic-paper-templates.md` — Full 3D scroll choreography, ambient particles, and 3D metallic gift/couple frames for `modern-minimal` and `classic-paper`.
 4. `04-3d-floral-garden-and-seam2-tests.md` — Full 3D botanical choreography & Emerald gift/couple frames for `floral-garden`, plus Seam 2 3D contract tests.
+5. `05-javanese-heritage-templates.md` — New `traditional-java` (Kraton Sogan & Wayang Gunungan) and `luxurious-javanese` (Royal Champagne Gold & Porcelain) 3D wedding `Template` modules modeled after `our-wedding.link`.
+6. `06-seri-kesuma-and-romantic-gothic-templates.md` — New `seri-kesuma` (Nusantara Terracotta & Songket) and `romantic-gothic` (Nocturnal Velvet & Crimson Cathedral) 3D wedding `Template` modules modeled after `our-wedding.link`.
+7. `07-lovelisse-template-and-catalog-sync.md` — New `lovelisse` (Reyhan & Rahayu Romantic Pearl Edition) 3D wedding `Template` module modeled after `lovelisse.unweb.id/reyhan-rahayu/`, plus full registry, catalog seed, thumbnail SVG, landing showcase visuals, and Seam 2 tests sync for all 8 templates.
