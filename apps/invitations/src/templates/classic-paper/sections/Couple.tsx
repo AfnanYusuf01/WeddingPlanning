@@ -1,6 +1,7 @@
 "use client";
 
 import type { InvitationData, InvitationParty } from "@adans/shared";
+import { Tilt3DFrame } from "@/lib/motion-3d";
 import { VintageRule } from "../ornaments";
 
 interface CoupleSectionProps {
@@ -17,10 +18,17 @@ function CouplePlaque({
   party: InvitationParty;
 }) {
   return (
-    <div className="border border-[#C9B292] bg-[#F4ECE0] p-1.5">
+    <Tilt3DFrame
+      intensity={6}
+      sheenColor="rgba(139,90,43,0.18)"
+      innerClassName="border border-[#C9B292] bg-[#F4ECE0] p-1.5 shadow-xs"
+    >
       <div className="space-y-3 border border-[#D8C7AE] bg-[#FAF5EC] p-6 text-center">
         {party.photoUrl ? (
-          <div className="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#8B5A2B]/60 bg-[#F4ECE0] p-1">
+          <div
+            style={{ transform: "translateZ(20px)" }}
+            className="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#8B5A2B]/60 bg-[#F4ECE0] p-1"
+          >
             <img
               src={party.photoUrl}
               alt={party.fullName}
@@ -52,7 +60,7 @@ function CouplePlaque({
           </p>
         ) : null}
       </div>
-    </div>
+    </Tilt3DFrame>
   );
 }
 
