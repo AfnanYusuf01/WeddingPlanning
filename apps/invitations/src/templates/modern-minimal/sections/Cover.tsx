@@ -1,7 +1,9 @@
 "use client";
 
 import type { InvitationData } from "@adans/shared";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { Tilt3DFrame } from "@/lib/motion-3d";
 
 interface CoverSectionProps {
   data: InvitationData;
@@ -27,13 +29,14 @@ export function CoverSection({
   guestName,
   nextSectionHref,
 }: CoverSectionProps) {
+  const reduceMotion = useReducedMotion();
   const firstEvent = data.events[0];
   const displayGuest = guestName?.trim() || "Bapak/Ibu/Saudara/i";
 
   return (
     <section
       aria-label="Sampul Undangan"
-      className="relative flex min-h-[88dvh] flex-col justify-between bg-white px-6 py-10 text-center"
+      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between bg-white px-5 py-10 text-center sm:px-6"
     >
       <div className="space-y-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
@@ -42,9 +45,18 @@ export function CoverSection({
         <div className="mx-auto h-px w-14 bg-zinc-300" aria-hidden="true" />
       </div>
 
-      <div className="my-8 space-y-6">
+      {/* 3D Architectural Floating Frame */}
+      <Tilt3DFrame
+        intensity={9}
+        sheenColor="rgba(255,255,255,0.45)"
+        className="my-7"
+        innerClassName="space-y-6 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 px-4 py-7 shadow-[0_24px_48px_-28px_rgba(24,24,27,0.22)]"
+      >
         {data.coverImageUrl ? (
-          <div className="mx-auto w-52 overflow-hidden rounded-t-full border border-zinc-200 bg-zinc-50 p-2">
+          <div
+            style={{ transform: "translateZ(24px)" }}
+            className="mx-auto w-48 overflow-hidden rounded-t-full border border-zinc-200 bg-white p-2 shadow-md sm:w-52"
+          >
             <img
               src={data.coverImageUrl}
               alt={`${data.groom.nickName} dan ${data.bride.nickName}`}
@@ -53,7 +65,7 @@ export function CoverSection({
           </div>
         ) : null}
 
-        <div className="space-y-2">
+        <div style={{ transform: "translateZ(34px)" }} className="space-y-2">
           <h1 className="font-serif text-5xl font-medium tracking-tight text-zinc-900">
             {data.groom.nickName}{" "}
             <span className="font-script text-4xl font-normal text-zinc-500">
@@ -67,10 +79,22 @@ export function CoverSection({
             </p>
           ) : null}
         </div>
-      </div>
+      </Tilt3DFrame>
 
       <div className="space-y-5">
-        <div className="mx-auto max-w-xs border border-zinc-200 bg-zinc-50/80 px-5 py-4">
+        <motion.div
+          animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  duration: 4.5,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: "easeInOut",
+                }
+          }
+          className="mx-auto max-w-xs border border-zinc-200 bg-zinc-50/90 px-5 py-4 shadow-sm"
+        >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
             Kepada Yth.
           </p>
@@ -81,11 +105,11 @@ export function CoverSection({
             Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di
             hari bahagia kami.
           </p>
-        </div>
+        </motion.div>
 
         <a
           href={nextSectionHref}
-          className="inline-flex items-center justify-center gap-2 border border-zinc-900 bg-zinc-900 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 border border-zinc-900 bg-zinc-900 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-transform hover:scale-105 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
         >
           <span>Buka Undangan</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

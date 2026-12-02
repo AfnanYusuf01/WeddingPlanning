@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="adans-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CF2445" />
+      <stop offset="100%" stop-color="#F63854" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#adans-g)" />
+  <path
+    d="M32 46.5C32 46.5 16 36.2 16 25.4C16 20.6 19.8 17 24.4 17C27.5 17 30.2 18.7 32 21.3C33.8 18.7 36.5 17 39.6 17C44.2 17 48 20.6 48 25.4C48 36.2 32 46.5 32 46.5Z"
+    stroke="white"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M25.5 28.5C27.4 26.8 30.1 26.8 32 28.8C33.9 26.8 36.6 26.8 38.5 28.5"
+    stroke="white"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+</svg>
+

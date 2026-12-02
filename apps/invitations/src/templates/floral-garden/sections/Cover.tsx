@@ -1,7 +1,9 @@
 "use client";
 
 import type { InvitationData } from "@adans/shared";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { Tilt3DFrame } from "@/lib/motion-3d";
 import {
   formatIndonesianDate,
   getCoupleInitials,
@@ -19,6 +21,7 @@ export function CoverSection({
   guestName,
   nextSectionHref,
 }: CoverSectionProps) {
+  const reduceMotion = useReducedMotion();
   const firstEvent = data.events[0];
   const displayGuest = guestName?.trim() || "Bapak/Ibu/Saudara/i";
   const initials = getCoupleInitials(data.groom.nickName, data.bride.nickName);
@@ -26,10 +29,12 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#F7FAF8] px-6 py-11 text-center"
+      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#F7FAF8] px-5 py-11 text-center sm:px-6"
     >
-      <BotanicalCornerSprig position="top-left" />
-      <BotanicalCornerSprig position="top-right" />
+      <div style={{ transform: "translateZ(36px)" }}>
+        <BotanicalCornerSprig position="top-left" />
+        <BotanicalCornerSprig position="top-right" />
+      </div>
 
       <div className="relative z-10 space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#2D5A47]">
@@ -39,9 +44,18 @@ export function CoverSection({
         <BotanicalLeafDivider />
       </div>
 
-      <div className="relative z-10 my-7 space-y-5">
+      {/* 3D Layered Botanical Arch */}
+      <Tilt3DFrame
+        intensity={9}
+        sheenColor="rgba(45,90,71,0.18)"
+        className="relative z-10 my-7"
+        innerClassName="space-y-5 rounded-t-[130px] rounded-b-3xl border border-[#C4D9CB] bg-white/80 px-4 py-7 shadow-[0_24px_48px_-26px_rgba(45,90,71,0.28)]"
+      >
         {data.coverImageUrl ? (
-          <div className="mx-auto w-52 overflow-hidden rounded-t-full border border-[#C4D9CB] bg-white p-2.5 shadow-sm">
+          <div
+            style={{ transform: "translateZ(26px)" }}
+            className="mx-auto w-48 overflow-hidden rounded-t-full border border-[#C4D9CB] bg-white p-2.5 shadow-md sm:w-52"
+          >
             <img
               src={data.coverImageUrl}
               alt={`${data.groom.nickName} dan ${data.bride.nickName}`}
@@ -50,7 +64,7 @@ export function CoverSection({
           </div>
         ) : null}
 
-        <div className="space-y-2">
+        <div style={{ transform: "translateZ(34px)" }} className="space-y-2">
           <h1 className="font-serif text-5xl font-semibold tracking-tight text-[#1B3429]">
             {data.groom.nickName}{" "}
             <span className="font-script text-4xl font-normal text-[#2D5A47]">
@@ -64,10 +78,22 @@ export function CoverSection({
             </p>
           ) : null}
         </div>
-      </div>
+      </Tilt3DFrame>
 
       <div className="relative z-10 space-y-5">
-        <div className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#C4D9CB] bg-[#E2EDE6]/80 px-5 py-4">
+        <motion.div
+          animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  duration: 4.5,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: "easeInOut",
+                }
+          }
+          className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#C4D9CB] bg-[#E2EDE6]/85 px-5 py-4 shadow-sm"
+        >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2D5A47]">
             Kepada Yth.
           </p>
@@ -78,11 +104,11 @@ export function CoverSection({
             Dengan penuh sukacita, kami mengundang Anda untuk menghadiri hari
             istimewa kami.
           </p>
-        </div>
+        </motion.div>
 
         <a
           href={nextSectionHref}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2D5A47] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#234738] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A47] focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2D5A47] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-transform hover:scale-105 hover:bg-[#234738] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D5A47] focus-visible:ring-offset-2"
         >
           <span>Buka Undangan</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import {
   Cormorant_Garamond,
-  Great_Vibes,
+  Pinyon_Script,
   Plus_Jakarta_Sans,
+  Syne,
 } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-syne",
+  display: "swap",
+});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -15,16 +23,16 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const greatVibes = Great_Vibes({
+const pinyonScript = Pinyon_Script({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-great-vibes",
+  variable: "--font-pinyon",
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-jakarta",
   display: "swap",
 });
@@ -39,9 +47,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${greatVibes.variable} ${plusJakarta.variable}`}
+      className={`${syne.variable} ${cormorant.variable} ${pinyonScript.variable} ${plusJakarta.variable}`}
     >
-      <body className="min-h-dvh bg-[#FCF9F5] text-[#1C1917]">{children}</body>
+      <body className="min-h-dvh bg-white text-[#0E0F0C]">{children}</body>
     </html>
   );
 }

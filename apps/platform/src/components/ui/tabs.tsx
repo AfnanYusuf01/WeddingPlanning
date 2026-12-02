@@ -69,7 +69,7 @@ export function TabsList({
     <div
       role="tablist"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-full border border-[#E7DFD5] bg-[#F4EDE4] p-1",
+        "inline-flex flex-wrap items-center gap-1 rounded-full border border-[rgba(14,15,12,0.12)] bg-[#E8EBE6] p-1",
         className
       )}
     >
@@ -99,10 +99,10 @@ export function TabsTrigger({
       aria-controls={`${baseId}-panel-${value}`}
       onClick={() => setActiveTab(value)}
       className={cn(
-        "cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2",
+        "cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2",
         isSelected
-          ? "bg-white text-[#1C1917] shadow-sm"
-          : "text-[#57534E] hover:text-[#1C1917]",
+          ? "bg-[#163300] text-[#9FE870] shadow-sm"
+          : "text-[#3B4238] hover:text-[#0E0F0C]",
         className
       )}
     >

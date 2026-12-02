@@ -9,6 +9,7 @@ import { PillNavbar } from "./pill-navbar";
 import { PreviewModal } from "./preview-modal";
 import { PricingCalculator } from "./pricing-calculator";
 import { TemplateCatalog } from "./template-catalog";
+import { TemplateSpotlight } from "./template-spotlight";
 
 export interface LandingShowcaseProps {
   templates: Product[];
@@ -39,12 +40,17 @@ export function LandingShowcase({
   }, [templates, previewSlug]);
 
   return (
-    <div className="min-h-dvh overflow-x-clip bg-[#FCF9F5] text-[#1C1917]">
+    <div className="min-h-dvh overflow-x-clip bg-white text-[#0E0F0C]">
       <PillNavbar />
       <main>
         <HeroShowcase
           defaultPreviewSlug={defaultPreviewSlug}
           onOpenPreview={(slug) => setPreviewSlug(slug)}
+        />
+        <TemplateSpotlight
+          templates={templates}
+          onOpenPreview={(slug) => setPreviewSlug(slug)}
+          onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
         />
         <TemplateCatalog
           templates={templates}

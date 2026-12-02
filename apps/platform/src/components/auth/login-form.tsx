@@ -201,17 +201,19 @@ export function LoginForm({
   }
 
   return (
-    <div className="min-h-dvh bg-[#FCF9F5] px-4 py-10 text-[#1C1917] sm:px-6">
+    <div className="bg-wise-tapestry min-h-dvh bg-[#F2F5F0] px-4 py-10 text-[#0E0F0C] sm:px-6">
       <div className="mx-auto flex max-w-md flex-col gap-6">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2 rounded-lg"
+            className="inline-flex items-center gap-2.5 rounded-full text-sm font-extrabold tracking-tight text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#BE185D] text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span>Adans Organizer</span>
+            <span className="font-display text-base font-extrabold">
+              Adans Organizer
+            </span>
           </Link>
           <Badge variant={isSupabaseConfigured ? "blush" : "sage"}>
             {isSupabaseConfigured ? "Supabase Auth" : "Mode Demo Lokal Aktif"}
@@ -220,7 +222,7 @@ export function LoginForm({
 
         <Card>
           <CardHeader>
-            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FDF2F6] px-3 py-1 text-xs font-semibold text-[#BE185D]">
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#9FE870] px-3 py-1 text-xs font-extrabold text-[#163300]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Mulai Draft Undangan Gratis</span>
             </div>
@@ -235,10 +237,10 @@ export function LoginForm({
 
           <CardContent className="space-y-5">
             {templateSlug ? (
-              <div className="rounded-xl border border-[#E7DFD5] bg-[#F4EDE4]/70 px-4 py-3 text-xs text-[#57534E]">
+              <div className="rounded-xl border border-[rgba(14,15,12,0.12)] bg-[#F2F5F0] px-4 py-3 text-xs text-[#3B4238]">
                 Setelah masuk, draft baru akan langsung dibuat menggunakan
                 Template{" "}
-                <span className="font-semibold text-[#1C1917]">
+                <span className="font-bold text-[#163300]">
                   {templateSlug}
                 </span>
                 .

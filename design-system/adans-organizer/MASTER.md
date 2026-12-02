@@ -1,57 +1,60 @@
 # Adans Organizer Design System (`MASTER.md`)
 
-Authoritative UI/UX design tokens, accessibility rules, and art directions for **Adans Organizer** (`Core Platform` & `Invitation Engine`), derived from `/ui-ux-pro-max`, `/ui-styling`, and the approved prototype (`/home/afnan06/.bb/thread-storage/thr_jugddaxzfa/landing-preview.html`).
+Authoritative UI/UX design tokens, accessibility rules, 3D choreography, and art directions for **Adans Organizer** (`Core Platform` & `Invitation Engine`), harmonized with the Wise.com (`wise.design`) aesthetic for `Core Platform` and mobile-first 3D wedding experiences for `Invitation Engine`.
 
 ---
 
-## 1. Core Brand Palette (`Core Platform`)
+## 1. Core Brand Palette (`Core Platform` — Wise.com System)
 
 | Token | Hex | CSS Variable | Usage |
 | :--- | :--- | :--- | :--- |
-| Ivory Canvas | `#FCF9F5` | `--background` | Page canvas, warm editorial base |
-| Elevated Card | `#FFFFFF` | `--card` | Cards, modals, floating pill navbar, form panels |
-| Warm Cream | `#F4EDE4` | `--muted` | Alternating editorial sections, tab pills, subtle containers |
-| Blush Highlight | `#FDF2F6` | `--accent-blush` | Eyebrow pills, featured highlights, WhatsApp tour card |
-| Botanical Sage Soft | `#ECF4F0` | `--accent-sage-soft` | Available status pill, budget progress, positive badges |
-| Primary Ink | `#1C1917` | `--foreground` | Headings, body copy, dark footer |
-| Secondary Ink | `#57534E` | `--muted-foreground` | Subtitles, descriptions (WCAG AA >= 4.5:1 on `#FCF9F5`) |
-| Muted Meta Ink | `#78716C` | `--subtle-foreground` | Captions, table headers |
-| Primary CTA (Berry Rose) | `#BE185D` | `--primary` | Primary action buttons, active accents (`#FFFFFF` text) |
-| Primary Hover | `#9D174D` | `--primary-hover` | Hover state for primary buttons |
-| Botanical Sage | `#2D5A47` | `--sage` | Planner actions, WhatsApp CTA, live/paid status |
-| Champagne Gold | `#9A5B13` | `--gold` | DP/pending status badges, editorial kickers (on `#FEF6E6`) |
-| Subtle Border | `#E7DFD5` | `--border` | Card borders, table rules, dividers |
-| Strong Border | `#D6CBBF` | `--border-strong` | Interactive outline controls, modal preview frames |
-| Destructive | `#B91C1C` | `--destructive` | Reserved/unavailable subdomain error, destructive confirm |
-| Focus Ring | `#BE185D` | `--ring` | Visible `:focus-visible` keyboard outlines |
+| Clean Canvas | `#FFFFFF` | `--background` | Primary page canvas and elevated cards |
+| Pale Sage Canvas | `#F2F5F0` | `--bg-sunk` | Alternating neutral bands and widget wells |
+| Sage Mist Surface | `#E8EBE6` | `--muted` | Bento tour cards, pill borders, secondary surfaces |
+| Forest Near-Black Ink | `#0E0F0C` | `--foreground` | Display headings, primary body copy, hairline rings (`>= 14:1` on white) |
+| Muted Forest Ink | `#3B4238` | `--muted-foreground` | Subtitles and secondary copy (`>= 8:1` contrast) |
+| Subtle Ink | `#5D6658` | `--subtle-foreground` | Captions, table metadata, helper labels (`>= 5.4:1`) |
+| Bright Lime Green | `#9FE870` | `--primary` | Primary pill CTA fills, active highlights, accents (`#163300` ink on fill) |
+| Bright Lime Hover | `#8ADD5C` | `--primary-hover` | Hover fill for primary buttons |
+| Deep Forest Green | `#163300` | `--forest` | Dark contrast showcase bands, text on `#9FE870`, footer, inverse badges |
+| Deep Forest Hover | `#1F4700` | `--forest-hover` | Interactive hover on inverse forest buttons |
+| Soft Mint Highlight | `#EDFCE4` | `--accent-blush` | Light highlight panels and status callouts |
+| Botanical Sage Soft | `#E8EBE6` | `--accent-sage-soft` | Available `Subdomain` pill and neutral status badges |
+| Champagne Gold | `#9A5B13` | `--gold` | DP/pending badges (on `#FEF6E6`) |
+| Subtle Border | `rgba(14,15,12,0.12)` | `--border` | Card borders, table rules, dividers |
+| Strong Border | `rgba(14,15,12,0.22)` | `--border-strong` | Interactive outline controls and calculator frames |
+| Destructive | `#B91C1C` | `--destructive` | Reserved/unavailable `Subdomain` error, destructive confirm |
+| Focus Ring | `#163300` | `--ring` | Visible `:focus-visible` outlines |
 
 ---
 
 ## 2. Typography Stack
 
-- **Display Serif:** `Cormorant Garamond` (`500`, `600`, `700`, normal & italic) — hero headline, section titles, `Template` card headings, price display.
-- **Script Accent:** `Great Vibes` (`400`) — strictly restrained to single-word editorial highlights (e.g., *elegan* in Hero) or botanical invitation monograms. Never use for dense UI labels or body text.
-- **UI & Body Sans:** `Plus Jakarta Sans` (`400`, `500`, `600`, `700`) — body text, forms, tables, buttons, badges. Always apply `tabular-nums` on IDR prices, countdown timers, and dashboard analytics counters.
+- **Bold Display Sans (`Core Platform` Headings):** `Syne` + extra-bold `Plus Jakarta Sans` (`font-display`, weights `800`/`900`, tight tracking `-0.04em`, tight leading `0.88`–`0.94`) inspired by *Wise Sans* for billboards, hero headlines, and deep-forest showcase headers.
+- **Editorial Serif & Script (`Invitation Engine` & Brand Accents):** `Cormorant Garamond` (`500`, `600`, `700`) and `Pinyon Script` (`400`, sparingly for single highlight words or wedding monograms).
+- **UI & Body Sans:** `Plus Jakarta Sans` (`400`, `500`, `600`, `700`, `800`) — forms, tables, buttons, badges. Always apply `tabular-nums` on IDR prices, countdown timers, and analytics counters.
 
 ---
 
-## 3. Component & Accessibility Rules
+## 3. Motion, Adaptive 3D & Accessibility Rules
 
-1. **Zero Structural Emojis:** Always use `lucide-react` vector SVG icons with consistent stroke width (`1.75`–`2`). Pair decorative icons beside visible text with `aria-hidden="true"`, and give standalone icon buttons explicit `aria-label` attributes.
-2. **Contrast & Focus:** Normal text maintains `>= 4.5:1` contrast against its surface. All interactive elements (`button`, `a`, `input`, `role="switch"`) must have `cursor-pointer` (where clickable) and visible `:focus-visible` outlines (`ring-2 ring-[#BE185D] ring-offset-2`).
-3. **Interactive Controls:**
-   - Use semantic `<button>` with `aria-expanded` for FAQs, `role="switch"` + `aria-checked` for `SectionConfig` toggles, `role="dialog"` + `aria-modal="true"` for the Live Preview modal (with Escape key close), and semantic `<table><thead><tbody>` wrapped in `overflow-x-auto` for guest lists, analytics, and `Budget Item` tables.
-4. **Responsive & Motion Safety:**
-   - Zero horizontal page overflow across `375px` mobile, `768px` tablet, `1024px` laptop, and `1440px` desktop.
-   - Respect `@media (prefers-reduced-motion: reduce)` in CSS and `useReducedMotion()` in Framer Motion so non-essential animations render immediately in their final state.
+1. **Zero Structural Emojis:** Always use `lucide-react` vector SVG icons (`shrink-0`, stroke `1.75`–`2`). Pair decorative icons with `aria-hidden="true"`, and label standalone icon buttons with `aria-label`.
+2. **Adaptive CSS 3D & Spring Physics (`ADR-0005`):**
+   - Wrap interactive 3D showcase cards and digital gift cards in `perspective: 1200px` + `transform-style: preserve-3d` with layered `translateZ(...)` children and subtle specular sheen.
+   - **Desktop**: respond to pointer movement with spring `rotateX`/`rotateY` tilt and light reflection.
+   - **Mobile (`375px`–`430px`)**: gracefully use ambient 3D floating oscillation, tap/click 3D flip transitions, and `overflow-x-clip` / constrained perspective frames so zero horizontal overflow occurs.
+   - Interactive pill buttons apply subtle spring scale feedback (`hover:scale-[1.03]`, `active:scale-[0.98]`).
+3. **Interactive Controls & JSDOM Safety:**
+   - Semantic `<button>` with `aria-expanded` for FAQs, `role="switch"` + `aria-checked` for `SectionConfig` toggles, `role="dialog"` + `aria-modal="true"` for modals, and semantic `<table>` inside `overflow-x-auto`.
+   - Always check `useReducedMotion()` and guard `whileInView` visibility on `"IntersectionObserver" in window` so automated tests and reduced-motion users see immediate visible content.
 
 ---
 
-## 4. MVP `Template` Art Directions (`Invitation Engine`, Mobile-First 9:16)
+## 4. MVP `Template` Art Directions (`Invitation Engine`, Mobile-First 9:16 3D)
 
-1. **`modern-minimal` (Minimalist Editorial):**
-   - Pure white / off-white (`#FFFFFF` / `#FAFAFA`) canvas, crisp `#18181B` ink, thin 1px `#E4E4E7` symmetrical dividers, high-contrast serif (`Cormorant Garamond`) + modern geometric sans (`Plus Jakarta Sans`), subtle staggered fade-in entrances.
-2. **`classic-paper` (Vintage Deckle-Edge):**
-   - Warm textured parchment (`#FAF5EC` / `#F4ECE0`), deep espresso ink (`#4A3728`), antique gold/bronze accents (`#8B5A2B`), interactive wax-seal envelope opening interaction on the `cover` section, classic editorial serif typography.
-3. **`floral-garden` (Romantic Botanical):**
-   - Soft sage green (`#2D5A47`, `#E2EDE6`) and pastel cream (`#F7FAF8`) palette, lightweight inline SVG botanical corner/divider motifs (no heavy raster payloads), arch photo/card frames, `Great Vibes` couple initials paired with `Cormorant Garamond` and `Plus Jakarta Sans`.
+1. **`modern-minimal` (Minimalist Editorial 3D):**
+   - Crisp `#FFFFFF`/`#FAFAFA` canvas, `#18181B` ink, hairline dividers, floating 3D architectural cover frame (`translateZ` portrait + guest plaque), subtle floating light motes, and 3D monochrome platinum digital gift cards.
+2. **`classic-paper` (Vintage Deckle-Edge 3D Envelope):**
+   - Textured parchment (`#FAF5EC`/`#F4ECE0`), `#4A3728` ink, `#8B5A2B` antique bronze, **true 3D folding envelope flap (`rotateX(-175deg)`)** with raised 3D wax seal (`translateZ(26px)`), popping parchment invitation letter, golden ambient motes, and 3D antique gold embossed gift cards.
+3. **`floral-garden` (Romantic Botanical 3D Arch):**
+   - Sage green (`#2D5A47`, `#E2EDE6`) and pastel cream (`#F7FAF8`) palette, **3D layered botanical arch** with foreground corner foliage sprigs (`translateZ(42px)`), drifting SVG sage leaves/petals, and 3D emerald digital gift cards.

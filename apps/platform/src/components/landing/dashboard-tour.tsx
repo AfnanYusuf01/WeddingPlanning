@@ -1,10 +1,21 @@
 "use client";
 
-import { MessageCircle, SlidersHorizontal, Wallet } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  BarChart3,
+  Clock,
+  FileSpreadsheet,
+  HeartHandshake,
+  Lock,
+  MessageCircle,
+  SlidersHorizontal,
+  Wallet,
+} from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { WiseScrollReveal } from "@/components/ui/wise-3d-motion";
 import { SectionHeader } from "./section-header";
 
 interface SectionToggleItem {
@@ -41,7 +52,36 @@ const TOUR_SECTION_ITEMS: readonly SectionToggleItem[] = [
   },
 ];
 
+const JOURNEY_STEPS = [
+  {
+    num: "01",
+    title: "Pilih Template",
+    desc: "Preview interaktif Mobile & Desktop tanpa perlu daftar dulu.",
+  },
+  {
+    num: "02",
+    title: "Isi Draft Gratis",
+    desc: "Lengkapi data mempelai, jadwal acara, & galeri foto.",
+  },
+  {
+    num: "03",
+    title: "Klaim Subdomain",
+    desc: "Cek ketersediaan alamat impian secara real-time.",
+  },
+  {
+    num: "04",
+    title: "Aktivasi Midtrans",
+    desc: "Bayar via QRIS, VA, atau E-Wallet — langsung aktif 1 tahun.",
+  },
+  {
+    num: "05",
+    title: "Sebar WA & Pantau",
+    desc: "Bagikan link personal ?to= dan pantau RSVP serta budget.",
+  },
+] as const;
+
 export function DashboardTour() {
+  const reduceMotion = useReducedMotion();
   const [sections, setSections] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(
       TOUR_SECTION_ITEMS.map((item) => [item.key, item.defaultEnabled])
@@ -61,205 +101,323 @@ export function DashboardTour() {
     <section
       id="dasbor"
       aria-label="Tur Dasbor Pengguna"
-      className="border-y border-[#E7DFD5] bg-[#F4EDE4] px-4 py-10 sm:px-6 sm:py-14"
+      className="relative isolate overflow-hidden bg-white px-4 py-14 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          eyebrow="Tur Dasbor Pengguna"
-          icon={<SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />}
-          title="Kelola konten, tamu WhatsApp, hingga budget dari satu dasbor."
-          subtitle="Coba langsung interaksi editor modular, pengiriman link tamu personal, dan Wedding Budget Planner add-on."
-        />
-
-        <div className="mt-6 rounded-3xl border border-[#E7DFD5] bg-white p-4 shadow-[0_2px_8px_rgba(28,25,23,0.05)] sm:p-6">
-          <Tabs defaultValue="sections">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7DFD5] pb-3.5">
-              <TabsList className="max-w-full rounded-2xl sm:rounded-full">
-                <TabsTrigger value="sections">Toggle Section</TabsTrigger>
-                <TabsTrigger value="guests">
-                  Manajemen Tamu &amp; WA
-                </TabsTrigger>
-                <TabsTrigger value="budget">
-                  Add-on: Budget Planner
-                </TabsTrigger>
-              </TabsList>
-
-              <Badge variant="sage" className="tabular-nums">
-                {activeCount} dari {TOUR_SECTION_ITEMS.length} section aktif
-              </Badge>
-            </div>
-
-            <TabsContent value="sections">
-              <p className="mb-3.5 text-[13px] text-[#57534E]">
-                Tidak memakai amplop digital atau galeri prewedding? Matikan
-                section kapan saja tanpa merusak tata letak template.
-              </p>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                {TOUR_SECTION_ITEMS.map((item) => {
-                  const enabled = sections[item.key] ?? false;
-
-                  return (
-                    <div
-                      key={item.key}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-[#E7DFD5] bg-[#FCF9F5] px-3.5 py-2.5"
-                    >
-                      <span className="text-[13px] font-semibold text-[#1C1917]">
-                        {item.label}
-                      </span>
-                      <Switch
-                        checked={enabled}
-                        onCheckedChange={(checked) =>
-                          toggleSection(item.key, checked)
-                        }
-                        aria-label={item.ariaLabel}
-                        className={enabled ? "bg-[#2D5A47]" : undefined}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="guests">
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-[12.5px]">
-                  <thead>
-                    <tr className="border-b border-[#E7DFD5] text-[11px] font-semibold tracking-wider text-[#57534E] uppercase">
-                      <th className="px-3 py-2.5 whitespace-nowrap">
-                        Nama Tamu
-                      </th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">
-                        Link Personal (?to=)
-                      </th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">
-                        Status Kunjungan
-                      </th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="border-b border-[#E7DFD5]">
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap text-[#1C1917]">
-                        Keluarga Bpk. Hendra
-                      </td>
-                      <td className="px-3 py-3 text-xs whitespace-nowrap text-[#57534E]">
-                        budi-ani.adansorganizer.id/?to=keluarga-bpk-hendra
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <Badge variant="sage">Sudah Dibuka (2x)</Badge>
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 font-bold text-[#2D5A47]">
-                          <MessageCircle
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                          <span>Kirim WA</span>
-                        </span>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap text-[#1C1917]">
-                        Siti Rahmawati &amp; Partner
-                      </td>
-                      <td className="px-3 py-3 text-xs whitespace-nowrap text-[#57534E]">
-                        budi-ani.adansorganizer.id/?to=siti-rahmawati
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <Badge variant="gold">Belum Dibuka</Badge>
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1.5 font-bold text-[#2D5A47]">
-                          <MessageCircle
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                          <span>Kirim WA</span>
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </TabsContent>
-
-            <TabsContent value="budget">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Wallet
-                    className="h-3.5 w-3.5 text-[#2D5A47]"
-                    aria-hidden="true"
-                  />
-                  <span>Sinkronisasi estimasi vs realisasi antar pasangan</span>
+      <div className="mx-auto max-w-[1200px]">
+        <WiseScrollReveal>
+          <SectionHeader
+            align="center"
+            eyebrow="Tur Dasbor Pengguna"
+            icon={
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            }
+            title={
+              <>
+                Pantau semuanya dari{" "}
+                <span className="inline-block rounded-xl bg-[#9FE870] px-2.5 py-0.5 text-[#163300]">
+                  satu dasbor
                 </span>
-                <span className="font-semibold text-[#1C1917] tabular-nums">
-                  Total Aktual: Rp53.500.000
-                </span>
+                .
+              </>
+            }
+            subtitle="Coba langsung interaksi editor modular, pengiriman link tamu WhatsApp personal, dan Wedding Budget Planner add-on."
+          />
+        </WiseScrollReveal>
+
+        {/* Wise 5-Step Journey Strip */}
+        <ol className="mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {JOURNEY_STEPS.map((step) => (
+            <motion.li
+              key={step.num}
+              whileHover={reduceMotion ? undefined : { y: -4 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+              className="rounded-3xl border border-[rgba(14,15,12,0.12)] bg-[#F2F5F0] p-4"
+            >
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#163300] text-xs font-extrabold text-[#9FE870] tabular-nums">
+                {step.num}
+              </span>
+              <strong className="mt-3 block text-[14px] font-extrabold text-[#0E0F0C]">
+                {step.title}
+              </strong>
+              <span className="mt-1 block text-xs leading-relaxed text-[#3B4238]">
+                {step.desc}
+              </span>
+            </motion.li>
+          ))}
+        </ol>
+
+        {/* Interactive Sage Mist Console Card */}
+        <div className="mt-8 rounded-[32px] border border-[rgba(14,15,12,0.14)] bg-[#E8EBE6] p-5 shadow-[0_24px_48px_-28px_rgba(14,15,12,0.18)] sm:p-8">
+          <div className="rounded-[24px] border border-[rgba(14,15,12,0.1)] bg-white p-5 sm:p-6">
+            <Tabs defaultValue="sections">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(14,15,12,0.1)] pb-4">
+                <TabsList className="max-w-full rounded-2xl bg-[#E8EBE6] p-1 sm:rounded-full">
+                  <TabsTrigger value="sections">Toggle Section</TabsTrigger>
+                  <TabsTrigger value="guests">
+                    Manajemen Tamu &amp; WA
+                  </TabsTrigger>
+                  <TabsTrigger value="budget">
+                    Add-on: Budget Planner
+                  </TabsTrigger>
+                </TabsList>
+
+                <Badge variant="sage" className="tabular-nums">
+                  {activeCount} dari {TOUR_SECTION_ITEMS.length} section aktif
+                </Badge>
               </div>
 
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-[12.5px]">
-                  <thead>
-                    <tr className="border-b border-[#E7DFD5] text-[11px] font-semibold tracking-wider text-[#57534E] uppercase">
-                      <th className="px-3 py-2.5 whitespace-nowrap">
-                        Kategori
-                      </th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">
-                        Estimasi
-                      </th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">Aktual</th>
-                      <th className="px-3 py-2.5 whitespace-nowrap">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="border-b border-[#E7DFD5]">
-                      <td className="px-3 py-3 font-medium whitespace-nowrap text-[#1C1917]">
-                        Venue &amp; Gedung
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#57534E]">
-                        Rp25.000.000
-                      </td>
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap tabular-nums text-[#1C1917]">
-                        Rp24.500.000
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <Badge variant="sage">Lunas</Badge>
-                      </td>
-                    </tr>
-                    <tr className="border-b border-[#E7DFD5]">
-                      <td className="px-3 py-3 font-medium whitespace-nowrap text-[#1C1917]">
-                        Katering (500 pax)
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#57534E]">
-                        Rp35.000.000
-                      </td>
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap tabular-nums text-[#1C1917]">
-                        Rp15.000.000
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <Badge variant="gold">DP 43%</Badge>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-3 font-medium whitespace-nowrap text-[#1C1917]">
-                        Dokumentasi &amp; MUA
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#57534E]">
-                        Rp14.000.000
-                      </td>
-                      <td className="px-3 py-3 font-semibold whitespace-nowrap tabular-nums text-[#1C1917]">
-                        Rp14.000.000
-                      </td>
-                      <td className="px-3 py-3 whitespace-nowrap">
-                        <Badge variant="sage">Lunas</Badge>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </TabsContent>
-          </Tabs>
+              <TabsContent value="sections">
+                <p className="mb-4 text-[13.5px] text-[#3B4238]">
+                  Tidak memakai amplop digital atau galeri prewedding? Matikan
+                  section kapan saja tanpa merusak tata letak template.
+                </p>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {TOUR_SECTION_ITEMS.map((item) => {
+                    const enabled = sections[item.key] ?? false;
+
+                    return (
+                      <div
+                        key={item.key}
+                        className="flex items-center justify-between gap-3 rounded-2xl border border-[rgba(14,15,12,0.12)] bg-[#F2F5F0] px-4 py-3 transition-colors hover:border-[#163300]/40"
+                      >
+                        <span className="text-[13px] font-bold text-[#0E0F0C]">
+                          {item.label}
+                        </span>
+                        <Switch
+                          checked={enabled}
+                          onCheckedChange={(checked) =>
+                            toggleSection(item.key, checked)
+                          }
+                          aria-label={item.ariaLabel}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </TabsContent>
+
+              <TabsContent value="guests">
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-[12.5px]">
+                    <thead>
+                      <tr className="border-b border-[rgba(14,15,12,0.12)] text-[11px] font-extrabold tracking-wider text-[#3B4238] uppercase">
+                        <th className="px-3 py-2.5 whitespace-nowrap">
+                          Nama Tamu
+                        </th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">
+                          Link Personal (?to=)
+                        </th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">
+                          Status Kunjungan
+                        </th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-b border-[rgba(14,15,12,0.08)]">
+                        <td className="px-3 py-3 font-bold whitespace-nowrap text-[#0E0F0C]">
+                          Keluarga Bpk. Hendra
+                        </td>
+                        <td className="px-3 py-3 text-xs whitespace-nowrap text-[#3B4238]">
+                          budi-ani.adansorganizer.id/?to=keluarga-bpk-hendra
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <Badge variant="blush">Sudah Dibuka (2x)</Badge>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5 font-extrabold text-[#163300]">
+                            <MessageCircle
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            <span>Kirim WA</span>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-3 font-bold whitespace-nowrap text-[#0E0F0C]">
+                          Siti Rahmawati &amp; Partner
+                        </td>
+                        <td className="px-3 py-3 text-xs whitespace-nowrap text-[#3B4238]">
+                          budi-ani.adansorganizer.id/?to=siti-rahmawati
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <Badge variant="gold">Belum Dibuka</Badge>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5 font-extrabold text-[#163300]">
+                            <MessageCircle
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                            <span>Kirim WA</span>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="budget">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#3B4238]">
+                  <span className="inline-flex items-center gap-1.5 font-semibold">
+                    <Wallet
+                      className="h-3.5 w-3.5 text-[#163300]"
+                      aria-hidden="true"
+                    />
+                    <span>Sinkronisasi estimasi vs realisasi antar pasangan</span>
+                  </span>
+                  <span className="font-extrabold text-[#0E0F0C] tabular-nums">
+                    Total Aktual: Rp53.500.000
+                  </span>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-[12.5px]">
+                    <thead>
+                      <tr className="border-b border-[rgba(14,15,12,0.12)] text-[11px] font-extrabold tracking-wider text-[#3B4238] uppercase">
+                        <th className="px-3 py-2.5 whitespace-nowrap">
+                          Kategori
+                        </th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">
+                          Estimasi
+                        </th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Aktual</th>
+                        <th className="px-3 py-2.5 whitespace-nowrap">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-b border-[rgba(14,15,12,0.08)]">
+                        <td className="px-3 py-3 font-semibold whitespace-nowrap text-[#0E0F0C]">
+                          Venue &amp; Gedung
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#3B4238]">
+                          Rp25.000.000
+                        </td>
+                        <td className="px-3 py-3 font-bold whitespace-nowrap tabular-nums text-[#0E0F0C]">
+                          Rp24.500.000
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <Badge variant="blush">Lunas</Badge>
+                        </td>
+                      </tr>
+                      <tr className="border-b border-[rgba(14,15,12,0.08)]">
+                        <td className="px-3 py-3 font-semibold whitespace-nowrap text-[#0E0F0C]">
+                          Katering (500 pax)
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#3B4238]">
+                          Rp35.000.000
+                        </td>
+                        <td className="px-3 py-3 font-bold whitespace-nowrap tabular-nums text-[#0E0F0C]">
+                          Rp15.000.000
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <Badge variant="gold">DP 43%</Badge>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-3 font-semibold whitespace-nowrap text-[#0E0F0C]">
+                          Dokumentasi &amp; MUA
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap tabular-nums text-[#3B4238]">
+                          Rp14.000.000
+                        </td>
+                        <td className="px-3 py-3 font-bold whitespace-nowrap tabular-nums text-[#0E0F0C]">
+                          Rp14.000.000
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <Badge variant="blush">Lunas</Badge>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </div>
+
+        {/* Wise Bento Feature Cards */}
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-3xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-6">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <Lock className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold text-[#0E0F0C]">
+              Estetika Template Terjaga
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#3B4238]">
+              Warna, tipografi, dan animasi 3D terkunci rapi sesuai kurasi
+              sehingga konten pasangan tetap terlihat harmonis.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-6">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <BarChart3 className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold text-[#0E0F0C]">
+              Analitik Kunjungan Real-Time
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#3B4238]">
+              Pantau persentase tamu yang sudah membuka link undangan beserta
+              waktu terakhir dibuka dari HP maupun desktop.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-6">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <FileSpreadsheet className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold text-[#0E0F0C]">
+              Budget Planner + Ekspor CSV
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#3B4238]">
+              Catat estimasi vendor, biaya aktual, dan progres DP/Lunas
+              langsung di dasbor dan ekspor ke spreadsheet kapan saja.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-6">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold text-[#0E0F0C]">
+              Link Personal WhatsApp 1-Klik
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#3B4238]">
+              Tambahkan tamu satuan atau bulk paste lalu kirim pesan template
+              dengan variabel nama tamu dan link unik otomatis.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-6">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <Clock className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold text-[#0E0F0C]">
+              Draft Gratis Sebelum Bayar
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#3B4238]">
+              Susun isi undangan, uji section, dan lihat Private Preview lebih
+              dulu sebelum mengaktifkan subdomain lewat Midtrans.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-[#9FE870] bg-[#9FE870] p-6 text-[#163300]">
+            <span className="mb-3 grid h-10 w-10 place-items-center rounded-full bg-[#163300] text-[#9FE870]">
+              <HeartHandshake className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-[15.5px] font-extrabold">
+              Siap Dibantu Terima Beres
+            </h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#163300]/90">
+              Sedang sibuk menjelang hari H? Tambah Add-on Terima Beres agar
+              tim admin membantu pengisian data dan daftar tamu Anda.
+            </p>
+          </div>
         </div>
       </div>
     </section>
