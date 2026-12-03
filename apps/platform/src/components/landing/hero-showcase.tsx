@@ -148,9 +148,9 @@ export function HeroShowcase({
           className="bg-wise-grid pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
         />
 
-        <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12">
           {/* Left Wise Editorial Column */}
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <EyebrowBadge
                 icon={
@@ -170,7 +170,7 @@ export function HeroShowcase({
             </div>
 
             <div className="mt-5 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <h1 className="font-display text-[38px] font-extrabold leading-[0.9] tracking-[-0.04em] text-[#0E0F0C] sm:text-[56px]">
+              <h1 className="font-display text-[28px] font-extrabold leading-[0.94] tracking-[-0.04em] break-words text-[#0E0F0C] sm:text-[56px] sm:leading-[0.9]">
                 Undangan{" "}
                 <span className="inline-block rounded-2xl bg-[#9FE870] px-2.5 py-0.5 text-[#163300]">
                   elegan
@@ -290,7 +290,7 @@ export function HeroShowcase({
           </div>
 
           {/* Right Wise Calculator + 3D Floating Invitation Card Stage */}
-          <div className="relative">
+          <div className="relative min-w-0">
             <WiseTilt3DCard
               intensity={8}
               className="w-full"

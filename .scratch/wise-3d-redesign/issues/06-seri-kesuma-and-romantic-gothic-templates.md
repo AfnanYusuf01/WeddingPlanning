@@ -2,7 +2,11 @@
 
 **What to build:** Add two distinctive wedding `Template` modules under `apps/invitations/src/templates/` modeled after `https://our-wedding.link/design/seri-kesuma` and `https://our-wedding.link/design/romantic-gothic`, complete with custom vector filigree ornaments, interactive 3D cover/couple/gift stages, `AmbientParticles`, `Section3DReveal`, and 100% mobile responsiveness (`390x844`, `overflow-x-clip`).
 
-**Status:** ready-for-agent
+**Status:** resolved
+
+## Comments
+
+- Implemented by BB child thread `thr_hygpb49t7h` (`gemini-4-neon`, commit `2a7708a`), merged into `feat/adans-organizer-mvp`, and verified in headless Chromium at `390x844` with zero page errors and all Seam 2 contract tests passing.
 
 ## Scope
 - `apps/invitations/src/templates/seri-kesuma/`:

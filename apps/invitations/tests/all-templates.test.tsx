@@ -17,6 +17,11 @@ import {
 import ModernMinimalTemplate from "@/templates/modern-minimal";
 import ClassicPaperTemplate from "@/templates/classic-paper";
 import FloralGardenTemplate from "@/templates/floral-garden";
+import TraditionalJavaTemplate from "@/templates/traditional-java";
+import LuxuriousJavaneseTemplate from "@/templates/luxurious-javanese";
+import SeriKesumaTemplate from "@/templates/seri-kesuma";
+import RomanticGothicTemplate from "@/templates/romantic-gothic";
+import LovelisseTemplate from "@/templates/lovelisse";
 
 const MVP_TEMPLATES = [
   {
@@ -30,6 +35,26 @@ const MVP_TEMPLATES = [
   {
     slug: "floral-garden",
     Component: FloralGardenTemplate,
+  },
+  {
+    slug: "traditional-java",
+    Component: TraditionalJavaTemplate,
+  },
+  {
+    slug: "luxurious-javanese",
+    Component: LuxuriousJavaneseTemplate,
+  },
+  {
+    slug: "seri-kesuma",
+    Component: SeriKesumaTemplate,
+  },
+  {
+    slug: "romantic-gothic",
+    Component: RomanticGothicTemplate,
+  },
+  {
+    slug: "lovelisse",
+    Component: LovelisseTemplate,
   },
 ] as const;
 
@@ -47,11 +72,16 @@ const SECTION_PROBES: Array<{
 ];
 
 describe("Seam 2: All MVP Templates Contract (modern-minimal, classic-paper, floral-garden)", () => {
-  it("registers and resolves public and developer previews for all 3 MVP templates", async () => {
+  it("registers and resolves public and developer previews for all registered templates", async () => {
     const expectedCatalogMeta = [
       { slug: "modern-minimal", price: 99000, category: "minimalist" },
       { slug: "classic-paper", price: 129000, category: "vintage" },
       { slug: "floral-garden", price: 119000, category: "botanical" },
+      { slug: "traditional-java", price: 139000, category: "vintage" },
+      { slug: "luxurious-javanese", price: 159000, category: "vintage" },
+      { slug: "seri-kesuma", price: 149000, category: "vintage" },
+      { slug: "romantic-gothic", price: 149000, category: "minimalist" },
+      { slug: "lovelisse", price: 139000, category: "botanical" },
     ] as const;
 
     for (const expected of expectedCatalogMeta) {

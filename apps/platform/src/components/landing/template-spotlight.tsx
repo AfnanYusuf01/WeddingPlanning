@@ -59,6 +59,61 @@ const SPOTLIGHT_COPY: Record<string, SpotlightSlide> = {
     date: "14 Februari 2027",
     venue: "Bandung",
   },
+  "traditional-java": {
+    slug: "traditional-java",
+    firstWord: "TRADITIONAL",
+    scriptWord: "JAVA",
+    tags: "Kraton Sogan · Gunungan 3D · Batik Kawung",
+    blurb:
+      "Nuansa adat Jawa berwibawa dengan gerbang Gunungan Wayang 3D, warna sogan keraton, dan kartu amplop digital batik kawung.",
+    couple: "Raka & Nadia",
+    date: "20 Desember 2026",
+    venue: "Yogyakarta",
+  },
+  "luxurious-javanese": {
+    slug: "luxurious-javanese",
+    firstWord: "LUXURIOUS",
+    scriptWord: "JAVANESE",
+    tags: "Champagne Gold · Porcelain · Royal Pendopo 3D",
+    blurb:
+      "Estetika Jawa modern berlatar porselen sejuk dan ukiran truntum emas champagne lengkap dengan animasi kartu 3D mewah.",
+    couple: "Raka & Nadia",
+    date: "20 Desember 2026",
+    venue: "Surakarta",
+  },
+  "seri-kesuma": {
+    slug: "seri-kesuma",
+    firstWord: "SERI",
+    scriptWord: "KESUMA",
+    tags: "Terracotta Rosewood · Songket Emas · Filigree 3D",
+    blurb:
+      "Paduan hangat terracotta Nusantara dan motif songket emas klasik dengan efek 3D berlapis yang tetap ringan di ponsel.",
+    couple: "Raka & Nadia",
+    date: "20 Desember 2026",
+    venue: "Palembang",
+  },
+  "romantic-gothic": {
+    slug: "romantic-gothic",
+    firstWord: "ROMANTIC",
+    scriptWord: "GOTHIC",
+    tags: "Nocturnal Velvet · Crimson Rose · Cathedral Arch 3D",
+    blurb:
+      "Lengkung katedral gotik berlatar velvet malam dan mawar crimson yang dramatis, dilengkapi kartu hadiah obsidian 3D.",
+    couple: "Raka & Nadia",
+    date: "20 Desember 2026",
+    venue: "Jakarta",
+  },
+  lovelisse: {
+    slug: "lovelisse",
+    firstWord: "LOVE",
+    scriptWord: "LISSE",
+    tags: "Pearl Blush · Dusty Rosewood · Satin 3D Arch",
+    blurb:
+      "Desain romantis modern dengan bingkai mutiara rosewood lembut, partikel kelopak ringan, dan tombol salin rekening instan.",
+    couple: "Reyhan & Rahayu",
+    date: "20 Desember 2026",
+    venue: "Bandung",
+  },
 };
 
 export function TemplateSpotlight({
@@ -107,9 +162,9 @@ export function TemplateSpotlight({
       />
 
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           {/* Left Wise Forest Copy & Controls */}
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9FE870] px-3 py-1 text-[11px] font-extrabold tracking-[0.1em] text-[#163300] uppercase">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -120,7 +175,7 @@ export function TemplateSpotlight({
               </span>
             </div>
 
-            <div className="mt-5 font-display text-[40px] font-extrabold leading-[0.88] tracking-[-0.04em] text-white sm:text-[60px]">
+            <div className="mt-5 font-display text-[32px] font-extrabold leading-[0.88] tracking-[-0.04em] text-white sm:text-[60px]">
               <div>{current.copy.firstWord}</div>
               <div className="text-[#9FE870]">{current.copy.scriptWord}</div>
             </div>
@@ -193,7 +248,7 @@ export function TemplateSpotlight({
           </div>
 
           {/* Right True 3D Coverflow Stage */}
-          <div className="relative overflow-hidden py-4">
+          <div className="relative min-w-0 overflow-hidden py-4">
             <WiseTilt3DCard
               intensity={7}
               ambientFloat={false}

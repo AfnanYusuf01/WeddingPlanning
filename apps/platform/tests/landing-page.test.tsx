@@ -221,7 +221,7 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       name: /Katalog Template Kurasi/i,
     });
     expect(
-      within(catalogRegion).getByRole("button", { name: "Semua (3)" })
+      within(catalogRegion).getByRole("button", { name: "Semua (8)" })
     ).toHaveAttribute("aria-pressed", "true");
     expect(
       within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })

@@ -21,7 +21,7 @@ export function PillNavbar() {
           >
             <HeartHandshake className="h-4 w-4" strokeWidth={2.3} />
           </span>
-          <span className="truncate font-display text-[17px] font-extrabold tracking-[-0.03em] text-[#163300]">
+          <span className="truncate font-display text-[14.5px] font-extrabold tracking-[-0.03em] text-[#163300] sm:text-[17px]">
             Adans Organizer
           </span>
         </a>
@@ -59,13 +59,13 @@ export function PillNavbar() {
           </a>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <Link
             href="/login"
             className={buttonClasses(
               "ghost",
               "sm",
-              "px-3 py-1.5 text-xs font-bold text-[#0E0F0C] sm:px-4 sm:py-2 sm:text-[13px]"
+              "px-2 py-1.5 text-xs font-bold text-[#0E0F0C] sm:px-4 sm:py-2 sm:text-[13px]"
             )}
           >
             Masuk
@@ -75,7 +75,7 @@ export function PillNavbar() {
             className={buttonClasses(
               "primary",
               "sm",
-              "gap-2 py-1 pr-1 pl-3.5 text-xs sm:gap-2.5 sm:py-1 sm:pr-1 sm:pl-4 sm:text-[13px]"
+              "gap-1.5 py-1 pr-1 pl-3 text-xs sm:gap-2.5 sm:py-1 sm:pr-1 sm:pl-4 sm:text-[13px]"
             )}
           >
             <span>Buat Undangan</span>

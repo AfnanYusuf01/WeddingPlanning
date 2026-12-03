@@ -6,7 +6,11 @@
 - 05: Javanese Heritage 3D Wedding Templates
 - 06: Seri Kesuma & Romantic Gothic 3D Wedding Templates
 
-**Status:** ready-for-agent
+**Status:** resolved
+
+## Comments
+
+- Implemented `lovelisse` template, 5 template thumbnail SVGs, 5 idempotent Supabase SQL seed files, `registry.ts` dynamic registrations, `SEED_PRODUCTS` updates, landing catalog visuals (`Semua (8)`), and expanded Seam 2 contract tests covering all 8 templates (67 tests in `@adans/invitations`, 126 tests total across 20 test files). Verified `pnpm turbo run build --force && pnpm turbo run typecheck test --force` exits `0`.
 
 ## Scope
 - `apps/invitations/src/templates/lovelisse/`:

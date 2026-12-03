@@ -76,8 +76,8 @@ export function CoupleSection({ data }: CoupleSectionProps) {
           <PearlFloralDivider />
         </div>
         <p className="mt-3 text-xs leading-relaxed text-[#6E5352]">
-          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang
-          Bapak/Ibu/Saudara/i pada pernikahan kami:
+          Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
+          menyelenggarakan pernikahan putra-putri kami:
         </p>
       </div>
 

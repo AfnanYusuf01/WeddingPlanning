@@ -3,10 +3,15 @@ import dynamic from "next/dynamic";
 import { createElement, type ComponentType } from "react";
 import { classicPaperConfig } from "./classic-paper/config";
 import { floralGardenConfig } from "./floral-garden/config";
+import { lovelisseConfig } from "./lovelisse/config";
+import { luxuriousJavaneseConfig } from "./luxurious-javanese/config";
 import {
   modernMinimalConfig,
   type TemplateConfig,
 } from "./modern-minimal/config";
+import { romanticGothicConfig } from "./romantic-gothic/config";
+import { seriKesumaConfig } from "./seri-kesuma/config";
+import { traditionalJavaConfig } from "./traditional-java/config";
 
 export type TemplateComponent = ComponentType<InvitationTemplateProps>;
 
@@ -14,6 +19,11 @@ const TEMPLATE_CONFIGS: Record<string, TemplateConfig> = {
   "modern-minimal": modernMinimalConfig,
   "classic-paper": classicPaperConfig,
   "floral-garden": floralGardenConfig,
+  "traditional-java": traditionalJavaConfig,
+  "luxurious-javanese": luxuriousJavaneseConfig,
+  "seri-kesuma": seriKesumaConfig,
+  "romantic-gothic": romanticGothicConfig,
+  lovelisse: lovelisseConfig,
 };
 
 const TEMPLATE_LOADERS: Record<
@@ -23,6 +33,11 @@ const TEMPLATE_LOADERS: Record<
   "modern-minimal": () => import("./modern-minimal"),
   "classic-paper": () => import("./classic-paper"),
   "floral-garden": () => import("./floral-garden"),
+  "traditional-java": () => import("./traditional-java"),
+  "luxurious-javanese": () => import("./luxurious-javanese"),
+  "seri-kesuma": () => import("./seri-kesuma"),
+  "romantic-gothic": () => import("./romantic-gothic"),
+  lovelisse: () => import("./lovelisse"),
 };
 
 function TemplateLoadingFallback() {
@@ -55,6 +70,21 @@ const TEMPLATE_DYNAMIC_COMPONENTS: Record<string, TemplateComponent> = {
     loading: TemplateLoadingFallback,
   }),
   "floral-garden": dynamic(() => import("./floral-garden"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "traditional-java": dynamic(() => import("./traditional-java"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "luxurious-javanese": dynamic(() => import("./luxurious-javanese"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "seri-kesuma": dynamic(() => import("./seri-kesuma"), {
+    loading: TemplateLoadingFallback,
+  }),
+  "romantic-gothic": dynamic(() => import("./romantic-gothic"), {
+    loading: TemplateLoadingFallback,
+  }),
+  lovelisse: dynamic(() => import("./lovelisse"), {
     loading: TemplateLoadingFallback,
   }),
 };

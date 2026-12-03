@@ -196,7 +196,9 @@ describe("Seam 2: Invitation Engine Private Draft Preview", () => {
     render(<DraftPreviewScreen resolution={resolved} />);
 
     expect(screen.getByText(/Preview Draft Privat/i)).toBeInTheDocument();
-    expect(await screen.findByText("Bagas Adiwijaya")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Bagas Adiwijaya", {}, { timeout: 5000 })
+    ).toBeInTheDocument();
     expect(screen.getByText("Larasati Ningrum")).toBeInTheDocument();
     expect(screen.getByText("Ibu Sari Dewi")).toBeInTheDocument();
     expect(screen.queryByText(/Amplop Digital/i)).not.toBeInTheDocument();

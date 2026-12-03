@@ -2,7 +2,11 @@
 
 **What to build:** Add two Javanese luxury wedding `Template` modules under `apps/invitations/src/templates/` inspired 1-to-1 by the aesthetics, palettes, typography, and motion of `https://our-wedding.link/design/traditional-java` and `https://our-wedding.link/design/luxurious-javanese`, upgraded with interactive 3D depth frames, floating `AmbientParticles`, `Section3DReveal` scroll entrances, and 100% mobile responsiveness (`390x844`, `overflow-x-clip`).
 
-**Status:** ready-for-agent
+**Status:** resolved
+
+## Comments
+
+- Implemented by BB child thread `thr_4p3kiyhpia` (`gemini-4-hydrogen`), merged into `feat/adans-organizer-mvp`, and adjusted `traditional-java/config.ts` cover image path to `/images/cover-classic.svg` after Chromium visual verification at `390x844`. All Seam 2 contract tests and production builds pass.
 
 ## Scope
 - `apps/invitations/src/templates/traditional-java/`:
