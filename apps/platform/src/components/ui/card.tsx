@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-3xl border border-[rgba(14,15,12,0.12)] bg-white text-[#0E0F0C] shadow-[0_2px_10px_rgba(14,15,12,0.04)]",
+        "rounded-3xl border border-[rgba(19,58,39,0.13)] bg-white text-[#101C15] shadow-[0_2px_10px_rgba(19,58,39,0.05)]",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "font-display text-2xl font-extrabold tracking-tight text-[#0E0F0C]",
+        "font-display text-2xl font-extrabold tracking-tight text-[#101C15]",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export function CardDescription({
 }: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("mt-1.5 text-sm leading-relaxed text-[#3B4238]", className)}
+      className={cn("mt-1.5 text-sm leading-relaxed text-[#3A4A41]", className)}
       {...props}
     />
   );

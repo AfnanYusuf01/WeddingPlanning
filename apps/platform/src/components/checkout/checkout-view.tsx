@@ -436,21 +436,21 @@ export function CheckoutView({
       ) : null}
 
       <WiseScrollReveal>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8DFD4] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C8DDD0] pb-5">
           <div>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3A4A41] transition-colors hover:text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Kembali ke Dashboard</span>
             </Link>
-            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-4xl">
               {isDraftActivation
                 ? "Aktivasi Undangan & Checkout"
                 : "Checkout Add-on Ekosistem"}
             </h1>
-            <p className="mt-1 text-sm text-[#3B4238]">
+            <p className="mt-1 text-sm text-[#3A4A41]">
               {isDraftActivation
                 ? "Pilih Subdomain publik Anda, tambahkan Add-on opsional, lalu selesaikan pembayaran via Midtrans Snap."
                 : "Buka akses Produk Digital, layanan Terima Beres, atau upgrade fitur untuk undangan aktif Anda."}
@@ -490,16 +490,16 @@ export function CheckoutView({
                 aria-hidden="true"
               />
               <div>
-                <CardTitle className="text-xl uppercase text-[#0E0F0C]">
+                <CardTitle className="text-xl uppercase text-[#101C15]">
                   Pembayaran Lunas — Pilih Subdomain Pengganti
                 </CardTitle>
-                <CardDescription className="text-[#3B4238]">
+                <CardDescription className="text-[#3A4A41]">
                   Transaksi{" "}
-                  <strong className="text-[#0E0F0C]">
+                  <strong className="text-[#101C15]">
                     {conflictOrder.midtransOrderId}
                   </strong>{" "}
                   telah berhasil dibayar, namun subdomain{" "}
-                  <strong className="text-[#0E0F0C]">
+                  <strong className="text-[#101C15]">
                     {String(
                       conflictOrder.checkoutContext.conflict_subdomain ??
                         conflictOrder.checkoutContext.subdomain ??
@@ -516,12 +516,12 @@ export function CheckoutView({
           <CardContent className="space-y-3">
             <label
               htmlFor={conflictInputId}
-              className="block text-xs font-bold text-[#0E0F0C]"
+              className="block text-xs font-bold text-[#101C15]"
             >
               Subdomain Pengganti
             </label>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D8DFD4] bg-white px-3 focus-within:border-[#163300] focus-within:ring-2 focus-within:ring-[#163300]/25">
+              <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#C8DDD0] bg-white px-3 focus-within:border-[#133A27] focus-within:ring-2 focus-within:ring-[#133A27]/25">
                 <Input
                   id={conflictInputId}
                   value={conflictChecker.value}
@@ -529,7 +529,7 @@ export function CheckoutView({
                   placeholder="misal: budi-ani-2026"
                   className="border-0 px-0 focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
-                <span className="shrink-0 text-xs font-semibold text-[#3B4238]">
+                <span className="shrink-0 text-xs font-semibold text-[#3A4A41]">
                   .{rootDomain}
                 </span>
               </div>
@@ -569,26 +569,26 @@ export function CheckoutView({
 
       {/* Paid / Activated Success Panel */}
       {paidOrder ? (
-        <Card className="border-[#9FE870] bg-[#EDFCE4]">
+        <Card className="border-[#8EE8B6] bg-[#D9F5E3]">
           <CardHeader>
             <div className="flex items-start gap-3">
               <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#163300]"
+                className="mt-0.5 h-6 w-6 shrink-0 text-[#133A27]"
                 aria-hidden="true"
               />
               <div>
-                <CardTitle className="text-2xl uppercase text-[#163300]">
+                <CardTitle className="text-2xl uppercase text-[#133A27]">
                   {activatedInvitation
                     ? "Pembayaran Lunas & Undangan Berhasil Diaktifkan"
                     : "Pembayaran Lunas & Add-on Berhasil Dibuka"}
                 </CardTitle>
-                <CardDescription className="text-[#3B4238]">
+                <CardDescription className="text-[#3A4A41]">
                   Order{" "}
-                  <strong className="text-[#0E0F0C]">
+                  <strong className="text-[#101C15]">
                     {paidOrder.midtransOrderId}
                   </strong>{" "}
                   sebesar{" "}
-                  <strong className="tabular-nums text-[#0E0F0C]">
+                  <strong className="tabular-nums text-[#101C15]">
                     {formatIdr(paidOrder.totalAmount)}
                   </strong>{" "}
                   telah tercatat lunas.
@@ -598,9 +598,9 @@ export function CheckoutView({
           </CardHeader>
 
           {activatedInvitation && activatedInvitation.subdomain ? (
-            <CardContent className="space-y-2 text-sm text-[#0E0F0C]">
-              <div className="rounded-2xl border border-[#9FE870] bg-white p-4">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#163300]">
+            <CardContent className="space-y-2 text-sm text-[#101C15]">
+              <div className="rounded-2xl border border-[#8EE8B6] bg-white p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#133A27]">
                   Tautan Undangan Publik
                 </p>
                 <a
@@ -610,16 +610,16 @@ export function CheckoutView({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 font-bold text-[#163300] underline decoration-[#9FE870] decoration-2 underline-offset-4 hover:text-[#224E00]"
+                  className="mt-1 inline-flex items-center gap-1.5 font-bold text-[#133A27] underline decoration-[#C81E56] decoration-2 underline-offset-4 hover:text-[#9D174D]"
                 >
                   <span>
                     {activatedInvitation.subdomain}.{rootDomain}
                   </span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
-                <p className="mt-2 text-xs text-[#3B4238]">
+                <p className="mt-2 text-xs text-[#3A4A41]">
                   Masa aktif berlaku hingga{" "}
-                  <strong className="text-[#0E0F0C]">
+                  <strong className="text-[#101C15]">
                     {formatExpiryDate(activatedInvitation.expiresAt)}
                   </strong>
                   {activatedInvitation.features.remove_watermark
@@ -656,11 +656,11 @@ export function CheckoutView({
           {/* Case A: Target Draft Invitation & Subdomain Checker */}
           {isDraftActivation && targetInvitation ? (
             <WiseScrollReveal>
-              <Card className="border-[#D8DFD4]">
+              <Card className="border-[#C8DDD0]">
                 <CardHeader>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge variant="gold">Draft Siap Aktivasi</Badge>
-                    <span className="text-xs font-semibold text-[#5D6658]">
+                    <span className="text-xs font-semibold text-[#54685D]">
                       Template terkunci otomatis setelah lunas
                     </span>
                   </div>
@@ -670,31 +670,31 @@ export function CheckoutView({
                   </CardTitle>
                   <CardDescription>
                     Template:{" "}
-                    <strong className="text-[#0E0F0C]">
+                    <strong className="text-[#101C15]">
                       {targetTemplate?.name ?? targetInvitation.templateSlug}
                     </strong>{" "}
                     (
-                    <span className="font-bold text-[#163300] tabular-nums">
+                    <span className="font-bold text-[#133A27] tabular-nums">
                       {formatIdr(targetTemplate?.price ?? 0)}
                     </span>{" "}
                     / 1 tahun aktif)
                   </CardDescription>
                 </CardHeader>
 
-                <CardContent className="space-y-3 border-t border-[#D8DFD4] pt-5">
+                <CardContent className="space-y-3 border-t border-[#C8DDD0] pt-5">
                   <label
                     htmlFor={subInputId}
-                    className="flex items-center gap-2 text-xs font-bold text-[#0E0F0C]"
+                    className="flex items-center gap-2 text-xs font-bold text-[#101C15]"
                   >
                     <Globe
-                      className="h-4 w-4 text-[#163300]"
+                      className="h-4 w-4 text-[#C81E56]"
                       aria-hidden="true"
                     />
                     <span>Pilih Subdomain Undangan</span>
                   </label>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#D8DFD4] bg-[#F2F5F0] px-3 focus-within:border-[#163300] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#163300]/25">
+                    <div className="flex min-w-0 flex-1 items-center rounded-xl border border-[#C8DDD0] bg-[#EFF6F1] px-3 focus-within:border-[#133A27] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#133A27]/25">
                       <Input
                         id={subInputId}
                         value={subdomainChecker.value}
@@ -705,7 +705,7 @@ export function CheckoutView({
                         disabled={Boolean(pendingOrder || paidOrder)}
                         className="border-0 bg-transparent px-0 font-bold focus-visible:ring-0 focus-visible:ring-offset-0"
                       />
-                      <span className="shrink-0 text-xs font-semibold text-[#3B4238]">
+                      <span className="shrink-0 text-xs font-semibold text-[#3A4A41]">
                         .{rootDomain}
                       </span>
                     </div>
@@ -717,11 +717,11 @@ export function CheckoutView({
                         className={cn(
                           "rounded-full border px-3 py-1 text-xs font-bold",
                           subBadge.tone === "sage" &&
-                            "border-[#9FE870] bg-[#EDFCE4] text-[#163300]",
+                            "border-[#8EE8B6] bg-[#D9F5E3] text-[#133A27]",
                           subBadge.tone === "destructive" &&
                             "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]",
                           subBadge.tone === "neutral" &&
-                            "border-[#D8DFD4] bg-[#E8EBE6] text-[#3B4238]"
+                            "border-[#C8DDD0] bg-[#E6EFE9] text-[#3A4A41]"
                         )}
                       >
                         {subBadge.label}
@@ -729,11 +729,11 @@ export function CheckoutView({
                     ) : null}
                   </div>
 
-                  <p className="text-xs text-[#3B4238]">
+                  <p className="text-xs text-[#3A4A41]">
                     Minimal 3 huruf kecil, angka, atau tanda hubung. Kata sistem
-                    seperti <code className="font-bold text-[#0E0F0C]">www</code>
-                    , <code className="font-bold text-[#0E0F0C]">admin</code>,{" "}
-                    <code className="font-bold text-[#0E0F0C]">api</code>{" "}
+                    seperti <code className="font-bold text-[#101C15]">www</code>
+                    , <code className="font-bold text-[#101C15]">admin</code>,{" "}
+                    <code className="font-bold text-[#101C15]">api</code>{" "}
                     otomatis ditolak.
                   </p>
                 </CardContent>
@@ -743,10 +743,10 @@ export function CheckoutView({
 
           {/* Add-on Selection Checkboxes */}
           <WiseScrollReveal delay={0.04}>
-            <Card className="border-[#D8DFD4]">
+            <Card className="border-[#C8DDD0]">
               <CardHeader>
                 <div className="flex items-center gap-2.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#EDFCE4] text-[#163300]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FCE7F0] text-[#9D174D]">
                     <Layers className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <CardTitle className="text-xl uppercase sm:text-2xl">
@@ -778,8 +778,8 @@ export function CheckoutView({
                       className={cn(
                         "flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-4 transition-all",
                         checked
-                          ? "border-[#163300] bg-[#EDFCE4] shadow-[0_6px_16px_-12px_rgba(22,51,0,0.4)]"
-                          : "border-[#D8DFD4] bg-[#F2F5F0]/75 hover:border-[#163300]/45 hover:bg-white"
+                          ? "border-[#C81E56] bg-[#FDF2F6] shadow-[0_6px_16px_-12px_rgba(200,30,86,0.3)]"
+                          : "border-[#C8DDD0] bg-[#EFF6F1]/75 hover:border-[#133A27]/45 hover:bg-white"
                       )}
                     >
                       <div className="flex items-start gap-3">
@@ -789,11 +789,11 @@ export function CheckoutView({
                           checked={checked}
                           disabled={Boolean(pendingOrder || paidOrder)}
                           onChange={() => toggleAddon(addon.slug)}
-                          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#C81E56] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
                         />
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-bold text-[#0E0F0C]">
+                            <span className="text-sm font-bold text-[#101C15]">
                               {addon.name}
                             </span>
                             <Badge
@@ -805,11 +805,11 @@ export function CheckoutView({
                               {getAddonTypeLabel(addon)}
                             </Badge>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-[#3B4238]">
+                          <p className="mt-1 text-xs leading-relaxed text-[#3A4A41]">
                             {addon.description}
                           </p>
                           {includedList.length > 0 ? (
-                            <p className="mt-1.5 text-[11px] font-semibold text-[#163300]">
+                            <p className="mt-1.5 text-[11px] font-semibold text-[#133A27]">
                               Termasuk:{" "}
                               {includedList
                                 .map((s) => productBySlug.get(s)?.name ?? s)
@@ -819,7 +819,7 @@ export function CheckoutView({
                         </div>
                       </div>
 
-                      <span className="shrink-0 text-sm font-extrabold text-[#163300] tabular-nums">
+                      <span className="shrink-0 text-sm font-extrabold text-[#133A27] tabular-nums">
                         +{formatIdr(addon.price)}
                       </span>
                     </label>
@@ -828,10 +828,10 @@ export function CheckoutView({
 
                 {/* Case B: Target Invitation selector when feature_upgrade is selected */}
                 {needsInvitationScope ? (
-                  <div className="mt-4 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4">
+                  <div className="mt-4 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4">
                     <label
                       htmlFor={targetSelectId}
-                      className="block text-xs font-bold text-[#0E0F0C]"
+                      className="block text-xs font-bold text-[#101C15]"
                     >
                       Undangan Tujuan untuk Upgrade Fitur
                     </label>
@@ -851,7 +851,7 @@ export function CheckoutView({
                         value={selectedTargetInvId}
                         disabled={Boolean(pendingOrder || paidOrder)}
                         onChange={(e) => setSelectedTargetInvId(e.target.value)}
-                        className="mt-2 flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                        className="mt-2 flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-white px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
                       >
                         {eligibleInvitations.map((inv) => (
                           <option key={inv.id} value={inv.id}>
@@ -877,19 +877,19 @@ export function CheckoutView({
             className="sticky top-24"
             innerClassName="rounded-3xl"
           >
-            <Card className="border-[#163300] bg-[#163300] text-white shadow-[0_28px_58px_-28px_rgba(22,51,0,0.65)]">
+            <Card className="border-[#133A27] bg-[#133A27] text-white shadow-[0_28px_58px_-28px_rgba(19,58,39,0.65)]">
               <CardHeader>
                 <div className="flex items-center gap-2.5">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FBCFE8] text-[#133A27]">
                     <CreditCard className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <CardTitle className="text-xl uppercase text-white sm:text-2xl">
                     Ringkasan Pembayaran
                   </CardTitle>
                 </div>
-                <CardDescription className="text-[#E8EBE6]">
+                <CardDescription className="text-[#E6EFE9]">
                   Akun:{" "}
-                  <strong className="font-bold text-[#9FE870]">
+                  <strong className="font-bold text-[#FBCFE8]">
                     {userFullName || userEmail}
                   </strong>
                 </CardDescription>
@@ -899,7 +899,7 @@ export function CheckoutView({
                 <div className="space-y-2.5 border-b border-white/15 pb-4 text-sm">
                   {isDraftActivation && targetTemplate ? (
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[#E8EBE6]">
+                      <span className="text-[#E6EFE9]">
                         Aktivasi Template {targetTemplate.name}
                       </span>
                       <span className="font-bold text-white tabular-nums">
@@ -913,7 +913,7 @@ export function CheckoutView({
                       key={addon.id}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="text-[#E8EBE6]">{addon.name}</span>
+                      <span className="text-[#E6EFE9]">{addon.name}</span>
                       <span className="font-bold text-white tabular-nums">
                         {formatIdr(addon.price)}
                       </span>
@@ -921,14 +921,14 @@ export function CheckoutView({
                   ))}
 
                   {!isDraftActivation && selectedAddons.length === 0 ? (
-                    <p className="text-xs text-[#E8EBE6]/75">
+                    <p className="text-xs text-[#E6EFE9]/75">
                       Belum ada Add-on yang dipilih.
                     </p>
                   ) : null}
                 </div>
 
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#9FE870]">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#8EE8B6]">
                     Total Tagihan
                   </span>
                   <span
@@ -940,16 +940,16 @@ export function CheckoutView({
                 </div>
 
                 {pendingOrder && snapToken ? (
-                  <div className="space-y-3 rounded-2xl border border-[#9FE870]/45 bg-white/10 p-4">
+                  <div className="space-y-3 rounded-2xl border border-[#F9A8D4]/45 bg-white/10 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Badge variant="gold">Menunggu Pembayaran</Badge>
-                      <span className="font-mono text-[11px] text-[#E8EBE6]">
+                      <span className="font-mono text-[11px] text-[#E6EFE9]">
                         {pendingOrder.midtransOrderId}
                       </span>
                     </div>
-                    <p className="break-all text-xs text-[#E8EBE6]">
+                    <p className="break-all text-xs text-[#E6EFE9]">
                       Snap Token siap:{" "}
-                      <code className="font-bold text-[#9FE870]">
+                      <code className="font-bold text-[#FBCFE8]">
                         {snapToken}
                       </code>
                     </p>
@@ -1001,7 +1001,7 @@ export function CheckoutView({
                         : "Bayar via Midtrans Snap"}
                     </span>
                   </Button>
-                  <p className="text-center text-[11px] text-[#E8EBE6]/80">
+                  <p className="text-center text-[11px] text-[#E6EFE9]/80">
                     QRIS, Virtual Account (BCA, Mandiri, BNI, BRI), &amp;
                     E-Wallet
                   </p>

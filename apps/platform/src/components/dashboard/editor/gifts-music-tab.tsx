@@ -65,14 +65,14 @@ export function GiftsMusicTab({ data, onChange }: GiftsMusicTabProps) {
             </CardDescription>
           </div>
           <Button type="button" variant="outline" size="sm" onClick={addGift}>
-            <Plus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#C81E56]" aria-hidden="true" />
             <span>Tambah Rekening</span>
           </Button>
         </CardHeader>
 
         <CardContent className="space-y-4">
           {data.gifts.length === 0 ? (
-            <p className="py-4 text-center text-sm text-[#5D6658]">
+            <p className="py-4 text-center text-sm text-[#54685D]">
               Belum ada rekening amplop digital. Klik Tambah Rekening atau
               matikan section Amplop Digital.
             </p>
@@ -80,10 +80,10 @@ export function GiftsMusicTab({ data, onChange }: GiftsMusicTabProps) {
             data.gifts.map((gift, index) => (
               <div
                 key={`gift-${index}`}
-                className="space-y-3 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4"
+                className="space-y-3 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-[#3B4238]">
+                  <p className="text-xs font-bold text-[#3A4A41]">
                     Rekening #{index + 1}
                   </p>
                   <Button
@@ -176,18 +176,18 @@ export function GiftsMusicTab({ data, onChange }: GiftsMusicTabProps) {
                     musicUrl: track.url ?? undefined,
                   })
                 }
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2 ${
+                className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2 ${
                   isSelected
-                    ? "border-[#163300] bg-[#EDFCE4]"
-                    : "border-[#D8DFD4] bg-white hover:border-[#163300]/50 hover:bg-[#F2F5F0]"
+                    ? "border-[#C81E56] bg-[#FDF2F6]"
+                    : "border-[#C8DDD0] bg-white hover:border-[#133A27]/45 hover:bg-[#EFF6F1]"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <span
                     className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
                       isSelected
-                        ? "bg-[#163300] text-[#9FE870]"
-                        : "bg-[#E8EBE6] text-[#3B4238]"
+                        ? "bg-[#133A27] text-[#FBCFE8]"
+                        : "bg-[#E6EFE9] text-[#3A4A41]"
                     }`}
                   >
                     {track.url === null ? (
@@ -197,22 +197,22 @@ export function GiftsMusicTab({ data, onChange }: GiftsMusicTabProps) {
                     )}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-[#0E0F0C]">
+                    <p className="text-sm font-bold text-[#101C15]">
                       {track.title}
                     </p>
-                    <p className="text-xs text-[#3B4238]">
+                    <p className="text-xs text-[#3A4A41]">
                       {track.artist} &middot; {track.mood}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#5D6658] tabular-nums">
+                  <span className="text-xs text-[#54685D] tabular-nums">
                     {track.durationLabel}
                   </span>
                   {isSelected ? (
                     <CheckCircle2
-                      className="h-4 w-4 text-[#163300]"
+                      className="h-4 w-4 text-[#133A27]"
                       aria-hidden="true"
                     />
                   ) : null}

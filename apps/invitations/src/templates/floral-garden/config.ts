@@ -8,7 +8,7 @@ import type { TemplateConfig } from "../modern-minimal/config";
 export const floralGardenDummyData: InvitationData = {
   ...DUMMY_INVITATION_DATA,
   musicUrl: "/audio/taman-botani.wav",
-  coverImageUrl: "/images/cover-floral.svg",
+  coverImageUrl: "/images/invitations-3d/tropical-garden.jpg",
 };
 
 export const floralGardenConfig: TemplateConfig = {

@@ -325,16 +325,16 @@ export function AdminConsoleView({
   return (
     <div className="space-y-8 overflow-x-clip">
       <WiseScrollReveal>
-        <section className="flex flex-col gap-3 border-b border-[#D8DFD4] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <section className="flex flex-col gap-3 border-b border-[#C8DDD0] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Badge variant="blush">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Administrator Console</span>
             </Badge>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-4xl">
               Panel Kendali Adans Organizer
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#3B4238]">
+            <p className="mt-1.5 max-w-2xl text-sm text-[#3A4A41]">
               Pantau omzet lunas, kelola katalog publik maupun Template privat,
               serta bantu edit undangan klien untuk layanan Terima Beres.
             </p>
@@ -348,68 +348,68 @@ export function AdminConsoleView({
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
         <WiseTilt3DCard intensity={4} ambientFloat={false} innerClassName="rounded-3xl">
-          <Card className="border-[#163300] bg-[#163300] text-white">
+          <Card className="border-[#133A27] bg-[#133A27] text-white">
             <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9FE870]">
-                <TrendingUp className="h-3.5 w-3.5 text-[#9FE870]" aria-hidden="true" />
+              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#8EE8B6]">
+                <TrendingUp className="h-3.5 w-3.5 text-[#8EE8B6]" aria-hidden="true" />
                 <span>Total Omzet Lunas</span>
               </CardDescription>
               <CardTitle className="font-display text-2xl font-extrabold text-white tabular-nums">
                 {formatIdr(initialOverview.totalRevenuePaid)}
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-[#E8EBE6]">
+            <CardContent className="text-xs text-[#E6EFE9]">
               Akumulasi order berstatus paid
             </CardContent>
           </Card>
         </WiseTilt3DCard>
 
         <WiseTilt3DCard intensity={4} ambientFloat={false} innerClassName="rounded-3xl">
-          <Card className="border-[#D8DFD4] bg-white">
+          <Card className="border-[#C8DDD0] bg-white">
             <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3B4238]">
-                <Users className="h-3.5 w-3.5 text-[#163300]" aria-hidden="true" />
+              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3A4A41]">
+                <Users className="h-3.5 w-3.5 text-[#C81E56]" aria-hidden="true" />
                 <span>User Aktif</span>
               </CardDescription>
-              <CardTitle className="font-display text-2xl font-extrabold text-[#0E0F0C] tabular-nums">
+              <CardTitle className="font-display text-2xl font-extrabold text-[#101C15] tabular-nums">
                 {initialOverview.activeUsersCount}
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-[#3B4238]">
+            <CardContent className="text-xs text-[#3A4A41]">
               Akun pasangan terdaftar
             </CardContent>
           </Card>
         </WiseTilt3DCard>
 
         <WiseTilt3DCard intensity={4} ambientFloat={false} innerClassName="rounded-3xl">
-          <Card className="border-[#D8DFD4] bg-white">
+          <Card className="border-[#C8DDD0] bg-white">
             <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3B4238]">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#163300]" aria-hidden="true" />
+              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#3A4A41]">
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#133A27]" aria-hidden="true" />
                 <span>Undangan Aktif</span>
               </CardDescription>
-              <CardTitle className="font-display text-2xl font-extrabold text-[#0E0F0C] tabular-nums">
+              <CardTitle className="font-display text-2xl font-extrabold text-[#101C15] tabular-nums">
                 {initialOverview.activeInvitationsCount}
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-[#3B4238]">
+            <CardContent className="text-xs text-[#3A4A41]">
               Subdomain publik aktif
             </CardContent>
           </Card>
         </WiseTilt3DCard>
 
         <WiseTilt3DCard intensity={4} ambientFloat={false} innerClassName="rounded-3xl">
-          <Card className="border-[#D8DFD4] bg-[#EDFCE4]">
+          <Card className="border-[#F9A8D4] bg-[#FDF2F6]">
             <CardHeader className="pb-2">
-              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#163300]">
-                <Receipt className="h-3.5 w-3.5 text-[#163300]" aria-hidden="true" />
+              <CardDescription className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#9D174D]">
+                <Receipt className="h-3.5 w-3.5 text-[#9D174D]" aria-hidden="true" />
                 <span>Total Transaksi</span>
               </CardDescription>
-              <CardTitle className="font-display text-2xl font-extrabold text-[#163300] tabular-nums">
+              <CardTitle className="font-display text-2xl font-extrabold text-[#9D174D] tabular-nums">
                 {initialOverview.totalOrdersCount}
               </CardTitle>
             </CardHeader>
-            <CardContent className="text-xs text-[#3B4238]">
+            <CardContent className="text-xs text-[#3A4A41]">
               Semua status checkout Midtrans
             </CardContent>
           </Card>
@@ -422,7 +422,7 @@ export function AdminConsoleView({
           className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
             feedback.type === "error"
               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-              : "border-[#9FE870] bg-[#EDFCE4] text-[#163300]"
+              : "border-[#8EE8B6] bg-[#D9F5E3] text-[#133A27]"
           }`}
         >
           {feedback.message}
@@ -474,14 +474,14 @@ export function AdminConsoleView({
 
             <CardContent>
               {transactions.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#3B4238]">
+                <p className="py-8 text-center text-sm text-[#3A4A41]">
                   Belum ada transaksi untuk filter ini.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#D8DFD4] text-xs font-bold uppercase tracking-wider text-[#3B4238]">
+                      <tr className="border-b border-[#C8DDD0] text-xs font-bold uppercase tracking-wider text-[#3A4A41]">
                         <th className="py-3 pr-4">Order ID</th>
                         <th className="py-3 pr-4">Pengguna</th>
                         <th className="py-3 pr-4">Item &amp; Subdomain</th>
@@ -489,23 +489,23 @@ export function AdminConsoleView({
                         <th className="py-3 text-right">Total</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#D8DFD4]">
+                    <tbody className="divide-y divide-[#C8DDD0]">
                       {transactions.map((tx) => {
                         const meta = ORDER_STATUS_META[tx.order.status];
                         return (
                           <tr key={tx.order.id} className="align-top">
-                            <td className="py-3 pr-4 font-mono text-xs font-bold text-[#0E0F0C]">
+                            <td className="py-3 pr-4 font-mono text-xs font-bold text-[#101C15]">
                               {tx.order.midtransOrderId}
                             </td>
                             <td className="py-3 pr-4">
-                              <p className="font-semibold text-[#0E0F0C]">
+                              <p className="font-semibold text-[#101C15]">
                                 {tx.user?.fullName || "Pengguna"}
                               </p>
-                              <p className="text-xs text-[#3B4238]">
+                              <p className="text-xs text-[#3A4A41]">
                                 {tx.user?.email ?? tx.order.userId}
                               </p>
                             </td>
-                            <td className="py-3 pr-4 text-xs text-[#3B4238]">
+                            <td className="py-3 pr-4 text-xs text-[#3A4A41]">
                               <div className="flex flex-wrap gap-1.5">
                                 {tx.orderItems.map((item) => (
                                   <Badge key={item.id} variant="default">
@@ -518,7 +518,7 @@ export function AdminConsoleView({
                                 ))}
                               </div>
                               {tx.checkoutContext.subdomain ? (
-                                <p className="mt-1.5 text-[11px] font-semibold text-[#163300]">
+                                <p className="mt-1.5 text-[11px] font-semibold text-[#133A27]">
                                   Subdomain: {tx.checkoutContext.subdomain}
                                 </p>
                               ) : null}
@@ -526,7 +526,7 @@ export function AdminConsoleView({
                             <td className="py-3 pr-4">
                               <Badge variant={meta.variant}>{meta.label}</Badge>
                             </td>
-                            <td className="py-3 text-right font-bold tabular-nums text-[#0E0F0C]">
+                            <td className="py-3 text-right font-bold tabular-nums text-[#101C15]">
                               {formatIdr(tx.order.totalAmount)}
                             </td>
                           </tr>
@@ -544,11 +544,11 @@ export function AdminConsoleView({
         <TabsContent value="katalog" className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Create Product */}
-            <Card className="border-[#D8DFD4]">
+            <Card className="border-[#C8DDD0]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-display text-xl uppercase">
                   <PackagePlus
-                    className="h-4 w-4 text-[#163300]"
+                    className="h-4 w-4 text-[#133A27]"
                     aria-hidden="true"
                   />
                   <span>Tambah Produk Katalog</span>
@@ -564,7 +564,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="prod-slug"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Slug Produk
                       </label>
@@ -579,7 +579,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="prod-type"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Tipe Produk
                       </label>
@@ -589,7 +589,7 @@ export function AdminConsoleView({
                         onChange={(e) =>
                           setNewType(e.target.value as ProductType)
                         }
-                        className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-[#F2F5F0] px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
+                        className="flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-[#EFF6F1] px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27]"
                       >
                         <option value="template">Template</option>
                         <option value="digital_product">Produk Digital</option>
@@ -604,7 +604,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="prod-name"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Nama Produk
                       </label>
@@ -619,7 +619,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="prod-price"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Harga (Rp)
                       </label>
@@ -638,7 +638,7 @@ export function AdminConsoleView({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="prod-desc"
-                      className="block text-xs font-bold text-[#0E0F0C]"
+                      className="block text-xs font-bold text-[#101C15]"
                     >
                       Deskripsi Singkat
                     </label>
@@ -653,7 +653,7 @@ export function AdminConsoleView({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="prod-thumbnail-url"
-                      className="block text-xs font-bold text-[#0E0F0C]"
+                      className="block text-xs font-bold text-[#101C15]"
                     >
                       Thumbnail URL (Opsional)
                     </label>
@@ -668,7 +668,7 @@ export function AdminConsoleView({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="prod-delivery-url"
-                      className="block text-xs font-bold text-[#0E0F0C]"
+                      className="block text-xs font-bold text-[#101C15]"
                     >
                       Delivery URL Eksternal (Opsional, mis. Google Sheets/Notion)
                     </label>
@@ -680,12 +680,12 @@ export function AdminConsoleView({
                     />
                   </div>
 
-                  <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-[#0E0F0C]">
+                  <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-[#101C15]">
                     <input
                       type="checkbox"
                       checked={newIsPublic}
                       onChange={(e) => setNewIsPublic(e.target.checked)}
-                      className="h-4 w-4 accent-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-1"
+                      className="h-4 w-4 accent-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-1"
                     />
                     <span>Tampilkan di katalog publik (is_public)</span>
                   </label>
@@ -701,11 +701,11 @@ export function AdminConsoleView({
             </Card>
 
             {/* Assign Private Template */}
-            <Card className="border-[#D8DFD4]">
+            <Card className="border-[#C8DDD0]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-display text-xl uppercase">
                   <KeyRound
-                    className="h-4 w-4 text-[#163300]"
+                    className="h-4 w-4 text-[#133A27]"
                     aria-hidden="true"
                   />
                   <span>Assign Template Private ke Klien</span>
@@ -717,7 +717,7 @@ export function AdminConsoleView({
               </CardHeader>
               <CardContent>
                 {templateProducts.length === 0 || customers.length === 0 ? (
-                  <p className="text-sm text-[#3B4238]">
+                  <p className="text-sm text-[#3A4A41]">
                     Pastikan tersedia minimal 1 Template dan 1 akun pelanggan
                     terdaftar.
                   </p>
@@ -729,7 +729,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="assign-template-select"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Pilih Template
                       </label>
@@ -737,7 +737,7 @@ export function AdminConsoleView({
                         id="assign-template-select"
                         value={assignTemplateId}
                         onChange={(e) => setAssignTemplateId(e.target.value)}
-                        className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-[#F2F5F0] px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
+                        className="flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-[#EFF6F1] px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27]"
                       >
                         {templateProducts.map((tpl) => (
                           <option key={tpl.id} value={tpl.id}>
@@ -751,7 +751,7 @@ export function AdminConsoleView({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="assign-user-select"
-                        className="block text-xs font-bold text-[#0E0F0C]"
+                        className="block text-xs font-bold text-[#101C15]"
                       >
                         Pilih Akun Pelanggan
                       </label>
@@ -759,7 +759,7 @@ export function AdminConsoleView({
                         id="assign-user-select"
                         value={assignUserId}
                         onChange={(e) => setAssignUserId(e.target.value)}
-                        className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-[#F2F5F0] px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
+                        className="flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-[#EFF6F1] px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27]"
                       >
                         {customers.map((c) => (
                           <option key={c.profile.id} value={c.profile.id}>
@@ -793,7 +793,7 @@ export function AdminConsoleView({
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#D8DFD4] text-xs font-bold uppercase tracking-wider text-[#3B4238]">
+                    <tr className="border-b border-[#C8DDD0] text-xs font-bold uppercase tracking-wider text-[#3A4A41]">
                       <th className="py-3 pr-4">Produk</th>
                       <th className="py-3 pr-4">Tipe</th>
                       <th className="py-3 pr-4">Harga</th>
@@ -801,7 +801,7 @@ export function AdminConsoleView({
                       <th className="py-3 text-right">Aksi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#D8DFD4]">
+                  <tbody className="divide-y divide-[#C8DDD0]">
                     {products.map((product) => {
                       const isEditing = editingProductId === product.id;
                       const isBusy = busyProductId === product.id;
@@ -814,14 +814,14 @@ export function AdminConsoleView({
                       return (
                         <tr key={product.id} className="align-top">
                           <td className="py-3 pr-4">
-                            <p className="font-bold text-[#0E0F0C]">
+                            <p className="font-bold text-[#101C15]">
                               {product.name}
                             </p>
-                            <p className="font-mono text-xs text-[#3B4238]">
+                            <p className="font-mono text-xs text-[#3A4A41]">
                               {product.slug}
                             </p>
                             {product.metadata?.delivery_url ? (
-                              <p className="mt-1 text-[11px] text-[#163300]">
+                              <p className="mt-1 text-[11px] text-[#133A27]">
                                 External URL: {product.metadata.delivery_url}
                               </p>
                             ) : null}
@@ -1008,36 +1008,36 @@ export function AdminConsoleView({
             </CardHeader>
             <CardContent>
               {clientInvitations.length === 0 ? (
-                <p className="py-8 text-center text-sm text-[#3B4238]">
+                <p className="py-8 text-center text-sm text-[#3A4A41]">
                   Belum ada Invitation milik pengguna terdaftar.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#D8DFD4] text-xs font-bold uppercase tracking-wider text-[#3B4238]">
+                      <tr className="border-b border-[#C8DDD0] text-xs font-bold uppercase tracking-wider text-[#3A4A41]">
                         <th className="py-3 pr-4">Pemilik Akun</th>
                         <th className="py-3 pr-4">Template &amp; Subdomain</th>
                         <th className="py-3 pr-4">Status &amp; Layanan</th>
                         <th className="py-3 text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#D8DFD4]">
+                    <tbody className="divide-y divide-[#C8DDD0]">
                       {clientInvitations.map((row) => (
                         <tr key={row.invitation.id} className="align-middle">
                           <td className="py-3 pr-4">
-                            <p className="font-bold text-[#0E0F0C]">
+                            <p className="font-bold text-[#101C15]">
                               {row.owner?.fullName || "Pelanggan"}
                             </p>
-                            <p className="text-xs text-[#3B4238]">
+                            <p className="text-xs text-[#3A4A41]">
                               {row.owner?.email ?? row.invitation.userId}
                             </p>
                           </td>
                           <td className="py-3 pr-4">
-                            <p className="font-semibold text-[#0E0F0C]">
+                            <p className="font-semibold text-[#101C15]">
                               {row.invitation.templateSlug}
                             </p>
-                            <p className="text-xs text-[#3B4238]">
+                            <p className="text-xs text-[#3A4A41]">
                               Subdomain: {row.invitation.subdomain ?? "Belum diklaim (Draft)"}
                             </p>
                           </td>

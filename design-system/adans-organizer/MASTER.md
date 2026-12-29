@@ -4,27 +4,30 @@ Authoritative UI/UX design tokens, accessibility rules, 3D choreography, and art
 
 ---
 
-## 1. Core Brand Palette (`Core Platform` — Wise.com System)
+## 1. Core Brand Palette (`Core Platform` — Botanical Green & Romantic Rose Pink)
 
 | Token | Hex | CSS Variable | Usage |
 | :--- | :--- | :--- | :--- |
 | Clean Canvas | `#FFFFFF` | `--background` | Primary page canvas and elevated cards |
-| Pale Sage Canvas | `#F2F5F0` | `--bg-sunk` | Alternating neutral bands and widget wells |
-| Sage Mist Surface | `#E8EBE6` | `--muted` | Bento tour cards, pill borders, secondary surfaces |
-| Forest Near-Black Ink | `#0E0F0C` | `--foreground` | Display headings, primary body copy, hairline rings (`>= 14:1` on white) |
-| Muted Forest Ink | `#3B4238` | `--muted-foreground` | Subtitles and secondary copy (`>= 8:1` contrast) |
-| Subtle Ink | `#5D6658` | `--subtle-foreground` | Captions, table metadata, helper labels (`>= 5.4:1`) |
-| Bright Lime Green | `#9FE870` | `--primary` | Primary pill CTA fills, active highlights, accents (`#163300` ink on fill) |
-| Bright Lime Hover | `#8ADD5C` | `--primary-hover` | Hover fill for primary buttons |
-| Deep Forest Green | `#163300` | `--forest` | Dark contrast showcase bands, text on `#9FE870`, footer, inverse badges |
-| Deep Forest Hover | `#1F4700` | `--forest-hover` | Interactive hover on inverse forest buttons |
-| Soft Mint Highlight | `#EDFCE4` | `--accent-blush` | Light highlight panels and status callouts |
-| Botanical Sage Soft | `#E8EBE6` | `--accent-sage-soft` | Available `Subdomain` pill and neutral status badges |
+| Soft Rose Blush Band | `#FDF2F6` | `--bg-blush` | Warm romantic section bands, soft highlights, wedding accents |
+| Soft Mint Sage Band | `#EFF6F1` | `--bg-sunk` | Alternating botanical bands, widget wells, subtle containers |
+| Botanical Sage Mist | `#E6EFE9` | `--muted` | Tour card tracks, tab wells, secondary surfaces |
+| Deep Botanical Ink | `#101C15` | `--foreground` | Display headings, primary body copy (`>= 13:1` on white) |
+| Muted Forest Ink | `#3A4A41` | `--muted-foreground` | Subtitles and secondary copy (`>= 8:1` contrast) |
+| Subtle Forest Ink | `#54685D` | `--subtle-foreground` | Captions, table metadata, helper labels (`>= 5.4:1`) |
+| Rose Berry Pink | `#C81E56` | `--primary` | Primary CTA fills, romantic highlights (`#FFFFFF` ink on fill, `>= 5.5:1`) |
+| Rose Berry Hover | `#AD1648` | `--primary-hover` | Hover fill for primary pink CTA buttons |
+| Deep Forest Green | `#133A27` | `--forest` | Dark showcase bands, secondary CTA buttons, footer, active nav pills |
+| Deep Forest Hover | `#1B4D35` | `--forest-hover` | Interactive hover on inverse green buttons |
+| Fresh Mint Accent | `#8EE8B6` | `--mint` | Verified `Subdomain`, availability checks, accents on dark green |
+| Soft Blush Rose Accent | `#FCE7F0` | `--accent-blush` | Light pink highlight pills and romantic callouts (`#9D174D` / `#133A27` ink) |
+| Soft Blush Tint | `#FBCFE8` | `--pink-soft` | High-contrast rose text/chips on `#133A27` dark green (`9.1:1`) |
+| Fresh Mint Soft | `#D9F5E3` | `--accent-mint` | Available `Subdomain` pill, WhatsApp & positive confirmations |
 | Champagne Gold | `#9A5B13` | `--gold` | DP/pending badges (on `#FEF6E6`) |
-| Subtle Border | `rgba(14,15,12,0.12)` | `--border` | Card borders, table rules, dividers |
-| Strong Border | `rgba(14,15,12,0.22)` | `--border-strong` | Interactive outline controls and calculator frames |
-| Destructive | `#B91C1C` | `--destructive` | Reserved/unavailable `Subdomain` error, destructive confirm |
-| Focus Ring | `#163300` | `--ring` | Visible `:focus-visible` outlines |
+| Subtle Border | `rgba(19,58,39,0.13)` | `--border` | Card borders, table rules, dividers |
+| Strong Border | `rgba(19,58,39,0.24)` | `--border-strong` | Interactive outline controls and calculator frames |
+| Destructive | `#B91C1C` | `--destructive` | Reserved/unavailable `Subdomain` error, destructive confirm (distinct from rose brand pink) |
+| Focus Ring | `#133A27` | `--ring` | Visible `:focus-visible` outlines |
 
 ---
 

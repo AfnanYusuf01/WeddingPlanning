@@ -127,29 +127,29 @@ export function QuoteTemplateTab({
                   key={template.id}
                   className={`flex flex-col justify-between rounded-2xl border p-4 transition-colors ${
                     isCurrent
-                      ? "border-[#163300] bg-[#EDFCE4]"
-                      : "border-[#D8DFD4] bg-white"
+                      ? "border-[#C81E56] bg-[#FDF2F6]"
+                      : "border-[#C8DDD0] bg-white"
                   }`}
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-display text-lg font-extrabold tracking-tight text-[#0E0F0C]">
+                        <p className="font-display text-lg font-extrabold tracking-tight text-[#101C15]">
                           {template.name}
                         </p>
-                        <p className="text-xs text-[#3B4238]">{tagline}</p>
+                        <p className="text-xs text-[#3A4A41]">{tagline}</p>
                       </div>
                       {!template.isPublic ? (
                         <Badge variant="gold">Privat</Badge>
                       ) : null}
                     </div>
-                    <p className="mt-3 text-xs leading-relaxed text-[#3B4238]">
+                    <p className="mt-3 text-xs leading-relaxed text-[#3A4A41]">
                       {template.description}
                     </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#D8DFD4] pt-3">
-                    <span className="font-display text-base font-extrabold text-[#163300] tabular-nums">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#C8DDD0] pt-3">
+                    <span className="font-display text-base font-extrabold text-[#133A27] tabular-nums">
                       {formatIdr(template.price)}
                     </span>
 

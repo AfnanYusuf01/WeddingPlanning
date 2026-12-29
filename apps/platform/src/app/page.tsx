@@ -11,6 +11,20 @@ function resolveInvitationsBaseUrl(): string {
   return configured.replace(/\/$/, "");
 }
 
+function resolveWhatsAppNumber(
+  addons: Awaited<ReturnType<ReturnType<typeof getAdansApp>["catalog"]["listPublicProducts"]>>
+): string {
+  const concierge = addons.find((item) => item.slug === "jasa-terima-beres");
+  const raw = concierge?.metadata.whatsapp_number;
+  if (typeof raw === "string") {
+    const digits = raw.replace(/[^0-9]/g, "");
+    if (digits.length >= 8) {
+      return digits;
+    }
+  }
+  return "6281234567890";
+}
+
 export default async function PlatformHomePage() {
   const app = getAdansApp();
   const [templates, publicProducts] = await Promise.all([
@@ -19,12 +33,14 @@ export default async function PlatformHomePage() {
   ]);
 
   const addons = publicProducts.filter((product) => product.type !== "template");
+  const whatsappNumber = resolveWhatsAppNumber(addons);
 
   return (
     <LandingShowcase
       templates={templates}
       addons={addons}
       invitationsBaseUrl={resolveInvitationsBaseUrl()}
+      whatsappNumber={whatsappNumber}
     />
   );
 }

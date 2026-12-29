@@ -27,17 +27,28 @@ export interface TemplateVisualConfig {
   coupleClass: string;
   dateLine: string;
   dateClass: string;
+  venueLine: string;
   ctaLabel: string;
   ctaClass: string;
   accentSeal?: string;
 }
 
+export const DEFAULT_WHATSAPP_NUMBER = "6281234567890";
+
+export function buildWhatsAppConsultUrl(
+  phoneNumber = DEFAULT_WHATSAPP_NUMBER,
+  customMessage = "Halo Adans Organizer, saya ingin berkonsultasi mengenai undangan pernikahan digital."
+): string {
+  const digits = phoneNumber.replace(/[^0-9]/g, "") || DEFAULT_WHATSAPP_NUMBER;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(customMessage)}`;
+}
+
 export const DEFAULT_ADDON_OPTIONS: readonly AddonOption[] = [
   {
     slug: "wedding-budget-planner",
-    name: "Wedding Budget Planner (Web + CSV)",
+    name: "Wedding Budget Planner",
     description:
-      "Tabel estimasi vs aktual, status DP/Lunas langsung di dasbor.",
+      "Tabel estimasi vs biaya aktual, status DP/Lunas per vendor, dan ekspor CSV.",
     price: 49000,
     badgeLabel: "+Rp49rb",
   },
@@ -52,7 +63,7 @@ export const DEFAULT_ADDON_OPTIONS: readonly AddonOption[] = [
     slug: "jasa-terima-beres",
     name: "Jasa Terima Beres",
     description:
-      "Tim admin bantu input foto, jadwal, dan setup daftar tamu.",
+      "Tim admin bantu input data mempelai, jadwal, foto, dan daftar tamu.",
     price: 99000,
     badgeLabel: "+Rp99rb",
   },
@@ -64,115 +75,123 @@ export const TEMPLATE_FILTER_CHIPS: ReadonlyArray<{
 }> = [
   { key: "all", label: "Semua" },
   { key: "minimalist", label: "Minimalis" },
-  { key: "vintage", label: "Vintage" },
-  { key: "botanical", label: "Botanical" },
+  { key: "vintage", label: "Adat & Klasik" },
+  { key: "botanical", label: "Taman & Floral" },
 ];
 
 export const TEMPLATE_VISUAL_CONFIGS: Record<string, TemplateVisualConfig> = {
   "modern-minimal": {
-    badge: "Minimalis Editorial",
-    backdropClass: "bg-gradient-to-br from-[#F3F4F6] to-[#E5E7EB]",
-    phoneClass: "bg-white text-[#18181B] border-[#E4E4E7]",
-    kickerText: "Save The Date",
+    badge: "Minimalis Modern",
+    backdropClass: "bg-[#EAE6DF]",
+    phoneClass: "bg-[#FFFFFF] text-[#18181B] border-[#E4E4E7]",
+    kickerText: "Undangan Pernikahan",
     kickerClass: "text-[#52525B]",
     couplePreview: "Raka & Nadia",
-    coupleClass: "font-serif text-[21px] font-bold leading-tight",
+    coupleClass: "font-serif text-[22px] font-semibold leading-tight",
     dateLine: "20 . 12 . 2026",
     dateClass: "text-[#52525B]",
+    venueLine: "Jakarta Selatan",
     ctaLabel: "Buka Undangan",
-    ctaClass: "border border-[#D4D4D8] text-[#18181B]",
+    ctaClass: "border border-[#18181B]/25 text-[#18181B]",
   },
   "classic-paper": {
-    badge: "Vintage Wax-Seal",
-    backdropClass: "bg-gradient-to-br from-[#F4ECE0] to-[#E7D8C3]",
+    badge: "Klasik & Lamaran",
+    backdropClass: "bg-[#E9DFD0]",
     phoneClass: "bg-[#FAF5EC] text-[#4A3728] border-[#D9C5AA]",
-    kickerText: "The Wedding",
+    kickerText: "Akad & Resepsi",
     kickerClass: "text-[#7A5734]",
     couplePreview: "Dimas & Tari",
-    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
+    coupleClass: "font-serif text-[22px] italic font-semibold leading-tight",
     dateLine: "26 . 12 . 2026",
     dateClass: "text-[#6D5239]",
-    ctaLabel: "Buka Amplop",
+    venueLine: "Yogyakarta",
+    ctaLabel: "Buka Undangan",
     ctaClass: "bg-[#5C4028] text-[#FAF5EC]",
     accentSeal: "DT",
   },
   "floral-garden": {
-    badge: "Romantic Botanical",
-    backdropClass: "bg-gradient-to-br from-[#E2EDE6] to-[#CFE2D7]",
+    badge: "Taman Tropis 3D",
+    backdropClass: "bg-[#DDE6DF]",
     phoneClass: "bg-[#F7FAF8] text-[#1E3A2F] border-[#BBD4C6]",
     kickerText: "Walimatul Ursy",
     kickerClass: "text-[#2D5A47]",
     couplePreview: "Ilham & Aulia",
-    coupleClass: "font-script text-[24px] text-[#2D5A47] leading-tight",
-    dateLine: "Sage Garden Edition",
+    coupleClass: "font-script text-[26px] text-[#2D5A47] leading-tight",
+    dateLine: "14 . 02 . 2027",
     dateClass: "text-[#2D5A47]",
-    ctaLabel: "Lihat Undangan",
+    venueLine: "Ubud, Bali",
+    ctaLabel: "Buka Undangan",
     ctaClass: "bg-[#2D5A47] text-white",
   },
   "traditional-java": {
-    badge: "Kraton Sogan & Wayang",
-    backdropClass: "bg-gradient-to-br from-[#D8CFC9] to-[#C9BEB6]",
+    badge: "Adat Jawa Keraton",
+    backdropClass: "bg-[#D9CEC4]",
     phoneClass: "bg-[#EFE9E4] text-[#3B1F0D] border-[#C59B5F]",
-    kickerText: "The Wedding Of",
+    kickerText: "Pawiwahan Ageng",
     kickerClass: "text-[#5A574E]",
-    couplePreview: "Raka & Nadia",
-    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
-    dateLine: "Kraton Jawa Edition",
+    couplePreview: "Bagas & Sekar",
+    coupleClass: "font-serif text-[22px] italic font-semibold leading-tight",
+    dateLine: "24 . 01 . 2027",
     dateClass: "text-[#5A574E]",
+    venueLine: "Yogyakarta",
     ctaLabel: "Buka Undangan",
     ctaClass: "bg-[#3B1F0D] text-[#EFE9E4]",
     accentSeal: "TJ",
   },
   "luxurious-javanese": {
-    badge: "Royal Champagne Gold",
-    backdropClass: "bg-gradient-to-br from-[#EDF5F7] to-[#DCE9EC]",
+    badge: "Resepsi Mewah",
+    backdropClass: "bg-[#E2E8E9]",
     phoneClass: "bg-[#FAFEFF] text-[#1E2A2F] border-[#D8BB83]",
-    kickerText: "The Wedding Of",
-    kickerClass: "text-[#9E7B3B]",
-    couplePreview: "Raka & Nadia",
-    coupleClass: "font-serif text-[21px] font-semibold leading-tight",
-    dateLine: "Royal Pendopo Edition",
-    dateClass: "text-[#5C6F75]",
+    kickerText: "Undangan Resepsi",
+    kickerClass: "text-[#8A6932]",
+    couplePreview: "Satrio & Laras",
+    coupleClass: "font-serif text-[22px] font-semibold leading-tight",
+    dateLine: "06 . 02 . 2027",
+    dateClass: "text-[#52656B]",
+    venueLine: "Surakarta",
     ctaLabel: "Buka Undangan",
     ctaClass: "bg-[#D8BB83] text-[#1E2A2F]",
   },
   "seri-kesuma": {
-    badge: "Nusantara Songket",
-    backdropClass: "bg-gradient-to-br from-[#F2E5DC] to-[#E6CFC2]",
-    phoneClass: "bg-[#FAF3EE] text-[#4A221D] border-[#A05A4F]",
-    kickerText: "The Wedding Of",
-    kickerClass: "text-[#A05A4F]",
-    couplePreview: "Raka & Nadia",
-    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
-    dateLine: "Terracotta Songket",
-    dateClass: "text-[#784239]",
+    badge: "Adat Nusantara Songket",
+    backdropClass: "bg-[#E6D6CC]",
+    phoneClass: "bg-[#FAF3EE] text-[#4A221D] border-[#B67E71]",
+    kickerText: "Baralek Gadang",
+    kickerClass: "text-[#8F4A40]",
+    couplePreview: "Fajar & Naya",
+    coupleClass: "font-serif text-[22px] italic font-semibold leading-tight",
+    dateLine: "16 . 01 . 2027",
+    dateClass: "text-[#6D3B32]",
+    venueLine: "Padang",
     ctaLabel: "Buka Undangan",
-    ctaClass: "bg-[#A05A4F] text-white",
+    ctaClass: "bg-[#8F4A40] text-white",
     accentSeal: "SK",
   },
   "romantic-gothic": {
-    badge: "Nocturnal Velvet",
-    backdropClass: "bg-gradient-to-br from-[#261C24] to-[#141115]",
-    phoneClass: "bg-[#1D181F] text-[#F4ECEB] border-[#A05A4F]",
-    kickerText: "The Wedding Of",
-    kickerClass: "text-[#C4B2B0]",
-    couplePreview: "Raka & Nadia",
-    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
-    dateLine: "Crimson Cathedral",
-    dateClass: "text-[#C4B2B0]",
+    badge: "Resepsi Malam Elegan",
+    backdropClass: "bg-[#231C20]",
+    phoneClass: "bg-[#1A151B] text-[#F4ECEB] border-[#8D4A54]",
+    kickerText: "Resepsi Malam",
+    kickerClass: "text-[#CBB8B6]",
+    couplePreview: "Arif & Clara",
+    coupleClass: "font-serif text-[22px] italic font-semibold leading-tight",
+    dateLine: "12 . 03 . 2027",
+    dateClass: "text-[#CBB8B6]",
+    venueLine: "Jakarta",
     ctaLabel: "Buka Undangan",
-    ctaClass: "bg-[#8B2635] text-[#F4ECEB]",
+    ctaClass: "bg-[#7D2340] text-[#F4ECEB]",
   },
   lovelisse: {
-    badge: "Pearl & Rosewood",
-    backdropClass: "bg-gradient-to-br from-[#F3EAE5] to-[#E9D8CE]",
+    badge: "Romantis Lembut",
+    backdropClass: "bg-[#EAE0DA]",
     phoneClass: "bg-[#FAF5F2] text-[#2C1E1E] border-[#C8A27C]",
-    kickerText: "The Wedding Of",
+    kickerText: "Undangan Pernikahan",
     kickerClass: "text-[#7D4E4D]",
     couplePreview: "Reyhan & Rahayu",
-    coupleClass: "font-serif text-[20px] italic font-semibold leading-tight",
-    dateLine: "Lovelisse Signature",
+    coupleClass: "font-serif text-[21px] italic font-semibold leading-tight",
+    dateLine: "28 . 02 . 2027",
     dateClass: "text-[#7D4E4D]",
+    venueLine: "Bandung",
     ctaLabel: "Buka Undangan",
     ctaClass: "bg-[#7D4E4D] text-white",
   },
@@ -184,14 +203,14 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     question:
       "Berapa lama masa aktif undangan dan bagaimana jika acara ditunda?",
     answer:
-      "Masa aktif default adalah 1 tahun sejak pembayaran lunas. Jika membutuhkan durasi lebih lama untuk arsip kenangan atau perubahan jadwal, Anda bisa membeli add-on Perpanjang +1 Tahun dari dasbor.",
+      "Masa aktif default adalah 1 tahun sejak pembayaran lunas. Jika membutuhkan durasi lebih lama untuk arsip kenangan atau perubahan jadwal, Anda bisa membeli add-on Perpanjang +1 Tahun langsung dari dasbor.",
     defaultOpen: true,
   },
   {
     id: "no-photos",
     question: "Apakah undangan bisa dibuat tanpa foto prewedding?",
     answer:
-      "Bisa. Melalui pengaturan Section Toggle, Anda cukup mematikan tab Galeri atau menggunakan tipografi ilustrasi bawaan template.",
+      "Bisa. Melalui pengaturan Section Toggle, Anda cukup mematikan tab Galeri atau menggunakan tipografi ilustrasi bawaan template sehingga tampilan tetap utuh dan proporsional.",
   },
   {
     id: "whatsapp-links",
@@ -204,6 +223,18 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     question: "Apakah saya bisa mengisi data dan mencoba preview sebelum membayar?",
     answer:
       "Tentu. Anda dapat membuat draft Invitation gratis, mengisi detail mempelai, jadwal acara, dan melihat Private Preview terlebih dahulu sebelum memilih Subdomain dan checkout via Midtrans.",
+  },
+  {
+    id: "terima-beres",
+    question: "Bagaimana jika saya tidak sempat mengisi data undangan sendiri?",
+    answer:
+      "Pilih add-on Jasa Terima Beres saat checkout atau dari dasbor. Tim admin akan membantu menginput data mempelai, jadwal acara, galeri foto, serta daftar tamu Anda melalui komunikasi WhatsApp.",
+  },
+  {
+    id: "payment",
+    question: "Metode pembayaran apa saja yang tersedia dan kapan undangan aktif?",
+    answer:
+      "Pembayaran diproses resmi melalui Midtrans Snap (QRIS, Virtual Account, dan E-Wallet). Setelah pembayaran terkonfirmasi otomatis, subdomain langsung aktif detik itu juga tanpa perlu mengirim bukti transfer manual.",
   },
 ];
 

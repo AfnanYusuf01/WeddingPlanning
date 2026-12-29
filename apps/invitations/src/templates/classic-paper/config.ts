@@ -8,7 +8,7 @@ import type { TemplateConfig } from "../modern-minimal/config";
 export const classicPaperDummyData: InvitationData = {
   ...DUMMY_INVITATION_DATA,
   musicUrl: "/audio/canon-senja.wav",
-  coverImageUrl: "/images/cover-classic.svg",
+  coverImageUrl: "/images/invitations-3d/classic-paper.jpg",
 };
 
 export const classicPaperConfig: TemplateConfig = {

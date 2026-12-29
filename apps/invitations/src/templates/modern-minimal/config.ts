@@ -22,5 +22,8 @@ export const modernMinimalConfig: TemplateConfig = {
   tagline: "Minimalist Editorial",
   defaultPrice: 99000,
   defaultSections: DEFAULT_SECTIONS,
-  dummyData: DUMMY_INVITATION_DATA,
+  dummyData: {
+    ...DUMMY_INVITATION_DATA,
+    coverImageUrl: "/images/invitations-3d/modern-minimal.jpg",
+  },
 };

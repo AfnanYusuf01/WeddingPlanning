@@ -2,15 +2,17 @@
 
 import type { Product } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, CreditCard, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
-import { buttonClasses } from "@/components/ui/button";
-import { WiseTilt3DCard } from "@/components/ui/wise-3d-motion";
 import { cn, formatIdr } from "@/lib/utils";
 import { resolveCatalogAddons } from "./landing-data";
-import { SectionHeader } from "./section-header";
+import {
+  EDITORIAL_EASE,
+  ScrollPerspectiveUnfurl,
+  StaggerSlide,
+  TextMaskReveal,
+} from "./motion-primitives";
 
 export interface PricingCalculatorProps {
   templates: Product[];
@@ -18,6 +20,12 @@ export interface PricingCalculatorProps {
   selectedTemplateSlug: string;
   onSelectTemplate: (slug: string) => void;
 }
+
+const DEFAULT_BUNDLE_INCLUDED_SLUGS = [
+  "wedding-budget-planner",
+  "remove-watermark",
+  "extend-1-year",
+] as const;
 
 export function PricingCalculator({
   templates,
@@ -29,6 +37,21 @@ export function PricingCalculator({
   const [selectedAddonSlugs, setSelectedAddonSlugs] = useState<string[]>([]);
 
   const addonOptions = useMemo(() => resolveCatalogAddons(addons), [addons]);
+
+  const bundleProduct = useMemo(
+    () => addons.find((a) => a.slug === "bundle-hemat-nikah") ?? null,
+    [addons]
+  );
+
+  const bundleIncludedSlugs = useMemo<string[]>(() => {
+    const raw = bundleProduct?.metadata.included_slugs;
+    if (Array.isArray(raw)) {
+      return raw.filter((item): item is string => typeof item === "string");
+    }
+    return [...DEFAULT_BUNDLE_INCLUDED_SLUGS];
+  }, [bundleProduct]);
+
+  const isBundleSelected = selectedAddonSlugs.includes("bundle-hemat-nikah");
 
   const activeTemplate = useMemo(
     () =>
@@ -52,10 +75,42 @@ export function PricingCalculator({
 
   const totalPrice = basePrice + addonsTotal;
 
+  const essentialTemplates = templates.filter((t) => t.price <= 119000);
+  const signatureTemplates = templates.filter((t) => t.price > 119000);
+  const minEssentialPrice =
+    essentialTemplates.length > 0
+      ? Math.min(...essentialTemplates.map((t) => t.price))
+      : 99000;
+  const minSignaturePrice =
+    signatureTemplates.length > 0
+      ? Math.min(...signatureTemplates.map((t) => t.price))
+      : 129000;
+  const maxSignaturePrice =
+    signatureTemplates.length > 0
+      ? Math.max(...signatureTemplates.map((t) => t.price))
+      : 159000;
+
   function toggleAddon(slug: string) {
-    setSelectedAddonSlugs((prev) =>
-      prev.includes(slug) ? prev.filter((item) => item !== slug) : [...prev, slug]
-    );
+    setSelectedAddonSlugs((prev) => {
+      if (slug === "bundle-hemat-nikah") {
+        if (prev.includes(slug)) {
+          return prev.filter((item) => item !== slug);
+        }
+        // Remove overlapping individual items so customers never double-pay
+        const withoutIncluded = prev.filter(
+          (item) => !bundleIncludedSlugs.includes(item)
+        );
+        return [...withoutIncluded, slug];
+      }
+
+      if (prev.includes("bundle-hemat-nikah") && bundleIncludedSlugs.includes(slug)) {
+        return prev;
+      }
+
+      return prev.includes(slug)
+        ? prev.filter((item) => item !== slug)
+        : [...prev, slug];
+    });
   }
 
   const checkoutHref =
@@ -67,84 +122,139 @@ export function PricingCalculator({
     <section
       id="harga"
       aria-label="Harga Transparan dan Ekosistem Add-on"
-      className="bg-[#E8EBE6]/65 px-4 py-14 sm:px-6 sm:py-20"
+      className="bg-[#FCF9F4] px-5 py-20 text-[#231A15] sm:px-8 sm:py-26 lg:px-12 lg:py-28"
     >
-      <div className="mx-auto max-w-[1200px]">
-        <SectionHeader
-          eyebrow="Harga Transparan & Ekosistem Add-on"
-          icon={<CreditCard className="h-3.5 w-3.5" aria-hidden="true" />}
-          title={
-            <>
-              Bayar sekali untuk 1 tahun aktif, tambah{" "}
-              <span className="inline-block rounded-xl bg-[#9FE870] px-2.5 py-0.5 text-[#163300]">
-                add-on
-              </span>{" "}
-              sesuai kebutuhan.
-            </>
-          }
-          subtitle="Simulasikan total checkout ala kalkulator transparan Wise. Pembayaran otomatis via Midtrans (QRIS, Virtual Account, E-Wallet)."
-        />
+      <div className="mx-auto max-w-[1320px]">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-[640px]">
+            <p className="font-editorial text-[11px] font-medium tracking-[0.26em] text-[#655C54] uppercase">
+              09 &mdash; Harga Transparan
+            </p>
+            <h2 className="mt-3 font-serif text-[38px] leading-[1.03] font-medium tracking-[-0.02em] sm:text-[52px]">
+              <TextMaskReveal>
+                <span>Satu kali bayar untuk</span>
+              </TextMaskReveal>
+              <TextMaskReveal delay={0.1}>
+                <span>
+                  <em className="font-normal whitespace-nowrap text-[#743C49] italic">
+                    1 tahun aktif
+                  </em>
+                  .
+                </span>
+              </TextMaskReveal>
+            </h2>
+          </div>
+          <StaggerSlide delay={0.18}>
+            <p className="max-w-[400px] font-editorial text-[14.5px] leading-[1.7] text-[#655C54]">
+              Tanpa langganan bulanan atau batasan kuota tamu. Pilih koleksi
+              utama dan tambahkan add-on hanya sesuai kebutuhan acara.
+            </p>
+          </StaggerSlide>
+        </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1.08fr_0.92fr]">
-          {/* Wise Deep Forest Calculator Card */}
-          <WiseTilt3DCard
-            intensity={5}
-            ambientFloat={false}
-            innerClassName="rounded-[32px] border border-[#163300] bg-[#163300] p-5 text-white shadow-[0_30px_60px_-28px_rgba(22,51,0,0.55)] sm:p-7"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#9FE870] px-3 py-1 text-[11px] font-extrabold tracking-[0.09em] text-[#163300] uppercase">
-                <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Simulasi Checkout</span>
-              </span>
-              <span className="rounded-full border border-[#9FE870]/40 bg-white/10 px-3 py-1 text-xs font-bold text-[#9FE870]">
-                {activeName}
-              </span>
-            </div>
+        <ScrollPerspectiveUnfurl fromRotateX={6} fromScale={0.97} fromY={18} className="mt-12">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#292421]/14 bg-[#292421]/14 lg:grid-cols-3">
+          <div className="flex flex-col bg-[#F6F1E9] p-8 sm:p-9">
+            <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#655C54] uppercase">
+              Koleksi Esensial
+            </p>
+            <p className="font-lining mt-4 font-serif text-[38px] leading-none font-medium text-[#292421] tabular-nums">
+              Mulai {formatIdr(minEssentialPrice)}
+            </p>
+            <p className="mt-3 font-editorial text-[13.5px] leading-relaxed text-[#655C54]">
+              Untuk tema minimalis &amp; botani tenang (seperti{" "}
+              {essentialTemplates.slice(0, 2).map((t) => t.name).join(" & ") ||
+                "Modern Minimal"}
+              ).
+            </p>
+            <ul className="mt-7 space-y-3 border-t border-[#292421]/12 pt-6 font-editorial text-[13px] text-[#292421]">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Subdomain pribadi aktif 1 tahun</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Daftar tamu &amp; tautan personal tanpa batas</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>RSVP, countdown, maps, musik, galeri, amplop</span>
+              </li>
+            </ul>
+          </div>
 
-            <div className="mt-4">
-              <motion.div
-                key={totalPrice}
-                initial={reduceMotion ? false : { scale: 0.96, opacity: 0.9 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 280, damping: 20 }}
-                data-testid="total-idr-price"
-                className="font-display text-[42px] font-extrabold leading-[1.02] text-white tabular-nums sm:text-[50px]"
-              >
-                {formatIdr(totalPrice)}
-              </motion.div>
-            </div>
+          <div className="flex flex-col bg-[#292421] p-8 text-[#F6F1E9] sm:p-9">
+            <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#D1B996] uppercase">
+              Koleksi Signature &amp; Adat
+            </p>
+            <p className="font-lining mt-4 font-serif text-[38px] leading-none font-medium text-[#F6F1E9] tabular-nums">
+              {formatIdr(minSignaturePrice)} &ndash; {formatIdr(maxSignaturePrice)}
+            </p>
+            <p className="mt-3 font-editorial text-[13.5px] leading-relaxed text-[#C9C0B5]">
+              Amplop segel lilin, adat Jawa klasik, songket Nusantara, velvet
+              malam, dan edisi pearl rosewood.
+            </p>
+            <ul className="mt-7 space-y-3 border-t border-[#F6F1E9]/14 pt-6 font-editorial text-[13px] text-[#F6F1E9]">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D1B996]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Seluruh fitur inti Koleksi Esensial</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D1B996]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Ornamen &amp; karakter tipografi khas tiap tema</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D1B996]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Revisi teks, foto, &amp; rekening bebas biaya</span>
+              </li>
+            </ul>
+          </div>
 
-            <p className="mt-2 text-[13px] leading-relaxed text-[#E8EBE6]">
-              Termasuk subdomain aktif 1 tahun, tamu tanpa batas, edit konten
-              terstruktur, tracking kunjungan, dan RSVP.
+          <div className="flex flex-col bg-[#E9DFD2]/65 p-8 sm:p-9">
+            <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#743C49] uppercase">
+              Bundle Hemat Nikah
+            </p>
+            <p className="font-lining mt-4 font-serif text-[38px] leading-none font-medium text-[#292421] tabular-nums">
+              {bundleProduct ? formatIdr(bundleProduct.price) : "Mulai Rp35.000"}
+            </p>
+            <p className="mt-3 font-editorial text-[13.5px] leading-relaxed text-[#655C54]">
+              Paket hemat berisi 3 add-on favorit (nilai satuan Rp129.000). Jasa
+              Terima Beres tersedia terpisah sebagai layanan admin.
+            </p>
+            <ul className="mt-7 space-y-3 border-t border-[#292421]/12 pt-6 font-editorial text-[13px] text-[#292421]">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Wedding Budget Planner (Web + ekspor CSV)</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Hapus watermark platform di footer</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#743C49]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Perpanjang masa aktif +1 tahun</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        </ScrollPerspectiveUnfurl>
+
+        {/* Hairline Interactive Order Estimator Ledger — Sticky Summary, Zero Dead Void */}
+        <div className="mt-10 grid grid-cols-1 border border-[#292421]/16 bg-[#FFFFFF] lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="border-b border-[#292421]/12 p-6 sm:p-9 lg:border-r lg:border-b-0">
+            <h3 className="font-serif text-[30px] leading-tight font-medium text-[#292421]">
+              Kalkulator estimasi pesanan
+            </h3>
+            <p className="mt-1.5 font-editorial text-[13.5px] text-[#655C54]">
+              Pilih template dasar serta add-on opsional untuk melihat rincian
+              biaya sebelum lanjut ke dasbor.
             </p>
 
-            {/* Wise Fee Timeline Stepper */}
-            <div
-              aria-hidden="true"
-              className="mt-4 ml-2 space-y-1 border-l-2 border-[#9FE870]/35 pl-4 text-xs text-[#E8EBE6]"
-            >
-              <div className="flex justify-between">
-                <span>Harga Template ({activeName})</span>
-                <strong className="text-white tabular-nums">
-                  {formatIdr(basePrice)}
-                </strong>
-              </div>
-              <div className="flex justify-between">
-                <span>Total Add-on ({selectedAddonSlugs.length} dipilih)</span>
-                <strong className="text-[#9FE870] tabular-nums">
-                  +{formatIdr(addonsTotal)}
-                </strong>
-              </div>
-            </div>
-
-            {/* Base Template Selection */}
             {templates.length > 0 ? (
-              <div className="mt-5">
-                <div className="mb-2 text-xs font-bold text-[#E8EBE6]">
-                  Pilih Template Dasar:
-                </div>
+              <div className="mt-7">
+                <p className="mb-3 font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#655C54] uppercase">
+                  Pilih Template Dasar
+                </p>
                 <div
                   role="group"
                   aria-label="Pilih Template Dasar"
@@ -159,14 +269,14 @@ export function PricingCalculator({
                         aria-pressed={isSelected}
                         onClick={() => onSelectTemplate(template.slug)}
                         className={cn(
-                          "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9FE870] focus-visible:ring-offset-2 focus-visible:ring-offset-[#163300]",
+                          "font-lining inline-flex cursor-pointer items-center gap-1.5 border px-3.5 py-2 font-editorial text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#743C49] focus-visible:ring-offset-2",
                           isSelected
-                            ? "border-[#9FE870] bg-[#9FE870] text-[#163300]"
-                            : "border-white/20 bg-white/10 text-white hover:border-[#9FE870]/60"
+                            ? "border-[#292421] bg-[#292421] text-[#F6F1E9]"
+                            : "border-[#292421]/18 bg-[#F6F1E9] text-[#292421] hover:border-[#743C49]"
                         )}
                       >
                         <span>{template.name}</span>
-                        <span className="tabular-nums opacity-90">
+                        <span className="tabular-nums opacity-85">
                           ({formatIdr(template.price)})
                         </span>
                       </button>
@@ -176,122 +286,126 @@ export function PricingCalculator({
               </div>
             ) : null}
 
-            {/* Modular Add-on Checkboxes */}
-            <div className="mt-5 grid gap-2.5">
-              {addonOptions.map((addon) => {
-                const checked = selectedAddonSlugs.includes(addon.slug);
+            <div className="mt-8">
+              <p className="mb-3 font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#655C54] uppercase">
+                Add-on Opsional
+              </p>
+              <div className="divide-y divide-[#292421]/10 border-y border-[#292421]/10">
+                {addonOptions.map((addon) => {
+                  const includedInBundle =
+                    isBundleSelected &&
+                    addon.slug !== "bundle-hemat-nikah" &&
+                    bundleIncludedSlugs.includes(addon.slug);
+                  const checked = selectedAddonSlugs.includes(addon.slug);
 
-                return (
-                  <label
-                    key={addon.slug}
-                    className={cn(
-                      "flex cursor-pointer items-start justify-between gap-3 rounded-2xl border px-4 py-3 transition-all",
-                      checked
-                        ? "border-[#9FE870] bg-[#9FE870]/15"
-                        : "border-white/15 bg-white/5 hover:border-white/30"
-                    )}
-                  >
-                    <div className="flex items-start gap-3">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleAddon(addon.slug)}
-                        className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#9FE870] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9FE870] focus-visible:ring-offset-2 focus-visible:ring-offset-[#163300]"
-                      />
-                      <div>
-                        <div className="text-[13px] font-bold text-white">
-                          {addon.name}
-                        </div>
-                        <div className="text-[11.5px] leading-snug text-[#E8EBE6]/85">
-                          {addon.description}
+                  return (
+                    <label
+                      key={addon.slug}
+                      className={cn(
+                        "flex items-start justify-between gap-4 py-4 transition-colors",
+                        includedInBundle
+                          ? "cursor-not-allowed opacity-55"
+                          : "cursor-pointer",
+                        checked ? "-mx-3 bg-[#F6F1E9] px-3" : ""
+                      )}
+                    >
+                      <div className="flex items-start gap-3">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={includedInBundle}
+                          onChange={() => toggleAddon(addon.slug)}
+                          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#743C49] disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#292421]"
+                        />
+                        <div>
+                          <div className="font-editorial text-[13.5px] font-semibold text-[#292421]">
+                            {addon.name}
+                          </div>
+                          <div className="mt-0.5 font-editorial text-[12.5px] leading-relaxed text-[#655C54]">
+                            {includedInBundle
+                              ? "Sudah termasuk di dalam Bundle Hemat Nikah."
+                              : addon.description}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <strong className="shrink-0 text-[12.5px] whitespace-nowrap text-[#9FE870] tabular-nums">
-                      {addon.badgeLabel}
-                    </strong>
-                  </label>
-                );
-              })}
+                      <strong className="font-lining shrink-0 font-editorial text-[13px] font-semibold whitespace-nowrap text-[#743C49] tabular-nums">
+                        {includedInBundle ? "Termasuk" : addon.badgeLabel}
+                      </strong>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
+          </div>
 
-            <Link
-              href={checkoutHref}
-              className={buttonClasses(
-                "primary",
-                "lg",
-                "mt-6 w-full justify-between py-2 pr-2 pl-6"
-              )}
-            >
-              <span>Lanjut Checkout Midtrans</span>
-              <span
-                aria-hidden="true"
-                className="grid h-9 w-9 place-items-center rounded-full bg-[#163300] text-[#9FE870]"
+          <div className="bg-[#F6F1E9]">
+            <div className="p-6 sm:p-9 lg:sticky lg:top-24">
+              <p className="font-editorial text-[10.5px] font-medium tracking-[0.22em] text-[#743C49] uppercase">
+                Ringkasan Biaya
+              </p>
+
+              <div className="mt-6 space-y-3 border-b border-[#292421]/14 pb-5 font-editorial text-[13.5px]">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[#655C54]">Template ({activeName})</span>
+                  <strong className="font-lining font-medium text-[#292421] tabular-nums">
+                    {formatIdr(basePrice)}
+                  </strong>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[#655C54]">
+                    Add-on ({selectedAddonSlugs.length} dipilih)
+                  </span>
+                  <strong className="font-lining font-medium text-[#292421] tabular-nums">
+                    {formatIdr(addonsTotal)}
+                  </strong>
+                </div>
+              </div>
+
+              <div className="mt-6">
+                <p className="font-editorial text-[12px] text-[#655C54]">
+                  Estimasi Total
+                </p>
+                <motion.div
+                  key={totalPrice}
+                  data-testid="total-idr-price"
+                  initial={reduceMotion ? false : { opacity: 0.72, y: 6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                  className="font-lining mt-1 font-serif text-[48px] leading-none font-medium text-[#292421] tabular-nums sm:text-[54px]"
+                >
+                  {formatIdr(totalPrice)}
+                </motion.div>
+                <p className="mt-3 font-editorial text-[12.5px] leading-relaxed text-[#655C54]">
+                  Subdomain aktif 1 tahun penuh. Pembayaran baru diminta setelah
+                  draft undangan selesai Anda susun.
+                </p>
+              </div>
+
+              <Link
+                href={checkoutHref}
+                className="editorial-burgundy-btn mt-7 inline-flex w-full items-center justify-between border border-[#743C49] bg-[#743C49] px-6 py-4 font-editorial text-[13px] font-medium tracking-[0.03em] text-[#F6F1E9] transition-colors hover:bg-[#5E2F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#292421] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F6F1E9]"
               >
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.3} />
-              </span>
-            </Link>
-          </WiseTilt3DCard>
+                <span>Lanjut Checkout Midtrans</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </Link>
 
-          {/* Value & Midtrans Clarity Card */}
-          <div className="flex flex-col justify-between gap-6 rounded-[32px] border border-[rgba(14,15,12,0.12)] bg-white p-6 shadow-[0_18px_36px_-26px_rgba(14,15,12,0.16)] sm:p-8">
-            <div>
-              <h3 className="font-display text-[28px] font-extrabold leading-[1.05] text-[#0E0F0C]">
-                Kenapa bukan lewat chat WhatsApp manual?
-              </h3>
-              <p className="mt-2.5 text-[14px] leading-relaxed text-[#3B4238]">
-                Tidak perlu menunggu balasan admin berjam-jam hanya untuk
-                mengganti jam akad atau menambah foto prewedding.
-              </p>
-
-              <ul className="mt-5 grid gap-3.5 text-[13.5px] text-[#0E0F0C]">
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+              <div className="mt-6 border-t border-[#292421]/12 pt-5">
+                <div className="flex items-center gap-2 font-editorial text-[12px] font-medium text-[#292421]">
+                  <ShieldCheck className="h-4 w-4 text-[#743C49]" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Pembayaran resmi Midtrans Snap</span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 font-editorial text-[11.5px] font-medium text-[#655C54]">
+                  <span className="border border-[#292421]/14 bg-[#FFFFFF] px-2.5 py-1">
+                    QRIS
                   </span>
-                  <span>Subdomain langsung live detik itu juga setelah lunas</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
+                  <span className="border border-[#292421]/14 bg-[#FFFFFF] px-2.5 py-1">
+                    Virtual Account
                   </span>
-                  <span>
-                    Revisi teks, foto, &amp; rekening sepuasnya tanpa biaya
-                    tambahan
+                  <span className="border border-[#292421]/14 bg-[#FFFFFF] px-2.5 py-1 whitespace-nowrap">
+                    E-Wallet
                   </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
-                  </span>
-                  <span>Moderasi ucapan spam langsung dari dasbor RSVP</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.6} aria-hidden="true" />
-                  </span>
-                  <span>Perpanjang masa aktif +1 tahun kapan pun dibutuhkan</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-[rgba(14,15,12,0.1)] bg-[#F2F5F0] p-4 sm:p-5">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-[#163300]">
-                <ShieldCheck
-                  className="h-4 w-4 text-[#163300]"
-                  aria-hidden="true"
-                />
-                <span>Metode Pembayaran Resmi Midtrans Snap</span>
+                </div>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Badge variant="sage">QRIS</Badge>
-                <Badge variant="default">Virtual Account</Badge>
-                <Badge variant="blush">E-Wallet</Badge>
-              </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#3B4238]">
-                Mendukung QRIS instan, BCA/Mandiri/BRI/BNI Virtual Account,
-                GoPay, dan ShopeePay dengan verifikasi otomatis.
-              </p>
             </div>
           </div>
         </div>

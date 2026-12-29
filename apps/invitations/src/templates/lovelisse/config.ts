@@ -24,7 +24,7 @@ export const lovelisseDummyData: InvitationData = {
     instagram: "rahayu.ningrum",
   },
   musicUrl: "/audio/taman-botani.wav",
-  coverImageUrl: "/images/cover-floral.svg",
+  coverImageUrl: "/images/invitations-3d/lovelisse.jpg",
 };
 
 export const lovelisseConfig: TemplateConfig = {

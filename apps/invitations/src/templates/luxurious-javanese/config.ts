@@ -8,7 +8,7 @@ import type { TemplateConfig } from "../modern-minimal/config";
 export const luxuriousJavaneseDummyData: InvitationData = {
   ...DUMMY_INVITATION_DATA,
   musicUrl: "/audio/serenade-ivory.wav",
-  coverImageUrl: "/images/cover-minimal.svg",
+  coverImageUrl: "/images/invitations-3d/luxurious-javanese.jpg",
 };
 
 export const luxuriousJavaneseConfig: TemplateConfig = {

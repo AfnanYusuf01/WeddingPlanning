@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 describe("Core Platform shell & UI primitives", () => {
-  it("renders seeded MVP templates metadata from getAdansApp() and opens preview modal", async () => {
+  it("renders seeded MVP templates metadata from getAdansApp() and links Live Preview straight to new tab", async () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
@@ -38,14 +38,11 @@ describe("Core Platform shell & UI primitives", () => {
       .closest("article");
     expect(modernCard).not.toBeNull();
 
-    fireEvent.click(
-      within(modernCard!).getByRole("button", { name: /Live Preview/i })
-    );
-
-    const dialog = screen.getByRole("dialog");
-    expect(
-      within(dialog).getByTitle(/Live Preview Modern Minimal/i)
-    ).toHaveAttribute("src", "http://localhost:3001/preview/modern-minimal");
+    const previewLink = within(modernCard!).getByRole("link", {
+      name: /Live Preview/i,
+    });
+    expect(previewLink).toHaveAttribute("href", "/preview/modern-minimal");
+    expect(previewLink).toHaveAttribute("target", "_blank");
   });
 
   it("provides accessible Switch, Tabs, and Dialog primitives", () => {

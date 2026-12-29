@@ -107,16 +107,16 @@ export function InvitationListView({
   return (
     <div className="space-y-10 overflow-x-clip">
       <WiseScrollReveal>
-        <section className="flex flex-col gap-4 border-b border-[#D8DFD4] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <section className="flex flex-col gap-4 border-b border-[#C8DDD0] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Badge variant="blush">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Draft-First Multi-Invitation</span>
             </Badge>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-4xl">
               Daftar Undangan Anda
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3B4238]">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3A4A41]">
               Buat satu atau beberapa draft Invitation gratis, ubah isi mempelai
               dan acara, uji berbagai Template saat masih berstatus draft, lalu
               publikasikan saat siap.
@@ -126,9 +126,9 @@ export function InvitationListView({
           <WiseTilt3DCard
             intensity={5}
             ambientFloat={false}
-            innerClassName="rounded-2xl border border-[#163300] bg-[#163300] px-5 py-3.5 text-left text-white shadow-[0_14px_30px_-16px_rgba(22,51,0,0.55)] sm:text-right"
+            innerClassName="rounded-2xl border border-[#133A27] bg-[#133A27] px-5 py-3.5 text-left text-white shadow-[0_14px_30px_-16px_rgba(19,58,39,0.55)] sm:text-right"
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9FE870]">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FBCFE8]">
               Total Invitation
             </p>
             <p className="mt-0.5 font-display text-3xl font-extrabold text-white tabular-nums">
@@ -149,10 +149,10 @@ export function InvitationListView({
 
       <WiseScrollReveal delay={0.04}>
         <section aria-labelledby="create-draft-heading">
-          <Card className="border-[#D8DFD4]">
+          <Card className="border-[#C8DDD0]">
             <CardHeader>
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#EDFCE4] text-[#163300]">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FCE7F0] text-[#9D174D]">
                   <LayoutTemplate className="h-4.5 w-4.5" aria-hidden="true" />
                 </span>
                 <CardTitle
@@ -170,7 +170,7 @@ export function InvitationListView({
 
             <CardContent>
               {templates.length === 0 ? (
-                <p className="text-sm text-[#3B4238]">
+                <p className="text-sm text-[#3A4A41]">
                   Belum ada Template aktif yang tersedia untuk akun ini.
                 </p>
               ) : (
@@ -188,18 +188,18 @@ export function InvitationListView({
                         type="button"
                         onClick={() => setSelectedSlug(template.slug)}
                         aria-pressed={isSelected}
-                        className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2 ${
+                        className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2 ${
                           isSelected
-                            ? "border-[#163300] bg-[#EDFCE4] shadow-[0_8px_20px_-14px_rgba(22,51,0,0.45)]"
-                            : "border-[#D8DFD4] bg-white hover:border-[#163300]/50 hover:bg-[#F2F5F0]"
+                            ? "border-[#C81E56] bg-[#FDF2F6] shadow-[0_8px_20px_-14px_rgba(200,30,86,0.35)]"
+                            : "border-[#C8DDD0] bg-white hover:border-[#133A27]/45 hover:bg-[#EFF6F1]"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <p className="font-display text-lg font-extrabold tracking-tight text-[#0E0F0C]">
+                            <p className="font-display text-lg font-extrabold tracking-tight text-[#101C15]">
                               {template.name}
                             </p>
-                            <p className="mt-0.5 text-xs text-[#3B4238]">
+                            <p className="mt-0.5 text-xs text-[#3A4A41]">
                               {tagline}
                             </p>
                           </div>
@@ -210,7 +210,7 @@ export function InvitationListView({
                             </Badge>
                           ) : null}
                         </div>
-                        <p className="mt-4 font-display text-lg font-extrabold text-[#163300] tabular-nums">
+                        <p className="mt-4 font-display text-lg font-extrabold text-[#133A27] tabular-nums">
                           {formatIdr(template.price)}
                         </p>
                       </button>
@@ -220,7 +220,7 @@ export function InvitationListView({
               )}
             </CardContent>
 
-            <CardFooter className="border-t border-[#D8DFD4] pt-4">
+            <CardFooter className="border-t border-[#C8DDD0] pt-4">
               <Button
                 type="button"
                 size="lg"
@@ -239,18 +239,18 @@ export function InvitationListView({
         <div className="flex items-center justify-between">
           <h2
             id="my-invitations-heading"
-            className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C]"
+            className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#101C15]"
           >
             Undangan Saya
           </h2>
         </div>
 
         {invitations.length === 0 ? (
-          <Card className="border-dashed border-[#D8DFD4] bg-white/80 p-8 text-center">
-            <p className="font-display text-xl font-extrabold tracking-tight text-[#0E0F0C]">
+          <Card className="border-dashed border-[#C8DDD0] bg-white/80 p-8 text-center">
+            <p className="font-display text-xl font-extrabold tracking-tight text-[#101C15]">
               Belum ada draft Invitation
             </p>
-            <p className="mt-1.5 text-sm text-[#3B4238]">
+            <p className="mt-1.5 text-sm text-[#3A4A41]">
               Pilih salah satu Template di atas lalu klik Buat Draft Baru untuk
               mulai menyusun undangan Anda.
             </p>
@@ -274,15 +274,15 @@ export function InvitationListView({
                     className="h-full"
                     innerClassName="h-full rounded-3xl"
                   >
-                    <Card className="flex h-full flex-col border-[#D8DFD4] transition-colors hover:border-[#163300]/45">
+                    <Card className="flex h-full flex-col border-[#C8DDD0] transition-colors hover:border-[#C81E56]/45">
                       <CardHeader>
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <Badge variant={statusMeta.variant}>
                             {statusMeta.label}
                           </Badge>
-                          <span className="text-xs font-medium text-[#5D6658]">
+                          <span className="text-xs font-medium text-[#54685D]">
                             Template:{" "}
-                            <strong className="font-bold text-[#0E0F0C]">
+                            <strong className="font-bold text-[#101C15]">
                               {tpl?.name ?? invitation.templateSlug}
                             </strong>
                           </span>
@@ -296,11 +296,11 @@ export function InvitationListView({
                         </CardDescription>
                       </CardHeader>
 
-                      <CardContent className="flex-1 space-y-2 text-xs text-[#3B4238]">
+                      <CardContent className="flex-1 space-y-2 text-xs text-[#3A4A41]">
                         <div className="flex flex-wrap items-center gap-4 tabular-nums">
                           <span className="inline-flex items-center gap-1.5">
                             <Calendar
-                              className="h-3.5 w-3.5 text-[#163300]"
+                              className="h-3.5 w-3.5 text-[#C81E56]"
                               aria-hidden="true"
                             />
                             <span>
@@ -309,7 +309,7 @@ export function InvitationListView({
                           </span>
                           <span className="inline-flex items-center gap-1.5">
                             <ImageIcon
-                              className="h-3.5 w-3.5 text-[#163300]"
+                              className="h-3.5 w-3.5 text-[#133A27]"
                               aria-hidden="true"
                             />
                             <span>
@@ -322,7 +322,7 @@ export function InvitationListView({
                         </div>
                       </CardContent>
 
-                      <CardFooter className="flex-wrap border-t border-[#D8DFD4] pt-4">
+                      <CardFooter className="flex-wrap border-t border-[#C8DDD0] pt-4">
                         <Link
                           href={`/dashboard/invitations/${invitation.id}`}
                           className={buttonClasses("primary", "md", "flex-1")}

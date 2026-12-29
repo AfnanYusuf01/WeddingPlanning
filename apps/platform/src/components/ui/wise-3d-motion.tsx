@@ -69,7 +69,7 @@ export function WiseTilt3DCard({
   const rotateX = useSpring(rawRotateX, { stiffness: 210, damping: 20 });
   const rotateY = useSpring(rawRotateY, { stiffness: 210, damping: 20 });
 
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.34), rgba(159,232,112,0.12) 42%, transparent 72%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.34), rgba(244,114,182,0.14) 42%, transparent 72%)`;
 
   function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (reduceMotion || isCoarsePointer) return;
@@ -199,9 +199,9 @@ export function WiseGlobe3DBadge({ className }: { className?: string }) {
         className
       )}
     >
-      <div className="absolute inset-1 rounded-full bg-[#9FE870]/30 blur-xl" />
+      <div className="absolute inset-1 rounded-full bg-gradient-to-tr from-[#8EE8B6]/35 to-[#F472B6]/30 blur-xl" />
 
-      <div className="preserve-3d relative h-24 w-24 rounded-full border-2 border-[#163300]/25 bg-gradient-to-br from-[#163300] via-[#1F4700] to-[#0E0F0C] shadow-[0_14px_30px_-10px_rgba(22,51,0,0.45),inset_0_-8px_16px_rgba(0,0,0,0.4)] sm:h-28 sm:w-28">
+      <div className="preserve-3d relative h-24 w-24 rounded-full border-2 border-[#133A27]/25 bg-gradient-to-br from-[#133A27] via-[#1B4D35] to-[#101C15] shadow-[0_14px_30px_-10px_rgba(19,58,39,0.45),inset_0_-8px_16px_rgba(0,0,0,0.4)] sm:h-28 sm:w-28">
         <motion.div
           animate={reduceMotion ? undefined : { rotateY: 360 }}
           transition={
@@ -214,15 +214,15 @@ export function WiseGlobe3DBadge({ className }: { className?: string }) {
                 }
           }
           style={{ transformStyle: "preserve-3d" }}
-          className="absolute inset-2 rounded-full border border-[#9FE870]/45"
+          className="absolute inset-2 rounded-full border border-[#F9A8D4]/45"
         >
           <div
             style={{ transform: "rotateY(60deg)" }}
-            className="absolute inset-0 rounded-full border border-dashed border-[#9FE870]/40"
+            className="absolute inset-0 rounded-full border border-dashed border-[#8EE8B6]/45"
           />
           <div
             style={{ transform: "rotateY(120deg)" }}
-            className="absolute inset-0 rounded-full border border-[#9FE870]/25"
+            className="absolute inset-0 rounded-full border border-[#F9A8D4]/30"
           />
         </motion.div>
 
@@ -237,10 +237,10 @@ export function WiseGlobe3DBadge({ className }: { className?: string }) {
                   ease: "linear",
                 }
           }
-          className="absolute inset-0 rounded-full border-t-2 border-r border-[#9FE870]"
+          className="absolute inset-0 rounded-full border-t-2 border-r border-[#F9A8D4]"
         />
 
-        <div className="absolute inset-x-3 top-1/2 h-px -translate-y-1/2 bg-[#9FE870]/35" />
+        <div className="absolute inset-x-3 top-1/2 h-px -translate-y-1/2 bg-[#8EE8B6]/40" />
 
         {CITY_ORBIT_NODES.map((node) => (
           <motion.span
@@ -260,11 +260,11 @@ export function WiseGlobe3DBadge({ className }: { className?: string }) {
                     delay: node.delay,
                   }
             }
-            className="absolute h-2 w-2 rounded-full bg-[#9FE870] shadow-[0_0_8px_#9FE870]"
+            className="absolute h-2 w-2 rounded-full bg-[#F9A8D4] shadow-[0_0_8px_#F472B6]"
           />
         ))}
 
-        <div className="absolute right-0 -bottom-2 left-0 mx-auto w-fit rounded-full border border-[#163300] bg-[#9FE870] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#163300] uppercase shadow-sm">
+        <div className="absolute right-0 -bottom-2 left-0 mx-auto w-fit rounded-full border border-[#133A27] bg-[#FCE7F0] px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-[#9D174D] uppercase shadow-sm">
           3D Live
         </div>
       </div>

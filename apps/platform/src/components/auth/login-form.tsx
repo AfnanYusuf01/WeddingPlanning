@@ -201,14 +201,14 @@ export function LoginForm({
   }
 
   return (
-    <div className="bg-wise-tapestry min-h-dvh bg-[#F2F5F0] px-4 py-10 text-[#0E0F0C] sm:px-6">
+    <div className="bg-wise-tapestry min-h-dvh bg-[#EFF6F1] px-4 py-10 text-[#101C15] sm:px-6">
       <div className="mx-auto flex max-w-md flex-col gap-6">
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-full text-sm font-extrabold tracking-tight text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2.5 rounded-full text-sm font-extrabold tracking-tight text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#133A27] to-[#1B4D35] text-[#FBCFE8]">
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="font-display text-base font-extrabold">
@@ -222,7 +222,7 @@ export function LoginForm({
 
         <Card>
           <CardHeader>
-            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#9FE870] px-3 py-1 text-xs font-extrabold text-[#163300]">
+            <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FCE7F0] px-3 py-1 text-xs font-extrabold text-[#9D174D]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Mulai Draft Undangan Gratis</span>
             </div>
@@ -237,10 +237,10 @@ export function LoginForm({
 
           <CardContent className="space-y-5">
             {templateSlug ? (
-              <div className="rounded-xl border border-[rgba(14,15,12,0.12)] bg-[#F2F5F0] px-4 py-3 text-xs text-[#3B4238]">
+              <div className="rounded-xl border border-[rgba(19,58,39,0.12)] bg-[#EFF6F1] px-4 py-3 text-xs text-[#3A4A41]">
                 Setelah masuk, draft baru akan langsung dibuat menggunakan
                 Template{" "}
-                <span className="font-bold text-[#163300]">
+                <span className="font-bold text-[#133A27]">
                   {templateSlug}
                 </span>
                 .
@@ -259,7 +259,7 @@ export function LoginForm({
             {noticeMessage ? (
               <div
                 role="status"
-                className="rounded-xl border border-[#C3DDD0] bg-[#ECF4F0] px-4 py-3 text-xs font-medium text-[#2D5A47]"
+                className="rounded-xl border border-[#8EE8B6] bg-[#D9F5E3]/80 px-4 py-3 text-xs font-medium text-[#133A27]"
               >
                 {noticeMessage}
               </div>
@@ -275,27 +275,27 @@ export function LoginForm({
                   disabled={submitting}
                   onClick={handleGoogleSignIn}
                 >
-                  <ShieldCheck className="h-4 w-4 text-[#BE185D]" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 text-[#C81E56]" aria-hidden="true" />
                   <span>Masuk dengan Google</span>
                 </Button>
 
                 <div className="flex items-center gap-3">
-                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
-                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                  <div className="h-px flex-1 bg-[rgba(19,58,39,0.12)]" aria-hidden="true" />
+                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#54685D]">
                     Atau Email
                   </span>
-                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
+                  <div className="h-px flex-1 bg-[rgba(19,58,39,0.12)]" aria-hidden="true" />
                 </div>
 
-                <div className="flex rounded-full border border-[#E7DFD5] bg-[#F4EDE4] p-1">
+                <div className="flex rounded-full border border-[rgba(19,58,39,0.14)] bg-[#E6EFE9] p-1">
                   <button
                     type="button"
                     aria-pressed={authMode === "magic"}
                     onClick={() => setAuthMode("magic")}
-                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
+                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-1 ${
                       authMode === "magic"
-                        ? "bg-white text-[#1C1917] shadow-sm"
-                        : "text-[#57534E]"
+                        ? "bg-[#133A27] text-[#FBCFE8] shadow-sm"
+                        : "text-[#3A4A41]"
                     }`}
                   >
                     Magic Link
@@ -304,10 +304,10 @@ export function LoginForm({
                     type="button"
                     aria-pressed={authMode === "password"}
                     onClick={() => setAuthMode("password")}
-                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-1 ${
+                    className={`flex-1 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-1 ${
                       authMode === "password"
-                        ? "bg-white text-[#1C1917] shadow-sm"
-                        : "text-[#57534E]"
+                        ? "bg-[#133A27] text-[#FBCFE8] shadow-sm"
+                        : "text-[#3A4A41]"
                     }`}
                   >
                     Email &amp; Sandi
@@ -318,7 +318,7 @@ export function LoginForm({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="supabase-email"
-                      className="block text-xs font-semibold text-[#1C1917]"
+                      className="block text-xs font-semibold text-[#101C15]"
                     >
                       Alamat Email
                     </label>
@@ -338,7 +338,7 @@ export function LoginForm({
                         <div className="space-y-1.5">
                           <label
                             htmlFor="supabase-name"
-                            className="block text-xs font-semibold text-[#1C1917]"
+                            className="block text-xs font-semibold text-[#101C15]"
                           >
                             Nama Lengkap
                           </label>
@@ -353,7 +353,7 @@ export function LoginForm({
                       <div className="space-y-1.5">
                         <label
                           htmlFor="supabase-password"
-                          className="block text-xs font-semibold text-[#1C1917]"
+                          className="block text-xs font-semibold text-[#101C15]"
                         >
                           Kata Sandi
                         </label>
@@ -390,7 +390,7 @@ export function LoginForm({
                     <button
                       type="button"
                       onClick={() => setIsSignUp((prev) => !prev)}
-                      className="w-full cursor-pointer text-center text-xs font-medium text-[#57534E] hover:text-[#1C1917]"
+                      className="w-full cursor-pointer text-center text-xs font-medium text-[#3A4A41] hover:text-[#101C15]"
                     >
                       {isSignUp
                         ? "Sudah punya akun? Masuk di sini"
@@ -401,7 +401,7 @@ export function LoginForm({
               </div>
             ) : (
               <div className="space-y-5">
-                <div className="rounded-xl border border-[#C3DDD0] bg-[#ECF4F0]/75 p-4 text-xs leading-relaxed text-[#2D5A47]">
+                <div className="rounded-xl border border-[#8EE8B6] bg-[#D9F5E3]/75 p-4 text-xs leading-relaxed text-[#133A27]">
                   Variabel lingkungan Supabase belum dikonfigurasi. Gunakan sesi
                   Demo Auth lokal untuk mencoba seluruh alur dashboard, editor,
                   dan preview privat tanpa konfigurasi eksternal.
@@ -426,18 +426,18 @@ export function LoginForm({
                 </Button>
 
                 <div className="flex items-center gap-3">
-                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
-                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#78716C]">
+                  <div className="h-px flex-1 bg-[rgba(19,58,39,0.12)]" aria-hidden="true" />
+                  <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-[#54685D]">
                     Atau Kustom Akun Demo
                   </span>
-                  <div className="h-px flex-1 bg-[#E7DFD5]" aria-hidden="true" />
+                  <div className="h-px flex-1 bg-[rgba(19,58,39,0.12)]" aria-hidden="true" />
                 </div>
 
                 <form onSubmit={handleDemoFormSubmit} className="space-y-3.5">
                   <div className="space-y-1.5">
                     <label
                       htmlFor="demo-email"
-                      className="block text-xs font-semibold text-[#1C1917]"
+                      className="block text-xs font-semibold text-[#101C15]"
                     >
                       Alamat Email
                     </label>
@@ -454,7 +454,7 @@ export function LoginForm({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="demo-fullname"
-                      className="block text-xs font-semibold text-[#1C1917]"
+                      className="block text-xs font-semibold text-[#101C15]"
                     >
                       Nama Lengkap
                     </label>
@@ -469,7 +469,7 @@ export function LoginForm({
                   <div className="space-y-1.5">
                     <label
                       htmlFor="demo-role"
-                      className="block text-xs font-semibold text-[#1C1917]"
+                      className="block text-xs font-semibold text-[#101C15]"
                     >
                       Peran Sesi Demo
                     </label>
@@ -479,7 +479,7 @@ export function LoginForm({
                       onChange={(e) =>
                         setRole(e.target.value === "admin" ? "admin" : "user")
                       }
-                      className="flex h-10 w-full rounded-xl border border-[#D6CBBF] bg-white px-3.5 py-2 text-sm text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+                      className="flex h-10 w-full rounded-xl border border-[rgba(19,58,39,0.22)] bg-white px-3.5 py-2 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
                     >
                       <option value="user">Pasangan (User)</option>
                       <option value="admin">Administrator (Admin)</option>

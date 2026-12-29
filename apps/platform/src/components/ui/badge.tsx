@@ -13,9 +13,9 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
-  default: "bg-[#E8EBE6] text-[#0E0F0C] border-[rgba(14,15,12,0.12)]",
-  blush: "bg-[#EDFCE4] text-[#163300] border-[#9FE870]",
-  sage: "bg-[#163300] text-[#9FE870] border-[#163300]",
+  default: "bg-[#E6EFE9] text-[#101C15] border-[rgba(19,58,39,0.14)]",
+  blush: "bg-[#FCE7F0] text-[#9D174D] border-[#F9A8D4]",
+  sage: "bg-[#133A27] text-[#8EE8B6] border-[#133A27]",
   gold: "bg-[#FEF6E6] text-[#9A5B13] border-[#F6DFB0]",
   destructive: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
 };

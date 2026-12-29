@@ -66,12 +66,12 @@ export function SectionsTab({ activeSections, onChange }: SectionsTabProps) {
       </CardHeader>
 
       <CardContent className="space-y-3">
-        <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#9FE870] bg-[#EDFCE4] px-4 py-3.5">
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-[#F9A8D4] bg-[#FDF2F6] px-4 py-3.5">
           <div>
-            <p className="text-sm font-bold text-[#163300]">
+            <p className="text-sm font-bold text-[#9D174D]">
               Sampul Undangan (Cover)
             </p>
-            <p className="text-xs text-[#3B4238]">
+            <p className="text-xs text-[#3A4A41]">
               Halaman pembuka dengan nama mempelai dan sapaan tamu ?to=.
             </p>
           </div>
@@ -83,13 +83,13 @@ export function SectionsTab({ activeSections, onChange }: SectionsTabProps) {
           return (
             <div
               key={item.key}
-              className="flex items-center justify-between gap-4 rounded-2xl border border-[#D8DFD4] bg-white px-4 py-3.5 transition-colors hover:border-[#163300]/35"
+              className="flex items-center justify-between gap-4 rounded-2xl border border-[#C8DDD0] bg-white px-4 py-3.5 transition-colors hover:border-[#133A27]/35"
             >
               <div>
-                <p className="text-sm font-bold text-[#0E0F0C]">
+                <p className="text-sm font-bold text-[#101C15]">
                   {item.label}
                 </p>
-                <p className="text-xs text-[#3B4238]">{item.description}</p>
+                <p className="text-xs text-[#3A4A41]">{item.description}</p>
               </div>
 
               <Switch

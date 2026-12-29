@@ -130,16 +130,16 @@ export function AddonsStoreView({
   return (
     <div className="space-y-10 overflow-x-clip">
       <WiseScrollReveal>
-        <section className="flex flex-col gap-4 border-b border-[#D8DFD4] pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <section className="flex flex-col gap-4 border-b border-[#C8DDD0] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Badge variant="blush">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Ekosistem Add-on &amp; Entitlement</span>
             </Badge>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-4xl">
               Produk Saya &amp; Add-on Store
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3B4238]">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#3A4A41]">
               Kelola produk digital dan layanan yang sudah terbuka untuk akun
               Anda, atau tambahkan upgrade fitur pada undangan yang sudah aktif.
             </p>
@@ -148,9 +148,9 @@ export function AddonsStoreView({
           <WiseTilt3DCard
             intensity={5}
             ambientFloat={false}
-            innerClassName="rounded-2xl border border-[#163300] bg-[#163300] px-5 py-3.5 text-left text-white shadow-[0_14px_30px_-16px_rgba(22,51,0,0.55)] sm:text-right"
+            innerClassName="rounded-2xl border border-[#133A27] bg-[#133A27] px-5 py-3.5 text-left text-white shadow-[0_14px_30px_-16px_rgba(19,58,39,0.55)] sm:text-right"
           >
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#9FE870]">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FBCFE8]">
               Entitlement Aktif
             </p>
             <p className="mt-0.5 font-display text-3xl font-extrabold text-white tabular-nums">
@@ -163,23 +163,23 @@ export function AddonsStoreView({
       {/* Produk Saya (Unlocked Entitlements) */}
       <section aria-labelledby="my-products-heading" className="space-y-4">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#EDFCE4] text-[#163300]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#D9F5E3] text-[#133A27]">
             <PackageCheck className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
           <h2
             id="my-products-heading"
-            className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C]"
+            className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#101C15]"
           >
             Produk Saya
           </h2>
         </div>
 
         {entitlements.length === 0 ? (
-          <Card className="border-dashed border-[#D8DFD4] bg-white/80 p-8 text-center">
-            <p className="font-display text-xl font-extrabold tracking-tight text-[#0E0F0C]">
+          <Card className="border-dashed border-[#C8DDD0] bg-white/80 p-8 text-center">
+            <p className="font-display text-xl font-extrabold tracking-tight text-[#101C15]">
               Belum ada Add-on yang terbuka
             </p>
-            <p className="mt-1.5 text-sm text-[#3B4238]">
+            <p className="mt-1.5 text-sm text-[#3A4A41]">
               Pilih Wedding Budget Planner, Hapus Watermark, Perpanjang +1
               Tahun, atau Jasa Terima Beres di etalase bawah ini.
             </p>
@@ -216,7 +216,7 @@ export function AddonsStoreView({
                   key={ent.id}
                   delay={Math.min(index * 0.04, 0.16)}
                 >
-                  <Card className="flex h-full flex-col border-[#D8DFD4]">
+                  <Card className="flex h-full flex-col border-[#C8DDD0]">
                     <CardHeader>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <Badge variant="sage">
@@ -241,11 +241,11 @@ export function AddonsStoreView({
                       <CardDescription>{product.description}</CardDescription>
                     </CardHeader>
 
-                    <CardContent className="flex-1 text-xs text-[#3B4238]">
+                    <CardContent className="flex-1 text-xs text-[#3A4A41]">
                       {targetInv &&
                       product.metadata.feature_key === "extend_1_year" &&
                       targetInv.expiresAt ? (
-                        <p className="inline-flex items-center gap-1.5 font-bold text-[#163300]">
+                        <p className="inline-flex items-center gap-1.5 font-bold text-[#133A27]">
                           <CalendarClock
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
@@ -266,7 +266,7 @@ export function AddonsStoreView({
                     </CardContent>
 
                     {isBudgetPlanner || deliveryUrl || isTerimaBeres ? (
-                      <CardFooter className="flex-wrap border-t border-[#D8DFD4] pt-4">
+                      <CardFooter className="flex-wrap border-t border-[#C8DDD0] pt-4">
                         {isBudgetPlanner ? (
                           <Link
                             href={internalRoute}
@@ -327,12 +327,12 @@ export function AddonsStoreView({
       <section aria-labelledby="addon-store-heading" className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#9FE870] text-[#163300]">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#FCE7F0] text-[#9D174D]">
               <ShoppingBag className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
             <h2
               id="addon-store-heading"
-              className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C]"
+              className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#101C15]"
             >
               Add-on Store
             </h2>
@@ -342,7 +342,7 @@ export function AddonsStoreView({
             <div className="flex flex-wrap items-center gap-2">
               <label
                 htmlFor="store-target-invitation"
-                className="text-xs font-bold text-[#3B4238]"
+                className="text-xs font-bold text-[#3A4A41]"
               >
                 Terapkan upgrade ke undangan:
               </label>
@@ -350,7 +350,7 @@ export function AddonsStoreView({
                 id="store-target-invitation"
                 value={selectedInvitationId}
                 onChange={(e) => setSelectedInvitationId(e.target.value)}
-                className="h-9 rounded-full border border-[#D8DFD4] bg-white px-3.5 text-xs font-bold text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                className="h-9 rounded-full border border-[#C8DDD0] bg-white px-3.5 text-xs font-bold text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
               >
                 {activeInvitations.map((inv) => (
                   <option key={inv.id} value={inv.id}>
@@ -385,8 +385,8 @@ export function AddonsStoreView({
               <Card
                 className={`flex h-full flex-col transition-colors ${
                   isBundle
-                    ? "border-[#163300] bg-[#163300] text-white shadow-[0_22px_48px_-26px_rgba(22,51,0,0.65)]"
-                    : "border-[#D8DFD4] hover:border-[#163300]/45"
+                    ? "border-[#133A27] bg-[#133A27] text-white shadow-[0_22px_48px_-26px_rgba(19,58,39,0.65)]"
+                    : "border-[#C8DDD0] hover:border-[#C81E56]/45"
                 }`}
               >
                 <CardHeader>
@@ -395,7 +395,7 @@ export function AddonsStoreView({
                       variant={isBundle ? "blush" : "default"}
                       className={
                         isBundle
-                          ? "border-[#9FE870] bg-[#9FE870] text-[#163300]"
+                          ? "border-[#FBCFE8] bg-[#FBCFE8] text-[#133A27]"
                           : undefined
                       }
                     >
@@ -409,7 +409,7 @@ export function AddonsStoreView({
                     </Badge>
                     <span
                       className={`font-display text-xl font-extrabold tabular-nums ${
-                        isBundle ? "text-[#9FE870]" : "text-[#163300]"
+                        isBundle ? "text-[#8EE8B6]" : "text-[#133A27]"
                       }`}
                     >
                       {formatIdr(addon.price)}
@@ -417,13 +417,13 @@ export function AddonsStoreView({
                   </div>
                   <CardTitle
                     className={`mt-3 text-xl ${
-                      isBundle ? "text-white" : "text-[#0E0F0C]"
+                      isBundle ? "text-white" : "text-[#101C15]"
                     }`}
                   >
                     {addon.name}
                   </CardTitle>
                   <CardDescription
-                    className={isBundle ? "text-[#E8EBE6]" : undefined}
+                    className={isBundle ? "text-[#E6EFE9]" : undefined}
                   >
                     {addon.description}
                   </CardDescription>
@@ -431,13 +431,13 @@ export function AddonsStoreView({
 
                 <CardContent
                   className={`flex-1 text-xs ${
-                    isBundle ? "text-[#E8EBE6]" : "text-[#3B4238]"
+                    isBundle ? "text-[#E6EFE9]" : "text-[#3A4A41]"
                   }`}
                 >
                   {Array.isArray(addon.metadata.included_slugs) ? (
                     <ul
                       className={`space-y-1.5 font-medium ${
-                        isBundle ? "text-[#9FE870]" : "text-[#163300]"
+                        isBundle ? "text-[#8EE8B6]" : "text-[#133A27]"
                       }`}
                     >
                       {addon.metadata.included_slugs.map((slug) => {
@@ -463,7 +463,7 @@ export function AddonsStoreView({
 
                 <CardFooter
                   className={`border-t pt-4 ${
-                    isBundle ? "border-white/15" : "border-[#D8DFD4]"
+                    isBundle ? "border-white/15" : "border-[#C8DDD0]"
                   }`}
                 >
                   {alreadyBudgetUnlocked ? (
@@ -479,7 +479,7 @@ export function AddonsStoreView({
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   ) : alreadyWatermarkRemoved ? (
-                    <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#9FE870] bg-[#EDFCE4] px-4 py-2 text-xs font-bold text-[#163300]">
+                    <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#8EE8B6] bg-[#D9F5E3] px-4 py-2 text-xs font-bold text-[#133A27]">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <span>Watermark Sudah Dihapus</span>
                     </span>

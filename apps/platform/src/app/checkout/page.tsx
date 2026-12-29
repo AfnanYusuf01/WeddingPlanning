@@ -128,17 +128,19 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
   const midtransIsProduction = process.env.MIDTRANS_IS_PRODUCTION === "true";
 
   return (
-    <div className="min-h-dvh bg-[#FCF9F5] text-[#1C1917]">
-      <header className="sticky top-0 z-20 border-b border-[#E7DFD5] bg-[#FCF9F5]/95 backdrop-blur">
+    <div className="min-h-dvh bg-[#EFF6F1] text-[#101C15]">
+      <header className="sticky top-0 z-20 border-b border-[rgba(19,58,39,0.1)] bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-lg text-sm font-bold tracking-tight text-[#1C1917] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BE185D] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2.5 rounded-full text-sm font-extrabold tracking-tight text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-[#BE185D] text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#133A27] to-[#1B4D35] text-[#FBCFE8]">
               <HeartHandshake className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span>Adans Organizer</span>
+            <span className="font-display text-base font-extrabold">
+              Adans Organizer
+            </span>
           </Link>
 
           <div className="flex items-center gap-2">
@@ -159,7 +161,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
         {invitationLoadError ? (
           <Card className="mx-auto max-w-lg text-center">
             <CardHeader>
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#FDF2F6] text-[#BE185D]">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#FCE7F0] text-[#C81E56]">
                 <ShieldAlert className="h-5 w-5" aria-hidden="true" />
               </span>
               <CardTitle className="mt-3 text-2xl">
@@ -167,7 +169,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-[#57534E]">{invitationLoadError}</p>
+              <p className="text-sm text-[#3A4A41]">{invitationLoadError}</p>
               <Link href="/dashboard" className={buttonClasses("primary", "md")}>
                 Kembali ke Daftar Undangan
               </Link>

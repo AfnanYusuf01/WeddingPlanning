@@ -1,76 +1,68 @@
 "use client";
 
 import type { Product } from "@adans/shared";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { DashboardTour } from "./dashboard-tour";
+import { EditorialHero } from "./editorial-hero";
+import { EditorialNavbar } from "./editorial-navbar";
 import { FaqAndFooter } from "./faq-and-footer";
-import { HeroShowcase } from "./hero-showcase";
-import { PillNavbar } from "./pill-navbar";
-import { PreviewModal } from "./preview-modal";
+import { FeaturesShowcase } from "./features-showcase";
+import { HowItWorks } from "./how-it-works";
+import { InvitationShowcase } from "./invitation-showcase";
+import { DEFAULT_WHATSAPP_NUMBER } from "./landing-data";
+import { LoveStoryTimeline } from "./love-story-timeline";
 import { PricingCalculator } from "./pricing-calculator";
-import { TemplateCatalog } from "./template-catalog";
-import { TemplateSpotlight } from "./template-spotlight";
+import { TrustSection } from "./trust-section";
+import { ValueProposition } from "./value-proposition";
 
 export interface LandingShowcaseProps {
   templates: Product[];
   addons: Product[];
-  invitationsBaseUrl: string;
+  invitationsBaseUrl?: string;
+  whatsappNumber?: string;
 }
 
 export function LandingShowcase({
   templates,
   addons,
-  invitationsBaseUrl,
+  whatsappNumber = DEFAULT_WHATSAPP_NUMBER,
 }: LandingShowcaseProps) {
-  const defaultPreviewSlug = templates[0]?.slug ?? "modern-minimal";
-  const [previewSlug, setPreviewSlug] = useState<string | null>(null);
+  const featuredTemplate = templates[0] ?? null;
+  const defaultPreviewSlug = featuredTemplate?.slug ?? "modern-minimal";
   const [selectedTemplateSlug, setSelectedTemplateSlug] =
     useState<string>(defaultPreviewSlug);
 
-  const previewTemplate = useMemo(() => {
-    if (!previewSlug) {
-      return null;
-    }
-    return (
-      templates.find((item) => item.slug === previewSlug) ?? {
-        slug: previewSlug,
-        name: "Modern Minimal",
-      }
-    );
-  }, [templates, previewSlug]);
-
   return (
-    <div className="min-h-dvh overflow-x-clip bg-white text-[#0E0F0C]">
-      <PillNavbar />
+    <div className="font-editorial min-h-dvh overflow-x-clip bg-[#F6F1E9] text-[#292421]">
+      <EditorialNavbar />
       <main>
-        <HeroShowcase
-          defaultPreviewSlug={defaultPreviewSlug}
-          onOpenPreview={(slug) => setPreviewSlug(slug)}
-        />
-        <TemplateSpotlight
+        <EditorialHero
           templates={templates}
-          onOpenPreview={(slug) => setPreviewSlug(slug)}
-          onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
+          whatsappNumber={whatsappNumber}
         />
-        <TemplateCatalog
+        <InvitationShowcase
           templates={templates}
-          onOpenPreview={(slug) => setPreviewSlug(slug)}
           onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
+          whatsappNumber={whatsappNumber}
         />
+        <LoveStoryTimeline />
+        <ValueProposition />
+        <FeaturesShowcase />
         <DashboardTour />
+        <HowItWorks />
+        <TrustSection
+          templateCount={templates.length}
+          whatsappNumber={whatsappNumber}
+          defaultPreviewSlug={defaultPreviewSlug}
+        />
         <PricingCalculator
           templates={templates}
           addons={addons}
           selectedTemplateSlug={selectedTemplateSlug}
           onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
         />
-        <FaqAndFooter />
+        <FaqAndFooter whatsappNumber={whatsappNumber} />
       </main>
-      <PreviewModal
-        template={previewTemplate}
-        invitationsBaseUrl={invitationsBaseUrl}
-        onClose={() => setPreviewSlug(null)}
-      />
     </div>
   );
 }

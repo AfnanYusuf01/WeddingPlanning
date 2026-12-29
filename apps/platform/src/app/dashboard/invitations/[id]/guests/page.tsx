@@ -48,7 +48,7 @@ export default async function InvitationGuestsPage({
         return (
           <Card className="mx-auto max-w-lg text-center">
             <CardHeader>
-              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#FDF2F6] text-[#BE185D]">
+              <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#FCE7F0] text-[#C81E56]">
                 <ShieldAlert className="h-5 w-5" aria-hidden="true" />
               </span>
               <CardTitle className="mt-3 text-2xl">
@@ -56,7 +56,7 @@ export default async function InvitationGuestsPage({
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-[#57534E]">{error.message}</p>
+              <p className="text-sm text-[#3A4A41]">{error.message}</p>
               <Link href="/dashboard" className={buttonClasses("primary", "md")}>
                 Kembali ke Daftar Undangan
               </Link>

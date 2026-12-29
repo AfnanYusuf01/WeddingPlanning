@@ -8,7 +8,7 @@ import type { TemplateConfig } from "../modern-minimal/config";
 export const traditionalJavaDummyData: InvitationData = {
   ...DUMMY_INVITATION_DATA,
   musicUrl: "/audio/canon-senja.wav",
-  coverImageUrl: "/images/cover-classic.svg",
+  coverImageUrl: "/images/invitations-3d/javanese-royal.jpg",
 };
 
 export const traditionalJavaConfig: TemplateConfig = {

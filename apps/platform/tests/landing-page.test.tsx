@@ -67,7 +67,7 @@ const THREE_TEMPLATES: Product[] = [
   },
 ];
 
-describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
+describe("Editorial Wedding Invitation Landing Page", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -77,7 +77,7 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders sticky navigation, editorial hero, trust strip, and interactive 3-pillar switcher with debounced live Subdomain checker", async () => {
+  it("renders editorial navigation, hero with WhatsApp & preview CTAs, strategic sections, and live debounced Subdomain checker", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === "string" ? input : input.toString();
       const parsed = new URL(url, "http://localhost:3000");
@@ -117,17 +117,25 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
-    // Sticky floating pill navbar links
+    // Editorial navbar links
     const nav = screen.getByRole("navigation", { name: /Navigasi utama/i });
     expect(within(nav).getByRole("link", { name: "Katalog" })).toHaveAttribute(
       "href",
       "#katalog"
     );
+    expect(within(nav).getByRole("link", { name: "Fitur" })).toHaveAttribute(
+      "href",
+      "#fitur"
+    );
     expect(within(nav).getByRole("link", { name: "Dasbor" })).toHaveAttribute(
       "href",
       "#dasbor"
     );
-    expect(within(nav).getByRole("link", { name: /Harga/i })).toHaveAttribute(
+    expect(within(nav).getByRole("link", { name: "Cara Kerja" })).toHaveAttribute(
+      "href",
+      "#cara-kerja"
+    );
+    expect(within(nav).getByRole("link", { name: "Harga" })).toHaveAttribute(
       "href",
       "#harga"
     );
@@ -139,33 +147,60 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       "href",
       "/login"
     );
-    expect(
-      within(nav).getByRole("link", { name: "Buat Undangan" })
-    ).toHaveAttribute("href", "/dashboard");
 
-    // Hero headline with single-word Great Vibes highlight & trust strip
+    // Hero headline, explore CTA, WhatsApp contact CTA, and preview link
     expect(
-      screen.getByRole("heading", { level: 1, name: /Undangan elegan/i })
+      screen.getByRole("heading", { level: 1, name: /Beri tamu alasan untuk/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Aktif Instan via Midtrans/i)
+      screen.getByRole("link", { name: /Jelajahi Koleksi Desain/i })
+    ).toHaveAttribute("href", "#katalog");
+
+    const waLinks = screen.getAllByRole("link", { name: /Hubungi via WhatsApp/i });
+    expect(waLinks.length).toBeGreaterThanOrEqual(2);
+    expect(waLinks[0]).toHaveAttribute("href", expect.stringContaining("https://wa.me/"));
+
+    const heroPreviewLink = screen.getByRole("link", {
+      name: /Coba Live Preview/i,
+    });
+    expect(heroPreviewLink).toHaveAttribute("href", "/preview/modern-minimal");
+    expect(heroPreviewLink).toHaveAttribute("target", "_blank");
+
+    // Strategic conversion sections present
+    expect(
+      screen.getByRole("region", { name: /Perjalanan Kisah Cinta/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /Keunggulan Adans Organizer/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /Fitur dan Manfaat Undangan/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /Cara Kerja Pemesanan/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /Komitmen Kualitas dan Transparansi/i })
     ).toBeInTheDocument();
 
-    // 3-pillar Ecosystem Switcher updates Interactive Stage
-    const pillarTabs = screen.getByRole("tablist", { name: /Pilar Ekosistem/i });
-    const budgetTab = within(pillarTabs).getByRole("tab", {
-      name: /Wedding Budget Planner Interaktif/i,
+    const loveStory = screen.getByRole("region", {
+      name: /Perjalanan Kisah Cinta/i,
     });
-    fireEvent.click(budgetTab);
-    expect(budgetTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByText(/Rp74\.000\.000/)).toBeInTheDocument();
-
-    const waTab = within(pillarTabs).getByRole("tab", {
-      name: /Share WhatsApp & Analitik Tamu/i,
-    });
-    fireEvent.click(waTab);
-    expect(waTab).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByText(/\{nama_tamu\}/)).toBeInTheDocument();
+    expect(
+      within(loveStory).getAllByText(/Pertemuan/i).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      within(loveStory).getAllByText(/Tumbuh/i).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      within(loveStory).getAllByText(/Janji/i).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      within(loveStory).getAllByText(/Selamanya/i).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(
+      loveStory.querySelectorAll("svg path").length
+    ).toBeGreaterThanOrEqual(4);
 
     // Live debounced Subdomain checker queries /api/subdomains/check
     const subInput = screen.getByRole("textbox", {
@@ -205,15 +240,9 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       vi.advanceTimersByTime(350);
     });
     expect(screen.getByText("Tersedia")).toBeInTheDocument();
-
-    // Hero CTA "Coba Live Preview" opens the default preview modal
-    fireEvent.click(screen.getByRole("button", { name: /Coba Live Preview/i }));
-    expect(screen.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("queries active public Templates, supports empty-category fallback, filters styles, and opens an accessible Mobile/Desktop iframe preview modal", async () => {
+  it("queries active public Templates, supports spotlight navigation, filters categories with empty fallback, and links previews to a new tab", async () => {
     const pageElement = await PlatformHomePage();
     const { unmount } = render(pageElement);
 
@@ -234,7 +263,7 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(
-      within(catalogRegion).getByRole("button", { name: "Vintage" })
+      within(catalogRegion).getByRole("button", { name: "Adat & Klasik" })
     );
     expect(
       within(catalogRegion).getByRole("heading", { name: "Classic Paper" })
@@ -256,21 +285,22 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       name: /Katalog Template Kurasi/i,
     });
     fireEvent.click(
-      within(singleCatalog).getByRole("button", { name: "Vintage" })
+      within(singleCatalog).getByRole("button", { name: "Adat & Klasik" })
     );
     expect(
       within(singleCatalog).queryByRole("heading", { name: "Modern Minimal" })
     ).not.toBeInTheDocument();
-    const resetBtn = within(singleCatalog).getByRole("button", {
-      name: /Tampilkan Semua Template/i,
-    });
-    fireEvent.click(resetBtn);
+    fireEvent.click(
+      within(singleCatalog).getByRole("button", {
+        name: /Tampilkan Semua Template/i,
+      })
+    );
     expect(
       within(singleCatalog).getByRole("heading", { name: "Modern Minimal" })
     ).toBeInTheDocument();
     emptyFallback.unmount();
 
-    // Multi-template catalog & Live Preview Modal
+    // Multi-template spotlight & gallery direct preview links
     render(
       <LandingShowcase
         templates={THREE_TEMPLATES}
@@ -279,87 +309,33 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       />
     );
 
+    const spotlight = screen.getByRole("region", {
+      name: /Sorotan Template Kurasi/i,
+    });
+    expect(
+      within(spotlight).getByRole("heading", { name: "Modern Minimal" })
+    ).toBeInTheDocument();
+    fireEvent.click(
+      within(spotlight).getByRole("button", {
+        name: /Template unggulan berikutnya/i,
+      })
+    );
+    expect(
+      within(spotlight).getByRole("heading", { name: "Classic Paper" })
+    ).toBeInTheDocument();
+
     const multiCatalog = screen.getByRole("region", {
       name: /Katalog Template Kurasi/i,
     });
-    expect(
-      within(multiCatalog).getByRole("button", { name: "Semua (3)" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(
-      within(multiCatalog).getByRole("button", { name: "Vintage" })
-    );
-    expect(
-      within(multiCatalog).getByRole("heading", { name: "Classic Paper" })
-    ).toBeInTheDocument();
-    expect(
-      within(multiCatalog).queryByRole("heading", { name: "Modern Minimal" })
-    ).not.toBeInTheDocument();
-
-    fireEvent.click(
-      within(multiCatalog).getByRole("button", { name: "Botanical" })
-    );
-    expect(
-      within(multiCatalog).getByRole("heading", { name: "Floral Garden" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(
-      within(multiCatalog).getByRole("button", { name: "Semua (3)" })
-    );
-
     const classicCard = within(multiCatalog)
       .getByRole("heading", { name: "Classic Paper" })
       .closest("article");
     expect(classicCard).not.toBeNull();
-    fireEvent.click(
-      within(classicCard!).getByRole("button", { name: /Live Preview/i })
-    );
-
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toHaveAttribute("aria-modal", "true");
-
-    const iframe = within(dialog).getByTitle(/Live Preview Classic Paper/i);
-    expect(iframe).toHaveAttribute(
-      "src",
-      "https://undangan.test/preview/classic-paper"
-    );
-
-    const mobileBtn = within(dialog).getByRole("button", {
-      name: /Mobile \(390px\)/i,
+    const previewLink = within(classicCard!).getByRole("link", {
+      name: /Live Preview/i,
     });
-    const desktopBtn = within(dialog).getByRole("button", {
-      name: /Desktop/i,
-    });
-    expect(mobileBtn).toHaveAttribute("aria-pressed", "true");
-    expect(desktopBtn).toHaveAttribute("aria-pressed", "false");
-    expect(within(dialog).getByTestId("preview-viewport-frame")).toHaveStyle({
-      width: "390px",
-    });
-
-    fireEvent.click(desktopBtn);
-    expect(desktopBtn).toHaveAttribute("aria-pressed", "true");
-    expect(mobileBtn).toHaveAttribute("aria-pressed", "false");
-    expect(within(dialog).getByTestId("preview-viewport-frame")).toHaveStyle({
-      width: "100%",
-    });
-
-    const useTemplateLink = within(dialog).getByRole("link", {
-      name: /Gunakan Template Ini/i,
-    });
-    expect(useTemplateLink).toHaveAttribute(
-      "href",
-      "/dashboard?template=classic-paper"
-    );
-
-    const loginRedirectLink = within(dialog).getByRole("link", {
-      name: /Masuk/i,
-    });
-    expect(loginRedirectLink).toHaveAttribute(
-      "href",
-      "/login?next=%2Fdashboard%3Ftemplate%3Dclassic-paper"
-    );
-
-    fireEvent.keyDown(window, { key: "Escape" });
+    expect(previewLink).toHaveAttribute("href", "/preview/classic-paper");
+    expect(previewLink).toHaveAttribute("target", "_blank");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
@@ -371,7 +347,6 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       name: /Tur Dasbor Pengguna/i,
     });
 
-    // Tab 1: Section Toggles with working role="switch" controls
     const digitalGiftSwitch = within(tourRegion).getByRole("switch", {
       name: /Toggle Amplop Digital/i,
     });
@@ -386,7 +361,6 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       within(tourRegion).getByText(/4 dari 4 section aktif/i)
     ).toBeInTheDocument();
 
-    // Tab 2: Manajemen Tamu & WA semantic table
     fireEvent.click(
       within(tourRegion).getByRole("tab", { name: /Manajemen Tamu & WA/i })
     );
@@ -396,7 +370,6 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       within(guestTable).getByText(/budi-ani\.adansorganizer\.id\/\?to=keluarga-bpk-hendra/)
     ).toBeInTheDocument();
 
-    // Tab 3: Add-on: Budget Planner semantic table
     fireEvent.click(
       within(tourRegion).getByRole("tab", { name: /Add-on: Budget Planner/i })
     );
@@ -422,7 +395,6 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       "Rp99.000"
     );
 
-    // Switch base template via calculator button
     fireEvent.click(
       within(pricingRegion).getByRole("button", { name: /Classic Paper/i })
     );
@@ -430,33 +402,33 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       "Rp129.000"
     );
 
-    // Toggle all three Add-on checkboxes
-    const budgetBox = within(pricingRegion).getByRole("checkbox", {
-      name: /Wedding Budget Planner/i,
-    });
-    const watermarkBox = within(pricingRegion).getByRole("checkbox", {
-      name: /Hapus Watermark/i,
-    });
-    const conciergeBox = within(pricingRegion).getByRole("checkbox", {
-      name: /Jasa Terima Beres/i,
-    });
-
-    fireEvent.click(budgetBox);
+    fireEvent.click(
+      within(pricingRegion).getByRole("checkbox", {
+        name: /Wedding Budget Planner/i,
+      })
+    );
     expect(within(pricingRegion).getByTestId("total-idr-price")).toHaveTextContent(
       "Rp178.000"
     );
 
-    fireEvent.click(watermarkBox);
+    fireEvent.click(
+      within(pricingRegion).getByRole("checkbox", {
+        name: /Hapus Watermark/i,
+      })
+    );
     expect(within(pricingRegion).getByTestId("total-idr-price")).toHaveTextContent(
       "Rp213.000"
     );
 
-    fireEvent.click(conciergeBox);
+    fireEvent.click(
+      within(pricingRegion).getByRole("checkbox", {
+        name: /Jasa Terima Beres/i,
+      })
+    );
     expect(within(pricingRegion).getByTestId("total-idr-price")).toHaveTextContent(
       "Rp312.000"
     );
 
-    // Midtrans clarity & CTA
     expect(within(pricingRegion).getByText("QRIS")).toBeInTheDocument();
     expect(
       within(pricingRegion).getByText("Virtual Account")
@@ -471,7 +443,6 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
       "/dashboard?template=classic-paper&addons=wedding-budget-planner,remove-watermark,jasa-terima-beres"
     );
 
-    // Selecting a Template from the catalog updates calculator base price
     const catalogRegion = screen.getByRole("region", {
       name: /Katalog Template Kurasi/i,
     });
@@ -508,6 +479,170 @@ describe("Seam 2: Editorial Landing Page & Interactive Showcase", () => {
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText("Adans Organizer")).toBeInTheDocument();
     expect(container.textContent ?? "").not.toMatch(
+      /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
+    );
+  });
+
+  it("prevents double-charging by auto-unchecking and disabling overlapping add-ons when Bundle Hemat Nikah is selected", async () => {
+    const pageElement = await PlatformHomePage();
+    render(pageElement);
+
+    const pricingRegion = screen.getByRole("region", {
+      name: /Harga Transparan/i,
+    });
+
+    const plannerBox = within(pricingRegion).getByRole("checkbox", {
+      name: /^Wedding Budget Planner/i,
+    });
+    const watermarkBox = within(pricingRegion).getByRole("checkbox", {
+      name: /^Hapus Watermark/i,
+    });
+    const bundleBox = within(pricingRegion).getByRole("checkbox", {
+      name: /^Bundle Hemat Nikah/i,
+    });
+
+    fireEvent.click(plannerBox);
+    fireEvent.click(watermarkBox);
+    expect(within(pricingRegion).getByTestId("total-idr-price")).toHaveTextContent(
+      "Rp183.000"
+    );
+
+    fireEvent.click(bundleBox);
+    expect(plannerBox).not.toBeChecked();
+    expect(plannerBox).toBeDisabled();
+    expect(watermarkBox).not.toBeChecked();
+    expect(watermarkBox).toBeDisabled();
+    expect(within(pricingRegion).getByTestId("total-idr-price")).toHaveTextContent(
+      "Rp218.000"
+    );
+    expect(
+      within(pricingRegion).getByRole("link", {
+        name: /Lanjut Checkout Midtrans/i,
+      })
+    ).toHaveAttribute(
+      "href",
+      "/dashboard?template=modern-minimal&addons=bundle-hemat-nikah"
+    );
+  });
+
+  it("switches across all 4 Indonesian 3D Wedding concepts, opens the 3D gate, and appends live RSVP wishes", async () => {
+    vi.useRealTimers();
+    render(
+      <LandingShowcase
+        templates={THREE_TEMPLATES}
+        addons={[]}
+        invitationsBaseUrl="https://undangan.test"
+      />
+    );
+
+    const stage = screen.getByRole("region", {
+      name: /Pengalaman Preview 3D Indonesian Wedding/i,
+    });
+    expect(
+      within(stage).getByRole("heading", { name: "Adat Jawa Keraton" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(stage).getByRole("tab", { name: "Islami Elegan" }));
+    expect(
+      await within(stage).findByRole("heading", { name: "Islami Elegan Champagne" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(stage).getByRole("tab", { name: "Nusantara" }));
+    expect(
+      await within(stage).findByRole("heading", { name: "Adat Nusantara Songket" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(stage).getByRole("tab", { name: "Modern Luxury" }));
+    expect(
+      await within(stage).findByRole("heading", { name: "Modern Luxury Pendopo" })
+    ).toBeInTheDocument();
+
+    fireEvent.click(within(stage).getByRole("tab", { name: "Taman Tropis" }));
+    expect(
+      await within(stage).findByRole("heading", { name: "Taman Tropis Golden Hour" })
+    ).toBeInTheDocument();
+
+    // Open the 3D hinged gate
+    fireEvent.click(
+      within(stage).getByRole("button", { name: /Buka Undangan 3D/i })
+    );
+    expect(
+      within(stage).getAllByRole("button", { name: /Putar Ulang Pembuka 3D/i })
+        .length
+    ).toBeGreaterThanOrEqual(1);
+
+    // All 11 section jump controls available
+    expect(within(stage).getAllByRole("button", { name: /^\d{2}\./ }).length).toBe(11);
+
+    // Submit live RSVP simulation and confirm wish appears in Wedding Wishes
+    fireEvent.change(within(stage).getByLabelText(/Nama tamu preview RSVP/i), {
+      target: { value: "Rina Kartika" },
+    });
+    fireEvent.change(within(stage).getByLabelText(/Ucapan preview RSVP/i), {
+      target: { value: "Barakallah, semoga langgeng selalu!" },
+    });
+    fireEvent.click(
+      within(stage).getByRole("button", { name: /Kirim Simulasi RSVP/i })
+    );
+    expect(within(stage).getByText("Rina Kartika")).toBeInTheDocument();
+    expect(
+      within(stage).getByText("Barakallah, semoga langgeng selalu!")
+    ).toBeInTheDocument();
+    expect(stage.textContent ?? "").not.toMatch(
+      /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
+    );
+  });
+
+  it("renders the scroll-locked pinned 3D invitation walkthrough with chapter jumps, theme switcher, and WhatsApp CTA", () => {
+    render(
+      <LandingShowcase
+        templates={THREE_TEMPLATES}
+        addons={[]}
+        invitationsBaseUrl="https://undangan.test"
+      />
+    );
+
+    const scrollStage = screen.getByRole("region", {
+      name: /Pratinjau Scroll Undangan 3D/i,
+    });
+    expect(
+      within(scrollStage).getByRole("heading", {
+        name: /Jelajahi isi undangan 3D cukup dengan/i,
+      })
+    ).toBeInTheDocument();
+
+    // Switch theme chip inside pinned scroll preview (desktop + mobile render buttons)
+    const modernButtons = within(scrollStage).getAllByRole("button", {
+      name: "Modern Luxury",
+    });
+    fireEvent.click(modernButtons[0]!);
+    expect(modernButtons[0]).toHaveAttribute("aria-pressed", "true");
+
+    // Jump directly to RSVP & Amplop chapter stop
+    fireEvent.click(
+      within(scrollStage).getByRole("button", { name: /RSVP & Amplop/i })
+    );
+    expect(
+      within(scrollStage).getAllByText(/Kehadiran, doa restu & amplop digital/i)
+        .length
+    ).toBeGreaterThanOrEqual(1);
+
+    // Jump to Penutup
+    fireEvent.click(
+      within(scrollStage).getByRole("button", { name: /Penutup/i })
+    );
+    expect(
+      within(scrollStage).getAllByText(/Satu tautan untuk ratusan tamu/i).length
+    ).toBeGreaterThanOrEqual(1);
+
+    // Conversion CTAs present and zero emojis
+    expect(
+      within(scrollStage).getByRole("link", { name: /Coba Demo Penuh/i })
+    ).toHaveAttribute("href", "/preview/luxurious-javanese");
+    expect(
+      within(scrollStage).getByRole("link", { name: /Tanya Admin via WA/i })
+    ).toHaveAttribute("href", expect.stringContaining("https://wa.me/"));
+    expect(scrollStage.textContent ?? "").not.toMatch(
       /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
     );
   });

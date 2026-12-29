@@ -99,11 +99,11 @@ export function AdminImpersonateEditor({
   return (
     <div className="space-y-6 overflow-x-clip">
       <WiseScrollReveal>
-        <div className="flex flex-col gap-4 rounded-3xl border border-[#D8DFD4] bg-white p-5 shadow-[0_12px_28px_-20px_rgba(14,15,12,0.2)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 rounded-3xl border border-[#C8DDD0] bg-white p-5 shadow-[0_12px_28px_-20px_rgba(19,58,39,0.2)] lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2">
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3A4A41] transition-colors hover:text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Kembali ke Admin Console</span>
@@ -123,13 +123,13 @@ export function AdminImpersonateEditor({
               </Badge>
             </div>
 
-            <h1 className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-3xl">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-3xl">
               Bantu Edit: {contentData.groom.nickName} &amp;{" "}
               {contentData.bride.nickName}
             </h1>
-            <p className="text-xs text-[#3B4238]">
-              Pemilik: <strong className="text-[#0E0F0C]">{owner?.fullName || owner?.email || savedInvitation.userId}</strong>{" "}
-              &middot; Subdomain: <strong className="text-[#0E0F0C]">{savedInvitation.subdomain ?? "Draft"}</strong>
+            <p className="text-xs text-[#3A4A41]">
+              Pemilik: <strong className="text-[#101C15]">{owner?.fullName || owner?.email || savedInvitation.userId}</strong>{" "}
+              &middot; Subdomain: <strong className="text-[#101C15]">{savedInvitation.subdomain ?? "Draft"}</strong>
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export function AdminImpersonateEditor({
           className={`flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold ${
             feedback.type === "error"
               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-              : "border-[#9FE870] bg-[#EDFCE4] text-[#163300]"
+              : "border-[#8EE8B6] bg-[#D9F5E3] text-[#133A27]"
           }`}
         >
           {feedback.type === "success" ? (

@@ -125,7 +125,7 @@ export function BudgetPlannerView({
         <div>
           <Link
             href="/dashboard/addons"
-            className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3A4A41] transition-colors hover:text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Kembali ke Produk &amp; Add-on</span>
@@ -139,27 +139,27 @@ export function BudgetPlannerView({
             className="mx-auto max-w-3xl"
             innerClassName="rounded-3xl"
           >
-            <Card className="overflow-hidden border-[#D8DFD4] bg-white">
-              <CardHeader className="border-b border-[#163300] bg-[#163300] pb-6 text-white">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <Badge
-                    variant="blush"
-                    className="border-[#9FE870] bg-[#9FE870] text-[#163300]"
-                  >
-                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Add-on Terkunci</span>
-                  </Badge>
-                  <span className="font-display text-2xl font-extrabold text-[#9FE870] tabular-nums">
-                    {formatIdr(addonPrice)}
-                  </span>
-                </div>
-                <CardTitle className="mt-4 flex items-center gap-2.5 text-3xl uppercase text-white">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#9FE870] text-[#163300]">
-                    <Wallet className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span>Wedding Budget Planner</span>
-                </CardTitle>
-                <CardDescription className="max-w-2xl text-sm text-[#E8EBE6]">
+            <Card className="overflow-hidden border-[#C8DDD0] bg-white">
+            <CardHeader className="border-b border-[#133A27] bg-[#133A27] pb-6 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Badge
+                  variant="blush"
+                  className="border-[#FBCFE8] bg-[#FBCFE8] text-[#133A27]"
+                >
+                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Add-on Terkunci</span>
+                </Badge>
+                <span className="font-display text-2xl font-extrabold text-[#8EE8B6] tabular-nums">
+                  {formatIdr(addonPrice)}
+                </span>
+              </div>
+              <CardTitle className="mt-4 flex items-center gap-2.5 text-3xl uppercase text-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#FBCFE8] text-[#133A27]">
+                  <Wallet className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span>Wedding Budget Planner</span>
+              </CardTitle>
+              <CardDescription className="max-w-2xl text-sm text-[#E6EFE9]">
                   Kelola rencana anggaran pernikahan bersama pasangan dalam satu
                   workspace tersinkronisasi lintas ponsel dan laptop, lengkap
                   dengan perbandingan estimasi vs aktual serta ekspor CSV.
@@ -168,9 +168,9 @@ export function BudgetPlannerView({
 
               <CardContent className="space-y-4 pt-6">
                 <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4 text-sm text-[#101C15]">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#133A27]"
                       aria-hidden="true"
                     />
                     <span>
@@ -179,9 +179,9 @@ export function BudgetPlannerView({
                       kategori kustom.
                     </span>
                   </li>
-                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4 text-sm text-[#101C15]">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#133A27]"
                       aria-hidden="true"
                     />
                     <span>
@@ -189,9 +189,9 @@ export function BudgetPlannerView({
                       anggaran secara real-time.
                     </span>
                   </li>
-                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4 text-sm text-[#101C15]">
                     <FileSpreadsheet
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#133A27]"
                       aria-hidden="true"
                     />
                     <span>
@@ -199,9 +199,9 @@ export function BudgetPlannerView({
                       kapan saja.
                     </span>
                   </li>
-                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#D8DFD4] bg-[#F2F5F0] p-4 text-sm text-[#0E0F0C]">
+                  <li className="flex items-start gap-2.5 rounded-2xl border border-[#C8DDD0] bg-[#EFF6F1] p-4 text-sm text-[#101C15]">
                     <Sparkles
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#163300]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#133A27]"
                       aria-hidden="true"
                     />
                     <span>
@@ -212,7 +212,7 @@ export function BudgetPlannerView({
                 </ul>
               </CardContent>
 
-              <CardFooter className="flex-wrap justify-between gap-3 border-t border-[#D8DFD4] bg-[#F2F5F0]/75 pt-5">
+              <CardFooter className="flex-wrap justify-between gap-3 border-t border-[#C8DDD0] bg-[#EFF6F1]/75 pt-5">
                 <Link
                   href="/checkout?addon=wedding-budget-planner"
                   className={buttonClasses("primary", "lg")}
@@ -401,11 +401,11 @@ export function BudgetPlannerView({
   return (
     <div className="space-y-8 overflow-x-clip">
       <WiseScrollReveal>
-        <div className="flex flex-col gap-4 border-b border-[#D8DFD4] pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#C8DDD0] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-2">
             <Link
               href="/dashboard/addons"
-              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3B4238] transition-colors hover:text-[#163300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-1.5 rounded-full text-xs font-bold text-[#3A4A41] transition-colors hover:text-[#133A27] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Kembali ke Produk &amp; Add-on</span>
@@ -416,15 +416,15 @@ export function BudgetPlannerView({
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Entitlement Aktif</span>
               </Badge>
-              <span className="text-xs font-semibold text-[#3B4238] tabular-nums">
+              <span className="text-xs font-semibold text-[#3A4A41] tabular-nums">
                 {summary.totalItems} pos tercatat
               </span>
             </div>
 
-            <h1 className="font-display text-3xl font-extrabold tracking-tight uppercase text-[#0E0F0C] sm:text-4xl">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight uppercase text-[#101C15] sm:text-4xl">
               Wedding Budget Planner
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[#3B4238]">
+            <p className="max-w-2xl text-sm leading-relaxed text-[#3A4A41]">
               Pantau estimasi vs biaya aktual pernikahan Anda di seluruh
               perangkat dengan status pembayaran terstruktur.
             </p>
@@ -439,7 +439,7 @@ export function BudgetPlannerView({
                 className={buttonClasses("outline", "md")}
               >
                 <FileSpreadsheet
-                  className="h-4 w-4 text-[#163300]"
+                  className="h-4 w-4 text-[#133A27]"
                   aria-hidden="true"
                 />
                 <span>Buka Template Eksternal (Sheets / Notion)</span>
@@ -471,16 +471,16 @@ export function BudgetPlannerView({
             className="h-full"
             innerClassName="h-full rounded-3xl"
           >
-            <Card className="h-full border-[#D8DFD4] bg-white">
+            <Card className="h-full border-[#C8DDD0] bg-white">
               <CardHeader className="pb-2">
-                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#5D6658]">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#54685D]">
                   Total Estimasi
                 </CardDescription>
-                <CardTitle className="text-2xl font-extrabold text-[#0E0F0C] tabular-nums">
+                <CardTitle className="text-2xl font-extrabold text-[#101C15] tabular-nums">
                   {formatIdr(summary.totalEstimated)}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-[#3B4238]">
+              <CardContent className="text-xs text-[#3A4A41]">
                 Target anggaran dari seluruh kategori
               </CardContent>
             </Card>
@@ -494,16 +494,16 @@ export function BudgetPlannerView({
             className="h-full"
             innerClassName="h-full rounded-3xl"
           >
-            <Card className="h-full border-[#163300] bg-[#163300] text-white shadow-[0_18px_40px_-24px_rgba(22,51,0,0.65)]">
+            <Card className="h-full border-[#133A27] bg-[#133A27] text-white shadow-[0_18px_40px_-24px_rgba(19,58,39,0.65)]">
               <CardHeader className="pb-2">
-                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#9FE870]">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#FBCFE8]">
                   Realisasi Aktual
                 </CardDescription>
                 <CardTitle className="text-2xl font-extrabold text-white tabular-nums">
                   {formatIdr(summary.totalActual)}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-[#E8EBE6]">
+              <CardContent className="text-xs text-[#E6EFE9]">
                 Total biaya tercatat sudah keluar
               </CardContent>
             </Card>
@@ -517,22 +517,22 @@ export function BudgetPlannerView({
             className="h-full"
             innerClassName="h-full rounded-3xl"
           >
-            <Card className="h-full border-[#D8DFD4] bg-white">
+            <Card className="h-full border-[#C8DDD0] bg-white">
               <CardHeader className="pb-2">
-                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#5D6658]">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#54685D]">
                   Sisa / Selisih Anggaran
                 </CardDescription>
                 <CardTitle
                   className={`text-2xl font-extrabold tabular-nums ${
                     summary.remainingVariance < 0
                       ? "text-[#B91C1C]"
-                      : "text-[#163300]"
+                      : "text-[#133A27]"
                   }`}
                 >
                   {formatIdr(summary.remainingVariance)}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-[#3B4238]">
+              <CardContent className="text-xs text-[#3A4A41]">
                 {summary.remainingVariance < 0
                   ? "Melebihi estimasi awal"
                   : "Masih dalam batas estimasi"}
@@ -548,18 +548,18 @@ export function BudgetPlannerView({
             className="h-full"
             innerClassName="h-full rounded-3xl"
           >
-            <Card className="h-full border-[#9FE870] bg-[#EDFCE4]">
+            <Card className="h-full border-[#F9A8D4] bg-[#FDF2F6]">
               <CardHeader className="pb-2">
-                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#163300]">
+                <CardDescription className="text-xs font-bold uppercase tracking-wider text-[#9D174D]">
                   Status Pembayaran
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-1.5 text-xs tabular-nums">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#3B4238]">
+                  <span className="text-[#3A4A41]">
                     Belum ({summary.byStatus.belum.count})
                   </span>
-                  <span className="font-bold text-[#0E0F0C]">
+                  <span className="font-bold text-[#101C15]">
                     {formatIdr(summary.byStatus.belum.estimatedAmount)}
                   </span>
                 </div>
@@ -572,10 +572,10 @@ export function BudgetPlannerView({
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#163300]">
+                  <span className="text-[#133A27]">
                     Lunas ({summary.byStatus.lunas.count})
                   </span>
-                  <span className="font-bold text-[#163300]">
+                  <span className="font-bold text-[#133A27]">
                     {formatIdr(summary.byStatus.lunas.actualAmount)}
                   </span>
                 </div>
@@ -591,7 +591,7 @@ export function BudgetPlannerView({
           className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
             feedback.type === "error"
               ? "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
-              : "border-[#9FE870] bg-[#EDFCE4] text-[#163300]"
+              : "border-[#8EE8B6] bg-[#D9F5E3] text-[#133A27]"
           }`}
         >
           {feedback.message}
@@ -599,10 +599,10 @@ export function BudgetPlannerView({
       ) : null}
 
       {/* Add Budget Item Form */}
-      <Card className="border-[#D8DFD4]">
+      <Card className="border-[#C8DDD0]">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-xl uppercase">
-            <Plus className="h-4 w-4 text-[#163300]" aria-hidden="true" />
+            <Plus className="h-4 w-4 text-[#C81E56]" aria-hidden="true" />
             <span>Tambah Pos Anggaran (Budget Item)</span>
           </CardTitle>
           <CardDescription>
@@ -618,7 +618,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-category"
-                className="block text-xs font-bold text-[#0E0F0C]"
+                className="block text-xs font-bold text-[#101C15]"
               >
                 Kategori
               </label>
@@ -626,7 +626,7 @@ export function BudgetPlannerView({
                 id="budget-category"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                className="flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-white px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
               >
                 {DEFAULT_BUDGET_CATEGORIES.map((category) => (
                   <option key={category} value={category}>
@@ -641,7 +641,7 @@ export function BudgetPlannerView({
               <div className="space-y-1.5">
                 <label
                   htmlFor="budget-custom-category"
-                  className="block text-xs font-bold text-[#0E0F0C]"
+                  className="block text-xs font-bold text-[#101C15]"
                 >
                   Nama Kategori Kustom
                 </label>
@@ -658,7 +658,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5 lg:col-span-2">
               <label
                 htmlFor="budget-item-name"
-                className="block text-xs font-bold text-[#0E0F0C]"
+                className="block text-xs font-bold text-[#101C15]"
               >
                 Nama Pos / Vendor
               </label>
@@ -674,7 +674,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-estimated"
-                className="block text-xs font-bold text-[#0E0F0C]"
+                className="block text-xs font-bold text-[#101C15]"
               >
                 Estimasi (Rp)
               </label>
@@ -694,7 +694,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-actual"
-                className="block text-xs font-bold text-[#0E0F0C]"
+                className="block text-xs font-bold text-[#101C15]"
               >
                 Aktual (Rp)
               </label>
@@ -714,7 +714,7 @@ export function BudgetPlannerView({
             <div className="space-y-1.5">
               <label
                 htmlFor="budget-status"
-                className="block text-xs font-bold text-[#0E0F0C]"
+                className="block text-xs font-bold text-[#101C15]"
               >
                 Status
               </label>
@@ -724,7 +724,7 @@ export function BudgetPlannerView({
                 onChange={(e) =>
                   setStatus(e.target.value as BudgetPaymentStatus)
                 }
-                className="flex h-10 w-full rounded-xl border border-[#D8DFD4] bg-white px-3 text-sm text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300] focus-visible:ring-offset-2"
+                className="flex h-10 w-full rounded-xl border border-[#C8DDD0] bg-white px-3 text-sm text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27] focus-visible:ring-offset-2"
               >
                 <option value="belum">Belum</option>
                 <option value="dp">DP</option>
@@ -743,7 +743,7 @@ export function BudgetPlannerView({
       </Card>
 
       {/* Budget Items Table */}
-      <Card className="border-[#D8DFD4]">
+      <Card className="border-[#C8DDD0]">
         <CardHeader>
           <CardTitle className="text-xl uppercase">
             Daftar Pos Anggaran
@@ -755,7 +755,7 @@ export function BudgetPlannerView({
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D8DFD4] bg-[#F2F5F0] px-6 py-10 text-center text-sm text-[#3B4238]">
+            <div className="rounded-2xl border border-dashed border-[#C8DDD0] bg-[#EFF6F1] px-6 py-10 text-center text-sm text-[#3A4A41]">
               Belum ada pos anggaran tercatat. Mulai tambahkan kebutuhan
               pernikahan pertama Anda di formulir atas.
             </div>
@@ -763,7 +763,7 @@ export function BudgetPlannerView({
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#D8DFD4] text-xs font-bold uppercase tracking-wider text-[#5D6658]">
+                  <tr className="border-b border-[#C8DDD0] text-xs font-bold uppercase tracking-wider text-[#54685D]">
                     <th className="py-3 pr-4">Kategori</th>
                     <th className="py-3 pr-4">Nama Pos</th>
                     <th className="py-3 pr-4 text-right">Estimasi</th>
@@ -772,7 +772,7 @@ export function BudgetPlannerView({
                     <th className="py-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D8DFD4]">
+                <tbody className="divide-y divide-[#C8DDD0]">
                   {items.map((item) => {
                     const isEditing = editingId === item.id && editDraft !== null;
                     const isBusy = busyItemId === item.id;
@@ -781,9 +781,9 @@ export function BudgetPlannerView({
                     return (
                       <tr
                         key={item.id}
-                        className="align-middle transition-colors hover:bg-[#F2F5F0]/60"
+                        className="align-middle transition-colors hover:bg-[#EFF6F1]/60"
                       >
-                        <td className="py-3 pr-4 font-semibold text-[#0E0F0C]">
+                        <td className="py-3 pr-4 font-semibold text-[#101C15]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit kategori"
@@ -800,7 +800,7 @@ export function BudgetPlannerView({
                             item.category
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-[#0E0F0C]">
+                        <td className="py-3 pr-4 text-[#101C15]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit nama pos"
@@ -817,7 +817,7 @@ export function BudgetPlannerView({
                             item.itemName
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-right tabular-nums text-[#3B4238]">
+                        <td className="py-3 pr-4 text-right tabular-nums text-[#3A4A41]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit estimasi"
@@ -836,7 +836,7 @@ export function BudgetPlannerView({
                             formatIdr(item.estimatedAmount)
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-right font-bold tabular-nums text-[#0E0F0C]">
+                        <td className="py-3 pr-4 text-right font-bold tabular-nums text-[#101C15]">
                           {isEditing ? (
                             <Input
                               aria-label="Edit aktual"
@@ -866,7 +866,7 @@ export function BudgetPlannerView({
                                   status: e.target.value as BudgetPaymentStatus,
                                 })
                               }
-                              className="h-9 rounded-xl border border-[#D8DFD4] bg-white px-2.5 text-xs font-bold text-[#0E0F0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#163300]"
+                              className="h-9 rounded-xl border border-[#C8DDD0] bg-white px-2.5 text-xs font-bold text-[#101C15] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#133A27]"
                             >
                               <option value="belum">Belum</option>
                               <option value="dp">DP</option>
