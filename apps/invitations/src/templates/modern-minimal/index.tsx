@@ -2,8 +2,7 @@
 
 import type { InvitationTemplateProps } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
-import { Pause, Volume2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { InvitationExperienceShell } from "@/components/invitation-experience-shell";
 import { AmbientParticles, Section3DReveal } from "@/lib/motion-3d";
 import { CoupleSection } from "./sections/Couple";
 import { CoverSection } from "./sections/Cover";
@@ -35,37 +34,36 @@ export function ModernMinimalTemplate(props: InvitationTemplateProps) {
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
   const coupleLabel = `${data.groom.nickName} & ${data.bride.nickName}`;
 
-  async function toggleAudio() {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    try {
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-    }
-  }
-
   return (
-    <div id="top" className="min-h-dvh bg-zinc-100 sm:py-6">
-      <motion.main
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
-        className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip border-x border-zinc-200 bg-white text-zinc-900 shadow-[0_0_50px_rgba(24,24,27,0.06)]"
-      >
+    <InvitationExperienceShell
+      data={data}
+      activeSections={activeSections}
+      guestName={guestName}
+      theme={{
+        motif: "minimal",
+        kicker: "Undangan Pernikahan",
+        backdropBg: "#221E1A",
+        doorBg: "#211C18",
+        doorBorder: "#D9BF87",
+        accentBright: "#E7CFA0",
+        buttonBg: "#292421",
+        buttonText: "#FAF5EC",
+        dockBg: "rgba(33,28,24,0.92)",
+        dockBorder: "rgba(231,207,160,0.34)",
+        dockText: "#F7F1E8",
+        dockAccent: "#E7CFA0",
+        glow: "rgba(231,207,160,0.22)",
+      }}
+    >
+      <div id="top" className="min-h-dvh sm:py-6">
+        <motion.main
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
+          className="relative mx-auto min-h-dvh w-full max-w-[460px] overflow-x-clip border border-zinc-200/80 bg-white text-zinc-900 shadow-[0_32px_72px_-24px_rgba(0,0,0,0.55)] sm:rounded-[28px]"
+        >
         <AmbientParticles variant="minimal" />
 
         {activeSections.cover ? (
@@ -127,31 +125,9 @@ export function ModernMinimalTemplate(props: InvitationTemplateProps) {
             </p>
           ) : null}
         </footer>
-
-        {data.musicUrl ? (
-          <>
-            <audio ref={audioRef} src={data.musicUrl} loop preload="none" />
-            <div className="sticky bottom-5 z-20 flex justify-end px-4 pb-2 pointer-events-none">
-              <button
-                type="button"
-                onClick={toggleAudio}
-                aria-pressed={isPlaying}
-                aria-label={
-                  isPlaying ? "Jeda musik latar" : "Putar musik latar"
-                }
-                className="pointer-events-auto inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-zinc-300 bg-white/95 text-zinc-900 shadow-md backdrop-blur transition-colors hover:border-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-              >
-                {isPlaying ? (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </>
-        ) : null}
-      </motion.main>
-    </div>
+        </motion.main>
+      </div>
+    </InvitationExperienceShell>
   );
 }
 

@@ -2,8 +2,7 @@
 
 import type { InvitationTemplateProps } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
-import { Pause, Volume2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { InvitationExperienceShell } from "@/components/invitation-experience-shell";
 import { AmbientParticles, Section3DReveal } from "@/lib/motion-3d";
 import { resolveNextSectionHref } from "@/lib/template-helpers";
 import { CrimsonRoseDivider, GothicCornerTracery } from "./ornaments";
@@ -26,37 +25,36 @@ export function RomanticGothicTemplate(props: InvitationTemplateProps) {
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
   const coupleLabel = `${data.groom.nickName} & ${data.bride.nickName}`;
 
-  async function toggleAudio() {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    try {
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-    }
-  }
-
   return (
-    <div id="top" className="min-h-dvh bg-[#0C0A0D] sm:py-6">
-      <motion.main
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
-        className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip border-x border-[#382832] bg-[#141115] text-[#F4ECEB] shadow-[0_16px_64px_rgba(0,0,0,0.68)]"
-      >
+    <InvitationExperienceShell
+      data={data}
+      activeSections={activeSections}
+      guestName={guestName}
+      theme={{
+        motif: "gothic",
+        kicker: "Resepsi Malam · Joglo–Bali",
+        backdropBg: "#0D090B",
+        doorBg: "#1A1014",
+        doorBorder: "#D9AE68",
+        accentBright: "#EED6A8",
+        buttonBg: "#7A283A",
+        buttonText: "#FAF3EA",
+        dockBg: "rgba(26,16,20,0.92)",
+        dockBorder: "rgba(217,174,104,0.38)",
+        dockText: "#F4ECEB",
+        dockAccent: "#EED6A8",
+        glow: "rgba(122,40,58,0.32)",
+      }}
+    >
+      <div id="top" className="min-h-dvh sm:py-6">
+        <motion.main
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
+          className="relative mx-auto min-h-dvh w-full max-w-[460px] overflow-x-clip border border-[#3E2B35] bg-[#141115] text-[#F4ECEB] shadow-[0_32px_72px_-24px_rgba(0,0,0,0.78)] sm:rounded-[28px]"
+        >
         <AmbientParticles variant="minimal" />
 
         {activeSections.cover ? (
@@ -123,31 +121,9 @@ export function RomanticGothicTemplate(props: InvitationTemplateProps) {
             </p>
           ) : null}
         </footer>
-
-        {data.musicUrl ? (
-          <>
-            <audio ref={audioRef} src={data.musicUrl} loop preload="none" />
-            <div className="pointer-events-none sticky bottom-5 z-20 flex justify-end px-4 pb-2">
-              <button
-                type="button"
-                onClick={toggleAudio}
-                aria-pressed={isPlaying}
-                aria-label={
-                  isPlaying ? "Jeda musik latar" : "Putar musik latar"
-                }
-                className="pointer-events-auto inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#D68F86]/75 bg-[#261C24]/95 text-[#F4ECEB] shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur transition-colors hover:bg-[#8B2635] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D68F86] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141115]"
-              >
-                {isPlaying ? (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </>
-        ) : null}
-      </motion.main>
-    </div>
+        </motion.main>
+      </div>
+    </InvitationExperienceShell>
   );
 }
 

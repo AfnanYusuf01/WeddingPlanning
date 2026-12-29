@@ -3,6 +3,7 @@
 import type { InvitationData } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { useIsGateClosed } from "@/components/invitation-experience-shell";
 import { Tilt3DFrame } from "@/lib/motion-3d";
 
 interface CoverSectionProps {
@@ -30,6 +31,7 @@ export function CoverSection({
   nextSectionHref,
 }: CoverSectionProps) {
   const reduceMotion = useReducedMotion();
+  const gateClosed = useIsGateClosed();
   const firstEvent = data.events[0];
   const displayGuest = guestName?.trim() || "Bapak/Ibu/Saudara/i";
 
@@ -99,7 +101,7 @@ export function CoverSection({
             Kepada Yth.
           </p>
           <p className="mt-1.5 font-serif text-xl font-semibold text-zinc-900">
-            {displayGuest}
+            {gateClosed ? "\u00A0" : displayGuest}
           </p>
           <p className="mt-1 text-[11px] text-zinc-500">
             Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di
@@ -111,7 +113,7 @@ export function CoverSection({
           href={nextSectionHref}
           className="inline-flex items-center justify-center gap-2 border border-zinc-900 bg-zinc-900 px-6 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-white transition-transform hover:scale-105 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
         >
-          <span>Buka Undangan</span>
+          <span>Gulir ke Acara</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>

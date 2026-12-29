@@ -23,7 +23,7 @@ export const DUMMY_INVITATION_DATA: InvitationData = {
     {
       id: "akad-nikah",
       title: "Akad Nikah",
-      date: "2026-12-20",
+      date: "2027-02-20",
       startTime: "08:00 WIB",
       endTime: "10:00 WIB",
       venueName: "Masjid Al-Ikhlas Dharmawangsa",
@@ -33,7 +33,7 @@ export const DUMMY_INVITATION_DATA: InvitationData = {
     {
       id: "resepsi",
       title: "Resepsi Pernikahan",
-      date: "2026-12-20",
+      date: "2027-02-20",
       startTime: "11:30 WIB",
       endTime: "14:00 WIB",
       venueName: "Glasshouse Kemang",
@@ -42,10 +42,10 @@ export const DUMMY_INVITATION_DATA: InvitationData = {
     },
   ],
   gallery: [
-    "/images/gallery-1.svg",
-    "/images/gallery-2.svg",
-    "/images/gallery-3.svg",
-    "/images/gallery-4.svg",
+    "/images/invitations-3d/modern-minimal.jpg",
+    "/images/invitations-3d/classic-paper.jpg",
+    "/images/invitations-3d/javanese-royal.jpg",
+    "/images/invitations-3d/tropical-garden.jpg",
   ],
   gifts: [
     {

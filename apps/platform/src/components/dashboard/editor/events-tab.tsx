@@ -30,7 +30,7 @@ export function EventsTab({ data, onChange }: EventsTabProps) {
     const newEvent: InvitationEvent = {
       id: `acara-${Date.now()}-${data.events.length + 1}`,
       title: `Acara ${data.events.length + 1}`,
-      date: data.events[0]?.date ?? "2026-12-20",
+      date: data.events[0]?.date ?? "2027-02-20",
       startTime: "10:00 WIB",
       endTime: "12:00 WIB",
       venueName: "",

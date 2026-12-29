@@ -3,6 +3,7 @@
 import type { InvitationData } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { useIsGateClosed } from "@/components/invitation-experience-shell";
 import { Tilt3DFrame } from "@/lib/motion-3d";
 import {
   formatIndonesianDate,
@@ -22,6 +23,7 @@ export function CoverSection({
   nextSectionHref,
 }: CoverSectionProps) {
   const reduceMotion = useReducedMotion();
+  const gateClosed = useIsGateClosed();
   const firstEvent = data.events[0];
   const displayGuest = guestName?.trim() || "Bapak/Ibu/Saudara/i";
   const initials = getCoupleInitials(data.groom.nickName, data.bride.nickName);
@@ -35,7 +37,9 @@ export function CoverSection({
         <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#7D4E4D]">
           The Wedding Of
         </p>
-        <p className="font-script text-4xl text-[#7D4E4D]">{initials}</p>
+        <p className="font-script text-4xl text-[#7D4E4D]">
+          {gateClosed ? "\u00A0" : initials}
+        </p>
         <LovelisseRibbonCrest />
       </div>
 
@@ -99,7 +103,7 @@ export function CoverSection({
             Kepada Yth.
           </p>
           <p className="mt-1.5 font-serif text-xl font-semibold text-[#2C1E1E]">
-            {displayGuest}
+            {gateClosed ? "\u00A0" : displayGuest}
           </p>
           <p className="mt-1 text-[11px] text-[#6E5352]">
             Tanpa mengurangi rasa hormat, kami mengundang Anda menghadiri momen
@@ -111,7 +115,7 @@ export function CoverSection({
           href={nextSectionHref}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7D4E4D] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-transform hover:scale-105 hover:bg-[#663E3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D4E4D] focus-visible:ring-offset-2"
         >
-          <span>Buka Undangan</span>
+          <span>Gulir ke Acara</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>

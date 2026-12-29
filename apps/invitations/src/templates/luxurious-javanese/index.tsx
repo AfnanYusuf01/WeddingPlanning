@@ -2,8 +2,7 @@
 
 import type { InvitationTemplateProps } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
-import { Pause, Volume2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { InvitationExperienceShell } from "@/components/invitation-experience-shell";
 import { AmbientParticles, Section3DReveal } from "@/lib/motion-3d";
 import { resolveNextSectionHref } from "@/lib/template-helpers";
 import { GoldenTruntumDivider } from "./ornaments";
@@ -26,37 +25,36 @@ export function LuxuriousJavaneseTemplate(props: InvitationTemplateProps) {
     isPreview = false,
   } = props;
   const shouldReduceMotion = useReducedMotion();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
   const coupleLabel = `${data.groom.nickName} & ${data.bride.nickName}`;
 
-  async function toggleAudio() {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    try {
-      await audio.play();
-      setIsPlaying(true);
-    } catch {
-      setIsPlaying(false);
-    }
-  }
-
   return (
-    <div id="top" className="min-h-dvh bg-[#E6EFF1] sm:py-6">
-      <motion.main
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
-        className="relative mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip border-x border-[#D8BB83]/50 bg-[#FAFEFF] text-[#1E2A2F] shadow-[0_14px_48px_rgba(30,42,47,0.12)]"
-      >
+    <InvitationExperienceShell
+      data={data}
+      activeSections={activeSections}
+      guestName={guestName}
+      theme={{
+        motif: "porcelain",
+        kicker: "Keraton Porselen & Emas · Surakarta",
+        backdropBg: "#1D282D",
+        doorBg: "#212E34",
+        doorBorder: "#DEC07D",
+        accentBright: "#F3DFA9",
+        buttonBg: "#1E2A2F",
+        buttonText: "#FAFEFF",
+        dockBg: "rgba(30,42,47,0.92)",
+        dockBorder: "rgba(222,192,125,0.42)",
+        dockText: "#FAFEFF",
+        dockAccent: "#F3DFA9",
+        glow: "rgba(222,192,125,0.24)",
+      }}
+    >
+      <div id="top" className="min-h-dvh sm:py-6">
+        <motion.main
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45 }}
+          className="relative mx-auto min-h-dvh w-full max-w-[460px] overflow-x-clip border border-[#D8BB83]/60 bg-[#FAFEFF] text-[#1E2A2F] shadow-[0_32px_72px_-24px_rgba(0,0,0,0.58)] sm:rounded-[28px]"
+        >
         <AmbientParticles variant="vintage" />
 
         {activeSections.cover ? (
@@ -119,31 +117,9 @@ export function LuxuriousJavaneseTemplate(props: InvitationTemplateProps) {
             </p>
           ) : null}
         </footer>
-
-        {data.musicUrl ? (
-          <>
-            <audio ref={audioRef} src={data.musicUrl} loop preload="none" />
-            <div className="pointer-events-none sticky bottom-5 z-20 flex justify-end px-4 pb-2">
-              <button
-                type="button"
-                onClick={toggleAudio}
-                aria-pressed={isPlaying}
-                aria-label={
-                  isPlaying ? "Jeda musik latar" : "Putar musik latar"
-                }
-                className="pointer-events-auto inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#D8BB83] bg-[#1E2A2F] text-[#FAFEFF] shadow-md backdrop-blur transition-colors hover:bg-[#2E3F46] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E2A2F] focus-visible:ring-offset-2"
-              >
-                {isPlaying ? (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                )}
-              </button>
-            </div>
-          </>
-        ) : null}
-      </motion.main>
-    </div>
+        </motion.main>
+      </div>
+    </InvitationExperienceShell>
   );
 }
 

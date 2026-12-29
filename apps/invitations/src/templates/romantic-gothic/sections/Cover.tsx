@@ -3,6 +3,7 @@
 import type { InvitationData } from "@adans/shared";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
+import { useIsGateClosed } from "@/components/invitation-experience-shell";
 import { Tilt3DFrame } from "@/lib/motion-3d";
 import {
   formatIndonesianDate,
@@ -26,6 +27,7 @@ export function CoverSection({
   nextSectionHref,
 }: CoverSectionProps) {
   const reduceMotion = useReducedMotion();
+  const gateClosed = useIsGateClosed();
   const firstEvent = data.events[0];
   const displayGuest = guestName?.trim() || "Bapak/Ibu/Saudara/i";
   const initials = getCoupleInitials(data.groom.nickName, data.bride.nickName);
@@ -45,7 +47,9 @@ export function CoverSection({
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D68F86]">
           The Wedding Of
         </p>
-        <p className="font-script text-4xl text-[#F4ECEB]">{initials}</p>
+        <p className="font-script text-4xl text-[#F4ECEB]">
+          {gateClosed ? "\u00A0" : initials}
+        </p>
         <CrimsonRoseDivider />
       </div>
 
@@ -105,7 +109,7 @@ export function CoverSection({
             Kepada Yth.
           </p>
           <p className="mt-1.5 font-serif text-xl font-semibold text-[#F4ECEB]">
-            {displayGuest}
+            {gateClosed ? "\u00A0" : displayGuest}
           </p>
           <p className="mt-1 text-[11px] leading-relaxed text-[#C4B2B0]">
             Di bawah naungan malam yang penuh kasih, kami mengundang Anda untuk
@@ -117,7 +121,7 @@ export function CoverSection({
           href={nextSectionHref}
           className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D68F86]/55 bg-[#8B2635] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F4ECEB] shadow-[0_10px_28px_rgba(139,38,53,0.45)] transition-transform hover:scale-105 hover:bg-[#9E2A3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D68F86] focus-visible:ring-offset-2 focus-visible:ring-offset-[#141115]"
         >
-          <span>Buka Undangan</span>
+          <span>Gulir ke Acara</span>
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
