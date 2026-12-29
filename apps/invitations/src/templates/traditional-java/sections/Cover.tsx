@@ -31,14 +31,14 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#EFE9E4] px-5 py-10 text-center sm:px-6"
+      className="perspective-1200 relative flex min-h-[82dvh] flex-col justify-between overflow-hidden bg-[#EFE9E4] px-5 pt-6 pb-20 text-center sm:px-6"
     >
-      <div className="relative z-10 space-y-2.5">
-        <JavaneseGununganCrest className="mx-auto h-16 w-14 text-[#3B1F0D]" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5A574E]">
+      <div className="relative z-10 space-y-1.5">
+        <JavaneseGununganCrest className="mx-auto h-11 w-10 text-[#3B1F0D]" />
+        <p className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-[#5A574E]">
           The Wedding Of
         </p>
-        <p className="font-script text-3xl text-[#3B1F0D]">
+        <p className="font-script text-2xl text-[#3B1F0D]">
           {gateClosed ? "\u00A0" : initials}
         </p>
         <BatikKawungDivider />
@@ -48,8 +48,8 @@ export function CoverSection({
       <Tilt3DFrame
         intensity={9}
         sheenColor="rgba(197,155,95,0.24)"
-        className="relative z-10 my-6"
-        innerClassName="relative space-y-5 rounded-t-[130px] rounded-b-2xl border-2 border-[#3B1F0D] bg-[#EFE9E4] px-4 py-7 shadow-[0_24px_48px_-24px_rgba(59,31,13,0.34)]"
+        className="relative z-10 my-4"
+        innerClassName="relative space-y-4 rounded-t-[130px] rounded-b-2xl border-2 border-[#3B1F0D] bg-[#EFE9E4] px-4 py-5 shadow-[0_24px_48px_-24px_rgba(59,31,13,0.34)]"
       >
         <div
           aria-hidden="true"
@@ -59,7 +59,7 @@ export function CoverSection({
         {data.coverImageUrl ? (
           <div
             style={{ transform: "translateZ(26px)" }}
-            className="relative z-10 mx-auto w-44 overflow-hidden rounded-t-full border-2 border-[#3B1F0D] bg-[#D8CFC9] p-2 shadow-md sm:w-48"
+            className="relative z-10 mx-auto w-36 overflow-hidden rounded-t-full border-2 border-[#3B1F0D] bg-[#D8CFC9] p-1.5 shadow-md sm:w-40"
           >
             <img
               src={data.coverImageUrl}
@@ -71,24 +71,24 @@ export function CoverSection({
 
         <div
           style={{ transform: "translateZ(34px)" }}
-          className="relative z-10 space-y-2"
+          className="relative z-10 space-y-1.5"
         >
-          <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#3B1F0D] sm:text-5xl">
+          <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#3B1F0D]">
             {data.groom.nickName}{" "}
-            <span className="font-script text-3xl font-normal text-[#8E6A34] sm:text-4xl">
+            <span className="font-script text-3xl font-normal text-[#8E6A34]">
               &amp;
             </span>{" "}
             {data.bride.nickName}
           </h1>
           {firstEvent ? (
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#5A574E] tabular-nums">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#5A574E] tabular-nums">
               {formatIndonesianDate(firstEvent.date)}
             </p>
           ) : null}
         </div>
       </Tilt3DFrame>
 
-      <div className="relative z-10 space-y-5">
+      <div className="relative z-10 space-y-3.5">
         <motion.div
           animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
           transition={
@@ -100,15 +100,15 @@ export function CoverSection({
                   ease: "easeInOut",
                 }
           }
-          className="mx-auto max-w-xs rounded-2xl border border-[#3B1F0D]/40 bg-[#D8CFC9]/75 px-5 py-4 shadow-sm"
+          className="mx-auto max-w-xs rounded-2xl border border-[#3B1F0D]/40 bg-[#D8CFC9]/75 px-4 py-3 shadow-sm"
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5A574E]">
+          <p className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#5A574E]">
             Kepada Yth.
           </p>
-          <p className="mt-1.5 font-serif text-xl font-semibold text-[#3B1F0D]">
+          <p className="mt-1 font-serif text-lg font-semibold text-[#3B1F0D]">
             {gateClosed ? "\u00A0" : displayGuest}
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#5A574E]">
+          <p className="mt-1 text-[10.5px] leading-relaxed text-[#5A574E]">
             Dengan memohon rahmat Tuhan Yang Maha Esa, kami mengundang Anda
             untuk menghadiri hari bahagia kami.
           </p>

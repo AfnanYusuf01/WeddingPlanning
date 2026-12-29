@@ -31,7 +31,7 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#F7FAF8] px-5 py-11 text-center sm:px-6"
+      className="perspective-1200 relative flex min-h-[680px] flex-col justify-between overflow-hidden bg-[#F7FAF8] px-5 py-6 text-center sm:px-6 sm:py-7"
     >
       <div style={{ transform: "translateZ(36px)" }}>
         <BotanicalCornerSprig position="top-left" />
@@ -52,13 +52,13 @@ export function CoverSection({
       <Tilt3DFrame
         intensity={9}
         sheenColor="rgba(45,90,71,0.18)"
-        className="relative z-10 my-7"
-        innerClassName="space-y-5 rounded-t-[130px] rounded-b-3xl border border-[#C4D9CB] bg-white/80 px-4 py-7 shadow-[0_24px_48px_-26px_rgba(45,90,71,0.28)]"
+        className="relative z-10 my-3.5"
+        innerClassName="space-y-3.5 rounded-t-[110px] rounded-b-3xl border border-[#C4D9CB] bg-white/80 px-4 py-4 shadow-[0_24px_48px_-26px_rgba(45,90,71,0.28)]"
       >
         {data.coverImageUrl ? (
           <div
             style={{ transform: "translateZ(26px)" }}
-            className="mx-auto w-48 overflow-hidden rounded-t-full border border-[#C4D9CB] bg-white p-2.5 shadow-md sm:w-52"
+            className="mx-auto w-32 overflow-hidden rounded-t-full border border-[#C4D9CB] bg-white p-1.5 shadow-md sm:w-36"
           >
             <img
               src={data.coverImageUrl}
@@ -84,7 +84,7 @@ export function CoverSection({
         </div>
       </Tilt3DFrame>
 
-      <div className="relative z-10 space-y-5">
+      <div className="relative z-10 space-y-3">
         <motion.div
           animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
           transition={
@@ -96,7 +96,7 @@ export function CoverSection({
                   ease: "easeInOut",
                 }
           }
-          className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#C4D9CB] bg-[#E2EDE6]/85 px-5 py-4 shadow-sm"
+          className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#C4D9CB] bg-[#E2EDE6]/85 px-4 py-3 shadow-sm"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2D5A47]">
             Kepada Yth.

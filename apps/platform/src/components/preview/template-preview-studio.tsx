@@ -180,9 +180,9 @@ export function TemplatePreviewStudio({
         />
       </div>
 
-      {/* Compact Editorial Top Toolbar — Cleanly Grouped */}
-      <header className="sticky top-0 z-30 shrink-0 border-b border-[#E2C17A]/20 bg-[#140F0D]/88 px-3 py-2 backdrop-blur-md sm:px-5">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 xl:flex-nowrap">
+      {/* Compact Editorial Top Toolbar — Guaranteed Single Line on Desktop 1440px */}
+      <header className="sticky top-0 z-30 shrink-0 border-b border-[#E2C17A]/20 bg-[#140F0D]/88 px-3 py-2 backdrop-blur-md sm:px-4">
+        <div className="mx-auto flex max-w-[1680px] flex-wrap items-center justify-between gap-1.5 xl:flex-nowrap xl:gap-2">
           {/* Group 1: Back + Template Switcher */}
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <Link
@@ -220,7 +220,7 @@ export function TemplatePreviewStudio({
                       `/preview/${encodeURIComponent(event.target.value)}${queryString}`
                     );
                   }}
-                  className="max-w-[165px] cursor-pointer truncate bg-transparent font-editorial text-[12px] font-semibold text-[#FAF3EA] focus-visible:outline-none sm:max-w-[210px] [&>option]:bg-[#1B1511] [&>option]:text-[#FAF3EA]"
+                  className="max-w-[235px] cursor-pointer truncate bg-transparent font-editorial text-[12px] font-semibold text-[#FAF3EA] focus-visible:outline-none sm:max-w-[175px] 2xl:max-w-[210px] [&>option]:bg-[#1B1511] [&>option]:text-[#FAF3EA]"
                 >
                   {allTemplates.map((item) => (
                     <option key={item.id} value={item.slug}>
@@ -255,7 +255,7 @@ export function TemplatePreviewStudio({
                 value={guestName}
                 onChange={(event) => setGuestName(event.target.value)}
                 placeholder="Nama tamu..."
-                className="w-36 bg-transparent font-editorial text-[11.5px] font-medium text-[#FAF3EA] placeholder:text-[#A99D90] focus-visible:outline-none"
+                className="w-28 bg-transparent font-editorial text-[11.5px] font-medium text-[#FAF3EA] placeholder:text-[#A99D90] focus-visible:outline-none 2xl:w-36"
               />
             </div>
 
@@ -337,7 +337,7 @@ export function TemplatePreviewStudio({
               </div>
 
               <ul className="mt-3 space-y-1.5">
-                {INCLUDED_HIGHLIGHTS.map((item) => (
+                {INCLUDED_HIGHLIGHTS.map((item, idx) => (
                   <li
                     key={item}
                     className="flex items-start gap-2 font-editorial text-[11.5px] text-[#E4DAD0]"
@@ -347,7 +347,11 @@ export function TemplatePreviewStudio({
                       strokeWidth={2}
                       aria-hidden="true"
                     />
-                    <span>{item}</span>
+                    <span>
+                      {idx === 0 && template.slug === "classic-paper"
+                        ? "Amplop segel lilin 3D interaktif"
+                        : item}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -414,7 +418,9 @@ export function TemplatePreviewStudio({
                 <span>Konsultasi via WhatsApp</span>
               </a>
               <p className="text-center font-editorial text-[10.5px] leading-snug text-[#B3A698]">
-                Klik &ldquo;Buka Undangan&rdquo; di dalam layar untuk melihat pintu 3D.
+                {template.slug === "classic-paper"
+                  ? 'Klik "Buka Undangan" untuk membuka amplop segel lilin.'
+                  : 'Klik "Buka Undangan" di dalam layar untuk melihat pintu 3D.'}
               </p>
             </div>
           </aside>

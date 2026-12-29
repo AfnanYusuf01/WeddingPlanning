@@ -31,7 +31,7 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[#FAF5F2] px-5 py-11 text-center sm:px-6"
+      className="perspective-1200 relative flex min-h-[680px] flex-col justify-between overflow-hidden bg-[#FAF5F2] px-5 py-6 text-center sm:px-6 sm:py-7"
     >
       <div className="relative z-10 space-y-2.5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#7D4E4D]">
@@ -47,18 +47,18 @@ export function CoverSection({
       <Tilt3DFrame
         intensity={9}
         sheenColor="rgba(200,162,124,0.22)"
-        className="relative z-10 my-7"
-        innerClassName="space-y-5 rounded-t-[140px] rounded-b-3xl border border-[#E5D5CB] bg-white/90 px-5 py-8 shadow-[0_24px_48px_-24px_rgba(125,78,77,0.24)]"
+        className="relative z-10 my-3.5"
+        innerClassName="space-y-3.5 rounded-t-[114px] rounded-b-3xl border border-[#E5D5CB] bg-white/90 px-4 py-4 shadow-[0_24px_48px_-24px_rgba(125,78,77,0.24)]"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-t-[130px] rounded-b-2xl border border-[#C8A27C]/40"
+          className="pointer-events-none absolute inset-1.5 rounded-t-[108px] rounded-b-2xl border border-[#C8A27C]/40"
         />
 
         {data.coverImageUrl ? (
           <div
             style={{ transform: "translateZ(26px)" }}
-            className="mx-auto w-44 overflow-hidden rounded-t-full border border-[#E5D5CB] bg-[#FAF5F2] p-2 shadow-sm sm:w-48"
+            className="mx-auto w-32 overflow-hidden rounded-t-full border border-[#E5D5CB] bg-[#FAF5F2] p-1.5 shadow-sm sm:w-36"
           >
             <img
               src={data.coverImageUrl}
@@ -85,7 +85,7 @@ export function CoverSection({
         </div>
       </Tilt3DFrame>
 
-      <div className="relative z-10 space-y-5">
+      <div className="relative z-10 space-y-3">
         <motion.div
           animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
           transition={
@@ -97,7 +97,7 @@ export function CoverSection({
                   ease: "easeInOut",
                 }
           }
-          className="mx-auto max-w-xs rounded-3xl border border-[#E5D5CB] bg-[#F3EAE5]/90 px-5 py-4 shadow-xs"
+          className="mx-auto max-w-xs rounded-3xl border border-[#E5D5CB] bg-[#F3EAE5]/90 px-4 py-3 shadow-xs"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7D4E4D]">
             Kepada Yth.

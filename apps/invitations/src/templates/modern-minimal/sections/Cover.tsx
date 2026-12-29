@@ -38,9 +38,9 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between bg-white px-5 py-10 text-center sm:px-6"
+      className="perspective-1200 relative flex min-h-[680px] flex-col justify-between bg-white px-5 py-7 text-center sm:px-6 sm:py-8"
     >
-      <div className="space-y-4">
+      <div className="space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
           The Wedding Of
         </p>
@@ -51,13 +51,13 @@ export function CoverSection({
       <Tilt3DFrame
         intensity={9}
         sheenColor="rgba(255,255,255,0.45)"
-        className="my-7"
-        innerClassName="space-y-6 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 px-4 py-7 shadow-[0_24px_48px_-28px_rgba(24,24,27,0.22)]"
+        className="my-4"
+        innerClassName="space-y-4 rounded-3xl border border-zinc-200/80 bg-zinc-50/40 px-4 py-5 shadow-[0_24px_48px_-28px_rgba(24,24,27,0.22)]"
       >
         {data.coverImageUrl ? (
           <div
             style={{ transform: "translateZ(24px)" }}
-            className="mx-auto w-48 overflow-hidden rounded-t-full border border-zinc-200 bg-white p-2 shadow-md sm:w-52"
+            className="mx-auto w-36 overflow-hidden rounded-t-full border border-zinc-200 bg-white p-1.5 shadow-md sm:w-40"
           >
             <img
               src={data.coverImageUrl}
@@ -67,8 +67,8 @@ export function CoverSection({
           </div>
         ) : null}
 
-        <div style={{ transform: "translateZ(34px)" }} className="space-y-2">
-          <h1 className="font-serif text-5xl font-medium tracking-tight text-zinc-900">
+        <div style={{ transform: "translateZ(34px)" }} className="space-y-1.5">
+          <h1 className="font-serif text-4xl font-medium tracking-tight text-zinc-900 sm:text-[42px]">
             {data.groom.nickName}{" "}
             <span className="font-script text-4xl font-normal text-zinc-500">
               &amp;
@@ -83,7 +83,7 @@ export function CoverSection({
         </div>
       </Tilt3DFrame>
 
-      <div className="space-y-5">
+      <div className="space-y-3.5">
         <motion.div
           animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
           transition={
@@ -95,7 +95,7 @@ export function CoverSection({
                   ease: "easeInOut",
                 }
           }
-          className="mx-auto max-w-xs border border-zinc-200 bg-zinc-50/90 px-5 py-4 shadow-sm"
+          className="mx-auto max-w-xs border border-zinc-200 bg-zinc-50/90 px-4 py-3 shadow-sm"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
             Kepada Yth.

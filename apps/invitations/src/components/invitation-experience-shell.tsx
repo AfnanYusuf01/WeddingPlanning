@@ -311,10 +311,10 @@ export function InvitationExperienceShell({
         <audio ref={audioRef} src={data.musicUrl} loop preload="none" />
       ) : null}
 
-      {/* Sleek Floating Navigation & Music Dock — always accessible, never covers cards */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-3.5 z-30 flex justify-center px-3">
+      {/* Sleek Floating Navigation & Music Dock — fits cleanly inside 320px–390px without clipping */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex justify-center px-2">
         <div
-          className="pointer-events-auto inline-flex max-w-full items-center gap-1 rounded-full border px-2 py-1.5 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.52)] backdrop-blur-md"
+          className="pointer-events-auto inline-flex max-w-[calc(100%-16px)] items-center gap-0.5 rounded-full border px-1.5 py-1 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.52)] backdrop-blur-md"
           style={{
             backgroundColor: theme.dockBg,
             borderColor: theme.dockBorder,
@@ -327,7 +327,7 @@ export function InvitationExperienceShell({
               onClick={handleReplayGate}
               aria-label="Tampilkan ulang sampul pembuka"
               title="Buka ulang pintu pembuka 3D"
-              className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2"
+              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2"
               style={{ color: theme.dockAccent }}
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -340,15 +340,15 @@ export function InvitationExperienceShell({
               <a
                 key={item.href}
                 href={item.href}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium whitespace-nowrap transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 sm:px-3"
+                className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2 text-[10.5px] font-medium whitespace-nowrap transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 sm:px-2.5"
                 style={{ color: theme.dockText }}
               >
                 <Icon
-                  className="h-3.5 w-3.5 shrink-0"
+                  className="h-3 w-3 shrink-0"
                   style={{ color: theme.dockAccent }}
                   aria-hidden="true"
                 />
-                <span className="hidden min-[380px]:inline">{item.label}</span>
+                <span className="hidden min-[340px]:inline">{item.label}</span>
               </a>
             );
           })}
@@ -359,7 +359,7 @@ export function InvitationExperienceShell({
               onClick={toggleAudio}
               aria-pressed={isPlaying}
               aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
-              className="ml-0.5 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2"
+              className="ml-0.5 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2"
               style={{
                 backgroundColor: isPlaying ? theme.dockAccent : "transparent",
                 borderColor: theme.dockAccent,

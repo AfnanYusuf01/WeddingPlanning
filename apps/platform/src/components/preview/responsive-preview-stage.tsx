@@ -248,7 +248,7 @@ export function DeviceViewportControls({
   ];
 
   return (
-    <div className={cn("flex flex-wrap items-center justify-center gap-1.5 sm:gap-2", className)}>
+    <div className={cn("flex shrink-0 items-center justify-center gap-1.5 sm:flex-nowrap", className)}>
       <div
         role="group"
         aria-label="Pilih ukuran layar preview"
@@ -278,7 +278,7 @@ export function DeviceViewportControls({
         })}
       </div>
 
-      <div className="hidden items-center gap-1 rounded-full border border-[#FAF3EA]/14 bg-[#231B16] px-2.5 py-1 lg:inline-flex">
+      <div className="hidden items-center gap-1 rounded-full border border-[#FAF3EA]/14 bg-[#231B16] px-2 py-1 2xl:inline-flex">
         <Laptop className="h-3.5 w-3.5 text-[#E2C17A]" aria-hidden="true" />
         <label htmlFor={deviceSelectId} className="sr-only">
           Pilih preset perangkat
@@ -293,7 +293,7 @@ export function DeviceViewportControls({
               controller.applyPreset(value as DevicePresetKey);
             }
           }}
-          className="cursor-pointer bg-transparent font-editorial text-[11.5px] font-medium text-[#FAF3EA] focus-visible:outline-none [&>option]:bg-[#1B1511] [&>option]:text-[#FAF3EA]"
+          className="cursor-pointer bg-transparent font-editorial text-[11px] font-medium text-[#FAF3EA] focus-visible:outline-none [&>option]:bg-[#1B1511] [&>option]:text-[#FAF3EA]"
         >
           {DEVICE_PRESETS.map((preset) => (
             <option key={preset.key} value={preset.key}>
@@ -327,7 +327,7 @@ export function DeviceViewportControls({
           onChange={(event) =>
             controller.handleSliderChange(Number(event.target.value))
           }
-          className="h-1 w-14 cursor-pointer appearance-none rounded-full bg-[#FAF3EA]/22 accent-[#E2C17A] xl:w-20"
+          className="h-1 w-14 cursor-pointer appearance-none rounded-full bg-[#FAF3EA]/22 accent-[#E2C17A] xl:w-16"
         />
         <span
           data-testid="preview-width-readout"
@@ -379,7 +379,7 @@ export function ResizableIframeCanvas({
     <div
       ref={controller.stageRef}
       className={cn(
-        "relative flex min-h-0 flex-1 items-center justify-center overflow-x-auto overflow-y-hidden p-3 sm:p-5 lg:p-6",
+        "relative flex min-h-0 flex-1 items-center justify-center overflow-x-auto overflow-y-hidden p-0 sm:p-5 lg:p-6",
         variant === "modal" && "rounded-3xl border border-[#E2C17A]/20 bg-[#140F0D] shadow-inner",
         controller.isDragging && "select-none",
         className
@@ -416,14 +416,14 @@ export function ResizableIframeCanvas({
             width: controller.frameCssWidth,
           }}
           className={cn(
-            "relative box-content max-w-full overflow-hidden bg-[#1D1714] shadow-[0_38px_88px_-24px_rgba(0,0,0,0.84),0_0_0_1px_rgba(226,193,122,0.34)]",
+            "relative max-w-full overflow-hidden bg-[#1D1714] sm:box-content sm:shadow-[0_38px_88px_-24px_rgba(0,0,0,0.84),0_0_0_1px_rgba(226,193,122,0.34)]",
             isPhoneShape &&
-              "rounded-[40px] border-[7px] border-[#1F1916] sm:rounded-[44px] sm:border-[8px]",
-            isTabletShape && "rounded-[28px] border-[7px] border-[#1F1916]",
+              "rounded-none border-0 sm:rounded-[44px] sm:border-[8px] sm:border-[#1F1916]",
+            isTabletShape && "rounded-[26px] border-[7px] border-[#1F1916]",
             !isPhoneShape &&
               !isTabletShape &&
               "rounded-[18px] border border-[#E2C17A]/34",
-            controller.isFullDesktop && "min-w-0 flex-1 box-border",
+            controller.isFullDesktop && "box-border min-w-0 flex-1",
             !controller.isDragging &&
               "transition-[width,border-radius] duration-200 motion-reduce:transition-none"
           )}
@@ -432,7 +432,7 @@ export function ResizableIframeCanvas({
           {isPhoneShape ? (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-2 left-1/2 z-20 h-[11px] w-[58px] -translate-x-1/2 rounded-full bg-[#0C0908] shadow-[0_1px_0_rgba(255,255,255,0.08)]"
+              className="pointer-events-none absolute top-2 left-1/2 z-20 hidden h-[11px] w-[58px] -translate-x-1/2 rounded-full bg-[#0C0908] shadow-[0_1px_0_rgba(255,255,255,0.08)] sm:block"
             />
           ) : null}
 
@@ -468,10 +468,10 @@ export function ResizableIframeCanvas({
                 "relative z-10 block w-full bg-transparent",
                 variant === "studio"
                   ? isPhoneShape
-                    ? "h-[min(764px,calc(100dvh-118px))] min-h-[520px]"
+                    ? "h-[calc(100dvh-132px)] min-h-[540px] sm:h-[min(764px,calc(100dvh-118px))]"
                     : isTabletShape
-                      ? "h-[calc(100dvh-114px)] min-h-[560px]"
-                      : "h-[calc(100dvh-134px)] min-h-[540px]"
+                      ? "h-[calc(100dvh-136px)] min-h-[540px]"
+                      : "h-[calc(100dvh-142px)] min-h-[540px]"
                   : "h-[520px] sm:h-[580px]",
                 controller.isDragging && "pointer-events-none"
               )}

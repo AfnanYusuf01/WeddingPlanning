@@ -35,7 +35,7 @@ export function CoverSection({
   return (
     <section
       aria-label="Sampul Undangan"
-      className="perspective-1200 relative flex min-h-[88dvh] flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.14),_transparent_56%),linear-gradient(180deg,_#FAF3EE_0%,_#F2E5DC_100%)] px-5 py-11 text-center sm:px-6"
+      className="perspective-1200 relative flex min-h-[680px] flex-col justify-between overflow-hidden bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.14),_transparent_56%),linear-gradient(180deg,_#FAF3EE_0%,_#F2E5DC_100%)] px-5 py-6 text-center sm:px-6 sm:py-7"
     >
       <div style={{ transform: "translateZ(30px)" }}>
         <SongketCornerMedallion position="top-left" />
@@ -57,14 +57,14 @@ export function CoverSection({
       <Tilt3DFrame
         intensity={9}
         sheenColor="rgba(212,175,55,0.28)"
-        className="relative z-10 my-7"
-        innerClassName="relative rounded-t-[136px] rounded-b-3xl border border-[#D4AF37]/60 bg-[#F2E5DC]/90 p-2 shadow-[0_26px_52px_-26px_rgba(74,34,29,0.34)]"
+        className="relative z-10 my-3.5"
+        innerClassName="relative rounded-t-[114px] rounded-b-3xl border border-[#D4AF37]/60 bg-[#F2E5DC]/90 p-1.5 shadow-[0_26px_52px_-26px_rgba(74,34,29,0.34)]"
       >
-        <div className="space-y-5 rounded-t-[128px] rounded-b-2xl border border-[#A05A4F]/35 bg-[#FFFBF8]/95 px-4 py-7">
+        <div className="space-y-3.5 rounded-t-[108px] rounded-b-2xl border border-[#A05A4F]/35 bg-[#FFFBF8]/95 px-4 py-4">
           {data.coverImageUrl ? (
             <div
               style={{ transform: "translateZ(26px)" }}
-              className="mx-auto w-48 overflow-hidden rounded-t-full border-2 border-[#D4AF37]/65 bg-[#FAF3EE] p-2 shadow-md sm:w-52"
+              className="mx-auto w-32 overflow-hidden rounded-t-full border-2 border-[#D4AF37]/65 bg-[#FAF3EE] p-1.5 shadow-md sm:w-36"
             >
               <img
                 src={data.coverImageUrl}
@@ -91,7 +91,7 @@ export function CoverSection({
         </div>
       </Tilt3DFrame>
 
-      <div className="relative z-10 space-y-5">
+      <div className="relative z-10 space-y-3">
         <motion.div
           animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
           transition={
@@ -103,7 +103,7 @@ export function CoverSection({
                   ease: "easeInOut",
                 }
           }
-          className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#D4AF37]/55 bg-[#FFFBF8]/92 px-5 py-4 shadow-sm"
+          className="mx-auto max-w-xs rounded-t-3xl rounded-b-2xl border border-[#D4AF37]/55 bg-[#FFFBF8]/92 px-4 py-3 shadow-sm"
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8F4A40]">
             Kepada Yth.
