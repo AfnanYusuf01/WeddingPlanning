@@ -568,6 +568,219 @@ export function SectionCurveDivider({
 }
 
 /**
+ * Scroll-scrubbed horizontal editorial ribbon — glides directly with vertical scroll
+ * momentum in alternating directions so every transition band feels physically alive.
+ */
+export function ScrollVelocityDrift({
+  items,
+  direction = "left",
+  bgColor = "#143328",
+  textColor = "#E6C987",
+  borderColor = "rgba(230,201,135,0.22)",
+  className,
+}: {
+  items: readonly string[];
+  direction?: "left" | "right";
+  bgColor?: string;
+  textColor?: string;
+  borderColor?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const x = useTransform(
+    smooth,
+    [0, 1],
+    direction === "left" ? [40, -180] : [-180, 40]
+  );
+
+  const repeated = [...items, ...items, ...items];
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn("relative overflow-hidden border-y py-3.5 select-none", className)}
+      style={{
+        backgroundColor: bgColor,
+        borderColor,
+        color: textColor,
+      }}
+    >
+      <motion.div
+        style={mounted && !reduceMotion ? { x } : undefined}
+        className="flex w-max items-center gap-9 whitespace-nowrap will-change-transform"
+      >
+        {repeated.map((label, idx) => (
+          <span
+            key={`${label}-${idx}`}
+            className="inline-flex items-center gap-9 font-editorial text-[11px] font-medium tracking-[0.26em] uppercase"
+          >
+            <span>{label}</span>
+            <span
+              className="h-1.5 w-1.5 rotate-45"
+              style={{ backgroundColor: textColor, opacity: 0.72 }}
+            />
+          </span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked settling wrapper — smoothly brings cards and editorial blocks into
+ * alignment as they cross the lower viewport, reversing fluidly when scrolling back up.
+ */
+export function ScrollDepthReveal({
+  children,
+  yFrom = 36,
+  xFrom = 0,
+  scaleFrom = 0.94,
+  rotateXFrom = 0,
+  minOpacity = 0.45,
+  className,
+}: {
+  children: ReactNode;
+  yFrom?: number;
+  xFrom?: number;
+  scaleFrom?: number;
+  rotateXFrom?: number;
+  minOpacity?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 96%", "start 58%"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const y = useTransform(smooth, [0, 1], [yFrom, 0]);
+  const x = useTransform(smooth, [0, 1], [xFrom, 0]);
+  const scale = useTransform(smooth, [0, 1], [scaleFrom, 1]);
+  const rotateX = useTransform(smooth, [0, 1], [rotateXFrom, 0]);
+  const opacity = useTransform(smooth, [0, 1], [minOpacity, 1]);
+
+  const active = mounted && !reduceMotion;
+
+  return (
+    <div
+      ref={ref}
+      className={cn(rotateXFrom !== 0 && "perspective-1200", className)}
+    >
+      <motion.div
+        style={
+          active
+            ? {
+                y,
+                ...(xFrom !== 0 ? { x } : {}),
+                scale,
+                ...(rotateXFrom !== 0 ? { rotateX } : {}),
+                opacity,
+              }
+            : undefined
+        }
+        className="h-full w-full will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked geometric hairline ornament — subtly rotates and drifts vertically
+ * with page scroll inside dark or feature bands for quiet spatial depth.
+ */
+export function ScrollGeometricDial({
+  color = "rgba(226,193,122,0.38)",
+  size = 68,
+  turns = 90,
+  className,
+}: {
+  color?: string;
+  size?: number;
+  turns?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const rotate = useTransform(smooth, [0, 1], [0, turns]);
+  const y = useTransform(smooth, [0, 1], [18, -22]);
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      className={cn("pointer-events-none select-none", className)}
+    >
+      <motion.svg
+        width={size}
+        height={size}
+        viewBox="0 0 80 80"
+        fill="none"
+        style={mounted && !reduceMotion ? { rotate, y } : undefined}
+        className="will-change-transform"
+      >
+        <rect
+          x="18"
+          y="18"
+          width="44"
+          height="44"
+          stroke={color}
+          strokeWidth="1"
+          transform="rotate(45 40 40)"
+        />
+        <circle cx="40" cy="40" r="24" stroke={color} strokeWidth="0.75" strokeDasharray="3 4" />
+        <circle cx="40" cy="40" r="3" fill={color} />
+      </motion.svg>
+    </div>
+  );
+}
+
+/**
  * Pure-CSS infinite marquee ribbon showcasing Indonesian wedding themes & capabilities.
  */
 export function OrnamentalMarquee({

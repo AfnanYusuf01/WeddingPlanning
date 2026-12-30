@@ -71,9 +71,11 @@ describe("Direct New-Tab Preview Studio & Unified Top Navbar Device Bar", () => 
     expect(heroLink).toHaveAttribute("href", "/preview/modern-minimal");
     expect(heroLink).toHaveAttribute("target", "_blank");
 
-    const spotlightLink = screen.getByRole("link", { name: /Coba langsung/i });
-    expect(spotlightLink).toHaveAttribute("href", "/preview/modern-minimal");
-    expect(spotlightLink).toHaveAttribute("target", "_blank");
+    const scrollDemoLink = screen.getByRole("link", {
+      name: /Coba Demo Penuh/i,
+    });
+    expect(scrollDemoLink).toHaveAttribute("href", "/preview/floral-garden");
+    expect(scrollDemoLink).toHaveAttribute("target", "_blank");
 
     const catalogRegion = screen.getByRole("region", {
       name: /Katalog Template/i,

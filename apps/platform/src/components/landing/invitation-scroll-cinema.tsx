@@ -29,7 +29,7 @@ import {
 } from "./indonesian-3d-ornaments";
 import { Invitation3DSections } from "./invitation-3d-sections";
 import { buildWhatsAppConsultUrl } from "./landing-data";
-import { EDITORIAL_EASE } from "./motion-primitives";
+import { EDITORIAL_EASE, SectionCurveDivider } from "./motion-primitives";
 
 export interface InvitationScrollCinemaProps {
   onSelectTemplate: (slug: string) => void;
@@ -354,7 +354,7 @@ export function InvitationScrollCinema({
         ref={trackRef}
         className={cn(
           "relative",
-          reduceMotion ? "h-auto py-12" : "h-[360vh] lg:h-[420vh]"
+          reduceMotion ? "h-auto py-12" : "h-[260vh] lg:h-[300vh]"
         )}
       >
         <div
@@ -365,14 +365,24 @@ export function InvitationScrollCinema({
               : "sticky top-[70px] h-[calc(100dvh-70px)] overflow-hidden lg:top-[76px] lg:h-[calc(100dvh-76px)]"
           )}
         >
-          {/* Ambient radial theater glow */}
+          {/* Ambient radial theater glow tracking scroll progress */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-out"
             style={{
-              background: `radial-gradient(48% 52% at 32% 52%, ${activeConcept.palette.glow}, transparent 75%)`,
+              background: `radial-gradient(50% 54% at ${28 + progress * 14}% ${48 + Math.sin(progress * Math.PI) * 10}%, ${activeConcept.palette.glow}, transparent 75%)`,
+              transform: `scale(${1 + progress * 0.14})`,
             }}
           />
+          <span
+            aria-hidden="true"
+            className="font-lining pointer-events-none absolute right-10 bottom-14 hidden font-serif text-[220px] leading-none font-medium text-[#E7C882]/[0.045] italic select-none transition-transform duration-150 ease-out lg:block"
+            style={{
+              transform: `translate3d(0, ${(0.5 - progress) * 70}px, 0)`,
+            }}
+          >
+            {String(activeChapterIndex + 1).padStart(2, "0")}
+          </span>
 
           {/* ================= DESKTOP LAYOUT (lg+) ================= */}
           <div className="relative z-10 mx-auto hidden h-full max-w-[1320px] flex-col justify-between px-10 py-6 lg:flex xl:px-12 xl:py-8">
@@ -381,9 +391,7 @@ export function InvitationScrollCinema({
               <div>
                 <p className="inline-flex items-center gap-2 font-editorial text-[10.5px] font-medium tracking-[0.24em] text-[#E7C882] uppercase">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    Pratinjau Scroll 3D &mdash; Undangan Bergulir Dulu Sebelum Halaman Lanjut
-                  </span>
+                  <span>01 &mdash; Demo Interaktif 3D</span>
                 </p>
                 <h2 className="mt-1.5 font-serif text-[36px] leading-[1.04] font-medium tracking-[-0.02em] xl:text-[44px]">
                   Jelajahi isi undangan 3D cukup dengan{" "}
@@ -602,7 +610,7 @@ export function InvitationScrollCinema({
               <div className="flex items-center justify-between gap-2">
                 <p className="inline-flex items-center gap-1.5 font-editorial text-[9.5px] font-semibold tracking-[0.2em] text-[#E7C882] uppercase">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  <span>Pratinjau Scroll 3D</span>
+                  <span>01 &mdash; Demo 3D</span>
                 </p>
                 <span className="font-lining font-editorial text-[10px] font-semibold text-[#E7C882] tabular-nums">
                   {activeChapterIndex + 1}/{CINEMA_CHAPTERS.length} &middot;{" "}
@@ -727,6 +735,13 @@ export function InvitationScrollCinema({
           </div>
         </div>
       </div>
+
+      <SectionCurveDivider
+        variant="arch"
+        topColor="#111618"
+        fillColor="#FAF5EC"
+        strokeColor="rgba(231,200,130,0.45)"
+      />
     </section>
   );
 }

@@ -2,18 +2,15 @@
 
 import type { Product } from "@adans/shared";
 import { useState } from "react";
-import { DashboardTour } from "./dashboard-tour";
 import { EditorialHero } from "./editorial-hero";
 import { EditorialNavbar } from "./editorial-navbar";
 import { FaqAndFooter } from "./faq-and-footer";
 import { FeaturesShowcase } from "./features-showcase";
 import { HowItWorks } from "./how-it-works";
+import { InvitationScrollCinema } from "./invitation-scroll-cinema";
 import { InvitationShowcase } from "./invitation-showcase";
 import { DEFAULT_WHATSAPP_NUMBER } from "./landing-data";
-import { LoveStoryTimeline } from "./love-story-timeline";
 import { PricingCalculator } from "./pricing-calculator";
-import { TrustSection } from "./trust-section";
-import { ValueProposition } from "./value-proposition";
 
 export interface LandingShowcaseProps {
   templates: Product[];
@@ -40,21 +37,17 @@ export function LandingShowcase({
           templates={templates}
           whatsappNumber={whatsappNumber}
         />
+        <InvitationScrollCinema
+          onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
+          whatsappNumber={whatsappNumber}
+        />
         <InvitationShowcase
           templates={templates}
           onSelectTemplate={(slug) => setSelectedTemplateSlug(slug)}
           whatsappNumber={whatsappNumber}
         />
-        <LoveStoryTimeline />
-        <ValueProposition />
         <FeaturesShowcase />
-        <DashboardTour />
-        <HowItWorks />
-        <TrustSection
-          templateCount={templates.length}
-          whatsappNumber={whatsappNumber}
-          defaultPreviewSlug={defaultPreviewSlug}
-        />
+        <HowItWorks whatsappNumber={whatsappNumber} />
         <PricingCalculator
           templates={templates}
           addons={addons}

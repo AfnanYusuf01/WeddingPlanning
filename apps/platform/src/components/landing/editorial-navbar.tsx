@@ -1,16 +1,16 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { ScrollProgressRail } from "./motion-primitives";
+import { EDITORIAL_EASE, ScrollProgressRail } from "./motion-primitives";
 
 const NAV_LINKS = [
+  { href: "#video-preview", label: "Demo 3D" },
   { href: "#katalog", label: "Katalog" },
-  { href: "#cerita-cinta", label: "Cerita" },
   { href: "#fitur", label: "Fitur" },
-  { href: "#dasbor", label: "Dasbor" },
   { href: "#cara-kerja", label: "Cara Kerja" },
   { href: "#harga", label: "Harga" },
   { href: "#faq", label: "FAQ" },
@@ -34,9 +34,15 @@ export function BrandMonogram({ inverted = false }: { inverted?: boolean }) {
 
 export function EditorialNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D8B872]/22 bg-[#16110E]/92 text-[#F8F1E6] backdrop-blur-md">
+    <motion.header
+      initial={reduceMotion ? false : { y: -12, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.62, delay: 0.06, ease: EDITORIAL_EASE }}
+      className="sticky top-0 z-40 border-b border-[#D8B872]/22 bg-[#16110E]/92 text-[#F8F1E6] backdrop-blur-md"
+    >
       <nav
         aria-label="Navigasi utama"
         className="mx-auto flex h-[70px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:h-[76px] sm:px-8 lg:px-12"
@@ -130,6 +136,6 @@ export function EditorialNavbar() {
         </div>
       ) : null}
       <ScrollProgressRail />
-    </header>
+    </motion.header>
   );
 }

@@ -13,6 +13,8 @@ import {
 import {
   MagneticButton,
   ScrollApertureCurtain,
+  ScrollDepthReveal,
+  ScrollScenePlane,
   SectionCurveDivider,
   StaggerSlide,
   TextMaskReveal,
@@ -31,7 +33,8 @@ export function FaqAndFooter({
     target: closingRef,
     offset: ["start end", "end end"],
   });
-  const closingScale = useTransform(closingProgress, [0, 1], [1.14, 1.0]);
+  const closingScale = useTransform(closingProgress, [0, 1], [1.18, 1.0]);
+  const closingY = useTransform(closingProgress, [0, 1], [-36, 18]);
   const [openIds, setOpenIds] = useState<string[]>(() =>
     FAQ_ENTRIES.filter((entry) => entry.defaultOpen).map((entry) => entry.id)
   );
@@ -59,10 +62,10 @@ export function FaqAndFooter({
           fillColor="#F2E4E1"
           strokeColor="rgba(116,60,73,0.28)"
         />
-        <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 sm:px-8 sm:py-26 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-16 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.78fr_1.22fr] lg:items-start lg:gap-14 lg:px-12 lg:py-22">
           <div className="lg:sticky lg:top-28">
             <p className="font-editorial text-[11px] font-medium tracking-[0.26em] text-[#743C49] uppercase">
-              10 &mdash; Tanya Jawab
+              06 &mdash; Tanya Jawab
             </p>
             <h2 className="mt-4 font-serif text-[38px] leading-[1.03] font-medium tracking-[-0.02em] sm:text-[48px]">
               Jawaban jelas sebelum{" "}
@@ -87,13 +90,19 @@ export function FaqAndFooter({
           </div>
 
           <div className="divide-y divide-[#292421]/14 border-y border-[#292421]/14">
-            {FAQ_ENTRIES.map((entry) => {
+            {FAQ_ENTRIES.map((entry, idx) => {
               const isOpen = openIds.includes(entry.id);
               const buttonId = `faq-btn-${entry.id}`;
               const panelId = `faq-panel-${entry.id}`;
 
               return (
-                <div key={entry.id}>
+                <ScrollScenePlane
+                  key={entry.id}
+                  xRange={[idx % 2 === 0 ? 18 : -10, 0]}
+                  opacityRange={[0.6, 1]}
+                  offset={["start 96%", "start 70%"]}
+                >
+                <div>
                   <button
                     type="button"
                     id={buttonId}
@@ -130,6 +139,7 @@ export function FaqAndFooter({
                     </motion.div>
                   ) : null}
                 </div>
+                </ScrollScenePlane>
               );
             })}
           </div>
@@ -149,15 +159,15 @@ export function FaqAndFooter({
           height={756}
           alt="Meja resepsi kayu jati di dalam Pendopo Joglo dengan tenun gading, anggrek bulan, dan lentera kuningan bercahaya lilin"
           loading="lazy"
-          style={reduceMotion ? undefined : { scale: closingScale }}
-          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[72%_50%] brightness-[0.9] sm:object-center"
+          style={reduceMotion ? undefined : { scale: closingScale, y: closingY }}
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-[72%_50%] brightness-[0.9] will-change-transform sm:object-center"
         />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#231E1B]/96 via-[#292421]/84 to-[#292421]/45"
         />
 
-        <div className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-26 lg:px-12 lg:py-28">
           <div className="max-w-[640px]">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-[#B69A72]" />
@@ -213,6 +223,7 @@ export function FaqAndFooter({
       </ScrollApertureCurtain>
 
       <footer className="border-t border-[#F6F1E9]/10 bg-[#1F1B18] px-5 py-16 text-[13px] text-[#C9C0B5] sm:px-8 lg:px-12">
+        <ScrollDepthReveal yFrom={24} scaleFrom={0.98} minOpacity={0.65}>
         <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
@@ -233,23 +244,18 @@ export function FaqAndFooter({
             </p>
             <ul className="mt-4 space-y-2.5 font-editorial">
               <li>
+                <a href="#video-preview" className="hover:text-[#F6F1E9]">
+                  Demo Interaktif 3D
+                </a>
+              </li>
+              <li>
                 <a href="#katalog" className="hover:text-[#F6F1E9]">
                   Katalog Desain
                 </a>
               </li>
               <li>
-                <a href="#cerita-cinta" className="hover:text-[#F6F1E9]">
-                  Kisah Cinta
-                </a>
-              </li>
-              <li>
-                <a href="#keunggulan" className="hover:text-[#F6F1E9]">
-                  Keunggulan
-                </a>
-              </li>
-              <li>
                 <a href="#fitur" className="hover:text-[#F6F1E9]">
-                  Fitur Lengkap
+                  Fitur &amp; Keunggulan
                 </a>
               </li>
               <li>
@@ -311,6 +317,7 @@ export function FaqAndFooter({
             </ul>
           </div>
         </div>
+        </ScrollDepthReveal>
 
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 border-t border-[#F6F1E9]/10 pt-6 font-editorial text-[12px] text-[#C9C0B5]/75">
           <span>&copy; 2026 Adans Organizer. Seluruh hak cipta dilindungi.</span>

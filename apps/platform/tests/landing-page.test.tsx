@@ -77,7 +77,7 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders editorial navigation, hero with WhatsApp & preview CTAs, strategic sections, and live debounced Subdomain checker", async () => {
+  it("renders focused marketing navigation, hero CTAs, 7 streamlined sections, and live debounced Subdomain checker", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = typeof input === "string" ? input : input.toString();
       const parsed = new URL(url, "http://localhost:3000");
@@ -117,8 +117,11 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
-    // Editorial navbar links
     const nav = screen.getByRole("navigation", { name: /Navigasi utama/i });
+    expect(within(nav).getByRole("link", { name: "Demo 3D" })).toHaveAttribute(
+      "href",
+      "#video-preview"
+    );
     expect(within(nav).getByRole("link", { name: "Katalog" })).toHaveAttribute(
       "href",
       "#katalog"
@@ -126,10 +129,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     expect(within(nav).getByRole("link", { name: "Fitur" })).toHaveAttribute(
       "href",
       "#fitur"
-    );
-    expect(within(nav).getByRole("link", { name: "Dasbor" })).toHaveAttribute(
-      "href",
-      "#dasbor"
     );
     expect(within(nav).getByRole("link", { name: "Cara Kerja" })).toHaveAttribute(
       "href",
@@ -148,7 +147,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       "/login"
     );
 
-    // Hero headline, explore CTA, WhatsApp contact CTA, and preview link
     expect(
       screen.getByRole("heading", { level: 1, name: /Beri tamu alasan untuk/i })
     ).toBeInTheDocument();
@@ -166,12 +164,12 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     expect(heroPreviewLink).toHaveAttribute("href", "/preview/modern-minimal");
     expect(heroPreviewLink).toHaveAttribute("target", "_blank");
 
-    // Strategic conversion sections present
+    // Focused core marketing sections present; bloated/off-topic sections removed
     expect(
-      screen.getByRole("region", { name: /Perjalanan Kisah Cinta/i })
+      screen.getByRole("region", { name: /Pratinjau Scroll Undangan 3D/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: /Keunggulan Adans Organizer/i })
+      screen.getByRole("region", { name: /Katalog Template Kurasi/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("region", { name: /Fitur dan Manfaat Undangan/i })
@@ -180,27 +178,30 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       screen.getByRole("region", { name: /Cara Kerja Pemesanan/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("region", { name: /Komitmen Kualitas dan Transparansi/i })
+      screen.getByRole("region", { name: /Harga Transparan/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: /Pertanyaan Umum/i })
     ).toBeInTheDocument();
 
-    const loveStory = screen.getByRole("region", {
-      name: /Perjalanan Kisah Cinta/i,
-    });
     expect(
-      within(loveStory).getAllByText(/Pertemuan/i).length
-    ).toBeGreaterThanOrEqual(1);
+      screen.queryByRole("region", { name: /Perjalanan Kisah Cinta/i })
+    ).not.toBeInTheDocument();
     expect(
-      within(loveStory).getAllByText(/Tumbuh/i).length
-    ).toBeGreaterThanOrEqual(1);
+      screen.queryByRole("region", { name: /Sorotan Template Kurasi/i })
+    ).not.toBeInTheDocument();
     expect(
-      within(loveStory).getAllByText(/Janji/i).length
-    ).toBeGreaterThanOrEqual(1);
+      screen.queryByRole("region", { name: /Pengalaman Preview 3D Indonesian Wedding/i })
+    ).not.toBeInTheDocument();
     expect(
-      within(loveStory).getAllByText(/Selamanya/i).length
-    ).toBeGreaterThanOrEqual(1);
+      screen.queryByRole("region", { name: /Galeri Visual Koleksi Undangan/i })
+    ).not.toBeInTheDocument();
     expect(
-      loveStory.querySelectorAll("svg path").length
-    ).toBeGreaterThanOrEqual(4);
+      screen.queryByRole("region", { name: /Keunggulan Adans Organizer/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: /Komitmen Kualitas dan Transparansi/i })
+    ).not.toBeInTheDocument();
 
     // Live debounced Subdomain checker queries /api/subdomains/check
     const subInput = screen.getByRole("textbox", {
@@ -242,7 +243,7 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     expect(screen.getByText("Tersedia")).toBeInTheDocument();
   });
 
-  it("queries active public Templates, supports spotlight navigation, filters categories with empty fallback, and links previews to a new tab", async () => {
+  it("queries active public Templates, filters categories with empty fallback, and links previews to a new tab", async () => {
     const pageElement = await PlatformHomePage();
     const { unmount } = render(pageElement);
 
@@ -273,7 +274,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     ).not.toBeInTheDocument();
     unmount();
 
-    // Empty-category fallback when a category has no active template
     const emptyFallback = render(
       <LandingShowcase
         templates={[THREE_TEMPLATES[0]!]}
@@ -300,7 +300,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     ).toBeInTheDocument();
     emptyFallback.unmount();
 
-    // Multi-template spotlight & gallery direct preview links
     render(
       <LandingShowcase
         templates={THREE_TEMPLATES}
@@ -308,21 +307,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
         invitationsBaseUrl="https://undangan.test"
       />
     );
-
-    const spotlight = screen.getByRole("region", {
-      name: /Sorotan Template Kurasi/i,
-    });
-    expect(
-      within(spotlight).getByRole("heading", { name: "Modern Minimal" })
-    ).toBeInTheDocument();
-    fireEvent.click(
-      within(spotlight).getByRole("button", {
-        name: /Template unggulan berikutnya/i,
-      })
-    );
-    expect(
-      within(spotlight).getByRole("heading", { name: "Classic Paper" })
-    ).toBeInTheDocument();
 
     const multiCatalog = screen.getByRole("region", {
       name: /Katalog Template Kurasi/i,
@@ -339,11 +323,14 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("provides an interactive 3-tab Dashboard & Wedding Budget Planner tour with working section switches and semantic tables", async () => {
+  it("embeds the interactive 3-tab Dashboard & Wedding Budget Planner tour inside Features with working switches and semantic tables", async () => {
     const pageElement = await PlatformHomePage();
     render(pageElement);
 
-    const tourRegion = screen.getByRole("region", {
+    const featuresRegion = screen.getByRole("region", {
+      name: /Fitur dan Manfaat Undangan/i,
+    });
+    const tourRegion = within(featuresRegion).getByRole("region", {
       name: /Tur Dasbor Pengguna/i,
     });
 
@@ -456,7 +443,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       "Rp302.000"
     );
 
-    // Accessible FAQ accordion
     const faqRegion = screen.getByRole("region", {
       name: /Pertanyaan Umum/i,
     });
@@ -475,9 +461,9 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       within(faqRegion).getByText(/mematikan tab Galeri/i)
     ).toBeVisible();
 
-    // Footer & zero-emoji policy check
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText("Adans Organizer")).toBeInTheDocument();
+    expect(within(footer).queryByRole("link", { name: /Kisah Cinta/i })).not.toBeInTheDocument();
     expect(container.textContent ?? "").not.toMatch(
       /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
     );
@@ -525,74 +511,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     );
   });
 
-  it("switches across all 4 Indonesian 3D Wedding concepts, opens the 3D gate, and appends live RSVP wishes", async () => {
-    vi.useRealTimers();
-    render(
-      <LandingShowcase
-        templates={THREE_TEMPLATES}
-        addons={[]}
-        invitationsBaseUrl="https://undangan.test"
-      />
-    );
-
-    const stage = screen.getByRole("region", {
-      name: /Pengalaman Preview 3D Indonesian Wedding/i,
-    });
-    expect(
-      within(stage).getByRole("heading", { name: "Adat Jawa Keraton" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(within(stage).getByRole("tab", { name: "Islami Elegan" }));
-    expect(
-      await within(stage).findByRole("heading", { name: "Islami Elegan Champagne" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(within(stage).getByRole("tab", { name: "Nusantara" }));
-    expect(
-      await within(stage).findByRole("heading", { name: "Adat Nusantara Songket" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(within(stage).getByRole("tab", { name: "Modern Luxury" }));
-    expect(
-      await within(stage).findByRole("heading", { name: "Modern Luxury Pendopo" })
-    ).toBeInTheDocument();
-
-    fireEvent.click(within(stage).getByRole("tab", { name: "Taman Tropis" }));
-    expect(
-      await within(stage).findByRole("heading", { name: "Taman Tropis Golden Hour" })
-    ).toBeInTheDocument();
-
-    // Open the 3D hinged gate
-    fireEvent.click(
-      within(stage).getByRole("button", { name: /Buka Undangan 3D/i })
-    );
-    expect(
-      within(stage).getAllByRole("button", { name: /Putar Ulang Pembuka 3D/i })
-        .length
-    ).toBeGreaterThanOrEqual(1);
-
-    // All 11 section jump controls available
-    expect(within(stage).getAllByRole("button", { name: /^\d{2}\./ }).length).toBe(11);
-
-    // Submit live RSVP simulation and confirm wish appears in Wedding Wishes
-    fireEvent.change(within(stage).getByLabelText(/Nama tamu preview RSVP/i), {
-      target: { value: "Rina Kartika" },
-    });
-    fireEvent.change(within(stage).getByLabelText(/Ucapan preview RSVP/i), {
-      target: { value: "Barakallah, semoga langgeng selalu!" },
-    });
-    fireEvent.click(
-      within(stage).getByRole("button", { name: /Kirim Simulasi RSVP/i })
-    );
-    expect(within(stage).getByText("Rina Kartika")).toBeInTheDocument();
-    expect(
-      within(stage).getByText("Barakallah, semoga langgeng selalu!")
-    ).toBeInTheDocument();
-    expect(stage.textContent ?? "").not.toMatch(
-      /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
-    );
-  });
-
   it("renders the scroll-locked pinned 3D invitation walkthrough with chapter jumps, theme switcher, and WhatsApp CTA", () => {
     render(
       <LandingShowcase
@@ -611,14 +529,12 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       })
     ).toBeInTheDocument();
 
-    // Switch theme chip inside pinned scroll preview (desktop + mobile render buttons)
     const modernButtons = within(scrollStage).getAllByRole("button", {
       name: "Modern Luxury",
     });
     fireEvent.click(modernButtons[0]!);
     expect(modernButtons[0]).toHaveAttribute("aria-pressed", "true");
 
-    // Jump directly to RSVP & Amplop chapter stop
     fireEvent.click(
       within(scrollStage).getByRole("button", { name: /RSVP & Amplop/i })
     );
@@ -627,7 +543,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
         .length
     ).toBeGreaterThanOrEqual(1);
 
-    // Jump to Penutup
     fireEvent.click(
       within(scrollStage).getByRole("button", { name: /Penutup/i })
     );
@@ -635,7 +550,6 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       within(scrollStage).getAllByText(/Satu tautan untuk ratusan tamu/i).length
     ).toBeGreaterThanOrEqual(1);
 
-    // Conversion CTAs present and zero emojis
     expect(
       within(scrollStage).getByRole("link", { name: /Coba Demo Penuh/i })
     ).toHaveAttribute("href", "/preview/luxurious-javanese");
@@ -643,6 +557,59 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       within(scrollStage).getByRole("link", { name: /Tanya Admin via WA/i })
     ).toHaveAttribute("href", expect.stringContaining("https://wa.me/"));
     expect(scrollStage.textContent ?? "").not.toMatch(
+      /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
+    );
+  });
+
+  it("drives the interactive 4-stage How It Works journey with SVG path, live design selection, and stage transitions", () => {
+    render(
+      <LandingShowcase
+        templates={THREE_TEMPLATES}
+        addons={[]}
+        invitationsBaseUrl="https://undangan.test"
+      />
+    );
+
+    const howRegion = screen.getByRole("region", {
+      name: /Cara Kerja Pemesanan/i,
+    });
+    expect(howRegion.querySelectorAll("svg path").length).toBeGreaterThanOrEqual(4);
+
+    // Switch design inside Stage 01 (desktop + mobile both render option buttons)
+    const tropisOption = within(howRegion).getAllByRole("button", {
+      name: "Taman Tropis",
+    })[0]!;
+    fireEvent.click(tropisOption);
+    expect(tropisOption).toHaveAttribute("aria-pressed", "true");
+
+    // Step across Stages 02 -> 03 -> 04 via milestone buttons
+    fireEvent.click(
+      within(howRegion).getByRole("button", {
+        name: /Lengkapi nama, foto, dan detail acara/i,
+      })
+    );
+    expect(
+      within(howRegion).getAllByText(/Ilham & Aulia/i).length
+    ).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(
+      within(howRegion).getByRole("button", {
+        name: /Uji tampilan asli di layar ponsel/i,
+      })
+    );
+    expect(
+      within(howRegion).getAllByText(/Konfirmasi Hadir/i).length
+    ).toBeGreaterThanOrEqual(1);
+
+    fireEvent.click(
+      within(howRegion).getByRole("button", {
+        name: /Bagikan tautan khusus ke setiap tamu/i,
+      })
+    );
+    expect(
+      within(howRegion).getAllByText(/ilham-aulia\.adansorganizer\.id/i).length
+    ).toBeGreaterThanOrEqual(1);
+    expect(howRegion.textContent ?? "").not.toMatch(
       /[\p{Emoji_Presentation}\u{1F300}-\u{1FAFF}]/u
     );
   });

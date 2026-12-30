@@ -9,10 +9,21 @@ import { cn, formatIdr } from "@/lib/utils";
 import { resolveCatalogAddons } from "./landing-data";
 import {
   EDITORIAL_EASE,
+  ScrollDepthReveal,
   ScrollPerspectiveUnfurl,
+  ScrollScenePlane,
+  ScrollVelocityDrift,
   StaggerSlide,
   TextMaskReveal,
 } from "./motion-primitives";
+
+const PRICING_RIBBON_ITEMS = [
+  "Sekali Bayar Aktif 1 Tahun",
+  "Tanpa Batas Kuota Tamu",
+  "Revisi Mandiri Gratis",
+  "Midtrans QRIS & VA",
+  "Draft Gratis Tanpa Risiko",
+] as const;
 
 export interface PricingCalculatorProps {
   templates: Product[];
@@ -122,13 +133,20 @@ export function PricingCalculator({
     <section
       id="harga"
       aria-label="Harga Transparan dan Ekosistem Add-on"
-      className="bg-[#FCF9F4] px-5 py-20 text-[#231A15] sm:px-8 sm:py-26 lg:px-12 lg:py-28"
+      className="overflow-x-clip bg-[#FCF9F4] text-[#231A15]"
     >
-      <div className="mx-auto max-w-[1320px]">
+      <ScrollVelocityDrift
+        items={PRICING_RIBBON_ITEMS}
+        direction="right"
+        bgColor="#231A15"
+        textColor="#E7C882"
+        borderColor="rgba(231,200,130,0.22)"
+      />
+      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-22 lg:px-12 lg:py-24">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-[640px]">
             <p className="font-editorial text-[11px] font-medium tracking-[0.26em] text-[#655C54] uppercase">
-              09 &mdash; Harga Transparan
+              05 &mdash; Harga Transparan
             </p>
             <h2 className="mt-3 font-serif text-[38px] leading-[1.03] font-medium tracking-[-0.02em] sm:text-[52px]">
               <TextMaskReveal>
@@ -152,9 +170,9 @@ export function PricingCalculator({
           </StaggerSlide>
         </div>
 
-        <ScrollPerspectiveUnfurl fromRotateX={6} fromScale={0.97} fromY={18} className="mt-12">
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#292421]/14 bg-[#292421]/14 lg:grid-cols-3">
-          <div className="flex flex-col bg-[#F6F1E9] p-8 sm:p-9">
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-0 lg:overflow-hidden lg:rounded-2xl lg:border lg:border-[#292421]/14 lg:bg-[#292421]/14">
+          <ScrollDepthReveal yFrom={28} xFrom={-18} scaleFrom={0.95} minOpacity={0.55} className="h-full">
+          <div className="flex h-full flex-col rounded-2xl border border-[#292421]/14 bg-[#F6F1E9] p-8 sm:p-9 lg:rounded-none lg:border-0 lg:border-r lg:border-[#292421]/14">
             <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#655C54] uppercase">
               Koleksi Esensial
             </p>
@@ -182,8 +200,10 @@ export function PricingCalculator({
               </li>
             </ul>
           </div>
+          </ScrollDepthReveal>
 
-          <div className="flex flex-col bg-[#292421] p-8 text-[#F6F1E9] sm:p-9">
+          <ScrollDepthReveal yFrom={44} scaleFrom={0.93} rotateXFrom={6} minOpacity={0.6} className="h-full">
+          <div className="flex h-full flex-col rounded-2xl border border-[#292421]/14 bg-[#292421] p-8 text-[#F6F1E9] sm:p-9 lg:rounded-none lg:border-0">
             <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#D1B996] uppercase">
               Koleksi Signature &amp; Adat
             </p>
@@ -209,8 +229,10 @@ export function PricingCalculator({
               </li>
             </ul>
           </div>
+          </ScrollDepthReveal>
 
-          <div className="flex flex-col bg-[#E9DFD2]/65 p-8 sm:p-9">
+          <ScrollDepthReveal yFrom={28} xFrom={18} scaleFrom={0.95} minOpacity={0.55} className="h-full">
+          <div className="flex h-full flex-col rounded-2xl border border-[#292421]/14 bg-[#E9DFD2]/65 p-8 sm:p-9 lg:rounded-none lg:border-0 lg:border-l lg:border-[#292421]/14">
             <p className="font-editorial text-[10.5px] font-medium tracking-[0.2em] text-[#743C49] uppercase">
               Bundle Hemat Nikah
             </p>
@@ -236,11 +258,12 @@ export function PricingCalculator({
               </li>
             </ul>
           </div>
+          </ScrollDepthReveal>
         </div>
-        </ScrollPerspectiveUnfurl>
 
-        {/* Hairline Interactive Order Estimator Ledger — Sticky Summary, Zero Dead Void */}
-        <div className="mt-10 grid grid-cols-1 border border-[#292421]/16 bg-[#FFFFFF] lg:grid-cols-[1.15fr_0.85fr]">
+        {/* Hairline Interactive Order Estimator Ledger — 3D Perspective Unfurl */}
+        <ScrollPerspectiveUnfurl fromRotateX={7} fromScale={0.95} fromY={28} className="mt-10">
+        <div className="grid grid-cols-1 border border-[#292421]/16 bg-[#FFFFFF] lg:grid-cols-[1.15fr_0.85fr]">
           <div className="border-b border-[#292421]/12 p-6 sm:p-9 lg:border-r lg:border-b-0">
             <h3 className="font-serif text-[30px] leading-tight font-medium text-[#292421]">
               Kalkulator estimasi pesanan
@@ -409,6 +432,7 @@ export function PricingCalculator({
             </div>
           </div>
         </div>
+        </ScrollPerspectiveUnfurl>
       </div>
     </section>
   );
