@@ -203,4 +203,82 @@ describe("Direct New-Tab Preview Studio & Unified Top Navbar Device Bar", () => 
       })
     ).rejects.toThrow("NEXT_NOT_FOUND");
   });
+
+  it("renders a scrollable category pill navbar with left/right arrow controls and filters pure thumbnails without duplicate prices", () => {
+    pushMock.mockReset();
+
+    const mixedTemplates: Product[] = [
+      SAMPLE_TEMPLATES[0]!,
+      SAMPLE_TEMPLATES[1]!,
+      {
+        ...SAMPLE_TEMPLATES[0]!,
+        id: "t-3",
+        slug: "floral-garden",
+        name: "Floral Garden",
+        metadata: { category: "botanical", tagline: "Botanical" },
+      },
+      {
+        ...SAMPLE_TEMPLATES[0]!,
+        id: "t-4",
+        slug: "romantic-gothic",
+        name: "Romantic Gothic",
+        metadata: { category: "minimalist", tagline: "Velvet" },
+      },
+      {
+        ...SAMPLE_TEMPLATES[0]!,
+        id: "t-5",
+        slug: "traditional-java",
+        name: "Traditional Java",
+        metadata: { category: "vintage", tagline: "Jawa" },
+      },
+    ];
+
+    render(
+      <TemplatePreviewStudio
+        template={mixedTemplates[0]!}
+        allTemplates={mixedTemplates}
+        invitationsOrigin="https://undangan.test"
+      />
+    );
+
+    const pillBar = screen.getByRole("group", {
+      name: /Filter kategori tema cepat/i,
+    });
+    expect(
+      screen.getByRole("button", { name: "Geser kategori ke kiri" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Geser kategori ke kanan" })
+    ).toBeInTheDocument();
+
+    const quickGroup = screen.getByRole("group", { name: /Daftar tema cepat/i });
+    expect(within(quickGroup).getAllByRole("button").length).toBe(4);
+    expect(quickGroup.textContent ?? "").not.toMatch(/Rp/);
+    expect(screen.getByTestId("theme-nav-page-readout")).toHaveTextContent(
+      "1/2"
+    );
+
+    // Filter to Minimalis -> only Modern Minimal (Romantic Gothic sits in Elegan Malam)
+    fireEvent.click(within(pillBar).getByRole("button", { name: "Minimalis" }));
+    expect(within(quickGroup).getAllByRole("button").length).toBe(1);
+    expect(
+      within(quickGroup).getByRole("button", {
+        name: /Lihat tema Modern Minimal/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Lihat semua \(5\)/i })
+    ).toHaveAttribute("href", "/katalog?kategori=minimalist");
+
+    // Filter to Adat & Klasik -> Classic Paper & Traditional Java
+    fireEvent.click(
+      within(pillBar).getByRole("button", { name: "Adat & Klasik" })
+    );
+    expect(within(quickGroup).getAllByRole("button").length).toBe(2);
+    expect(
+      within(quickGroup).getByRole("button", {
+        name: /Lihat tema Traditional Java/i,
+      })
+    ).toBeInTheDocument();
+  });
 });

@@ -1,6 +1,11 @@
 import type { Product, SubdomainInvalidReason } from "@adans/shared";
 
-export type TemplateCategoryKey = "all" | "minimalist" | "vintage" | "botanical";
+export type TemplateCategoryKey =
+  | "all"
+  | "minimalist"
+  | "vintage"
+  | "botanical"
+  | "glamour";
 
 export interface AddonOption {
   slug: string;
@@ -74,9 +79,10 @@ export const TEMPLATE_FILTER_CHIPS: ReadonlyArray<{
   label: string;
 }> = [
   { key: "all", label: "Semua" },
-  { key: "minimalist", label: "Minimalis" },
   { key: "vintage", label: "Adat & Klasik" },
   { key: "botanical", label: "Taman & Floral" },
+  { key: "minimalist", label: "Minimalis" },
+  { key: "glamour", label: "Elegan Malam" },
 ];
 
 export const TEMPLATE_VISUAL_CONFIGS: Record<string, TemplateVisualConfig> = {
@@ -246,6 +252,14 @@ export function resolveTemplateCategory(
       ? product.metadata.category.toLowerCase()
       : "";
 
+  if (
+    raw.includes("glamour") ||
+    raw.includes("velvet") ||
+    raw.includes("gothic") ||
+    product.slug.includes("gothic")
+  ) {
+    return "glamour";
+  }
   if (raw.includes("vintage") || product.slug.includes("classic")) {
     return "vintage";
   }

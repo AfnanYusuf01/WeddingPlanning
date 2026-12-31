@@ -249,9 +249,9 @@ export function FaqAndFooter({
                 </a>
               </li>
               <li>
-                <a href="#katalog" className="hover:text-[#F6F1E9]">
+                <Link href="/katalog" className="hover:text-[#F6F1E9]">
                   Katalog Desain
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="#fitur" className="hover:text-[#F6F1E9]">

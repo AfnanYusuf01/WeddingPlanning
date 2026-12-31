@@ -5,6 +5,8 @@ import {
   ArrowLeft,
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
   MessageCircle,
@@ -13,11 +15,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import {
   DEFAULT_WHATSAPP_NUMBER,
+  TEMPLATE_FILTER_CHIPS,
   buildWhatsAppConsultUrl,
+  resolveTemplateCategory,
   resolveTemplateVisual,
+  type TemplateCategoryKey,
 } from "@/components/landing/landing-data";
 import { cn, formatIdr } from "@/lib/utils";
 import {
@@ -95,6 +100,8 @@ const INCLUDED_HIGHLIGHTS = [
   "Aktif 1 tahun penuh tanpa batas tamu",
 ] as const;
 
+const THEMES_PER_PAGE = 4;
+
 export function TemplatePreviewStudio({
   template,
   allTemplates,
@@ -104,10 +111,51 @@ export function TemplatePreviewStudio({
   const router = useRouter();
   const templateSelectId = useId();
   const guestInputId = useId();
+  const pillStripRef = useRef<HTMLDivElement | null>(null);
   const viewportController = useResponsiveViewport();
 
   const [guestName, setGuestName] = useState(initialGuestName);
   const [copied, setCopied] = useState(false);
+  const [quickCategory, setQuickCategory] =
+    useState<TemplateCategoryKey>("all");
+
+  const filteredQuickTemplates = useMemo(() => {
+    if (quickCategory === "all") return allTemplates;
+    return allTemplates.filter(
+      (item) => resolveTemplateCategory(item) === quickCategory
+    );
+  }, [allTemplates, quickCategory]);
+
+  const activeTemplateIndex = Math.max(
+    0,
+    allTemplates.findIndex((item) => item.slug === template.slug)
+  );
+  const totalQuickPages = Math.max(
+    1,
+    Math.ceil(filteredQuickTemplates.length / THEMES_PER_PAGE)
+  );
+  const [quickPage, setQuickPage] = useState(() =>
+    Math.floor(activeTemplateIndex / THEMES_PER_PAGE)
+  );
+  const clampedQuickPage = Math.min(quickPage, totalQuickPages - 1);
+  const visibleThemes = filteredQuickTemplates.slice(
+    clampedQuickPage * THEMES_PER_PAGE,
+    (clampedQuickPage + 1) * THEMES_PER_PAGE
+  );
+
+  function handleSelectCategory(key: TemplateCategoryKey) {
+    setQuickCategory(key);
+    setQuickPage(0);
+  }
+
+  function scrollCategoryPills(delta: number) {
+    pillStripRef.current?.scrollBy({ left: delta, behavior: "smooth" });
+  }
+
+  const catalogQuickHref =
+    quickCategory === "all"
+      ? "/katalog"
+      : `/katalog?kategori=${encodeURIComponent(quickCategory)}`;
 
   const normalizedOrigin = invitationsOrigin.replace(/\/$/, "");
   const trimmedGuest = guestName.trim();
@@ -186,7 +234,7 @@ export function TemplatePreviewStudio({
           {/* Group 1: Back + Template Switcher */}
           <div className="flex min-w-0 shrink-0 items-center gap-2">
             <Link
-              href="/#koleksi-grid"
+              href="/katalog"
               aria-label="Kembali ke Katalog"
               className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[#FAF3EA]/18 bg-[#221A15] px-2.5 font-editorial text-[11.5px] font-medium text-[#E9DFD2] transition-colors hover:border-[#E2C17A] hover:text-[#E2C17A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]"
             >
@@ -356,45 +404,152 @@ export function TemplatePreviewStudio({
                 ))}
               </ul>
 
-              {/* Quick Theme Thumbnail Switcher */}
+              {/* Category-Filtered Quick Theme Switcher (pure thumbnails, scrollable category pills) */}
               {allTemplates.length > 1 ? (
-                <div className="mt-4">
-                  <p className="mb-2 font-editorial text-[10px] font-medium tracking-[0.2em] text-[#BFB3A5] uppercase">
-                    Ganti Tema Cepat
-                  </p>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {allTemplates.map((item) => {
-                      const active = item.slug === template.slug;
-                      const thumb =
-                        TEMPLATE_AMBIENCE[item.slug]?.image ??
-                        "/images/invitations-3d/modern-minimal.jpg";
-                      return (
+                <div className="mt-4 border-t border-[#E2C17A]/14 pt-3.5">
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <p className="font-editorial text-[10px] font-medium tracking-[0.2em] text-[#BFB3A5] uppercase">
+                      Ganti Tema Cepat
+                    </p>
+                    {totalQuickPages > 1 ? (
+                      <div className="flex items-center gap-1">
+                        <span
+                          data-testid="theme-nav-page-readout"
+                          className="font-lining mr-0.5 font-editorial text-[10px] text-[#BFB3A5] tabular-nums"
+                        >
+                          {clampedQuickPage + 1}/{totalQuickPages}
+                        </span>
                         <button
-                          key={item.id}
                           type="button"
+                          aria-label="Halaman tema sebelumnya"
                           onClick={() =>
-                            router.push(
-                              `/preview/${encodeURIComponent(item.slug)}${queryString}`
+                            setQuickPage(
+                              (prev) =>
+                                (prev - 1 + totalQuickPages) % totalQuickPages
                             )
                           }
-                          title={`${item.name} — ${formatIdr(item.price)}`}
-                          aria-label={`Lihat tema ${item.name}`}
-                          className={cn(
-                            "group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]",
-                            active
-                              ? "border-[#E2C17A] ring-2 ring-[#E2C17A]/35"
-                              : "border-[#FAF3EA]/18 opacity-75 hover:border-[#E2C17A]/70 hover:opacity-100"
-                          )}
+                          className="grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-[#E2C17A]/30 bg-[#1D1612] text-[#E9DFD2] transition-colors hover:border-[#E2C17A] hover:text-[#E2C17A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]"
                         >
-                          <img
-                            src={thumb}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
+                          <ChevronLeft className="h-3 w-3" aria-hidden="true" />
                         </button>
-                      );
-                    })}
+                        <button
+                          type="button"
+                          aria-label="Halaman tema berikutnya"
+                          onClick={() =>
+                            setQuickPage((prev) => (prev + 1) % totalQuickPages)
+                          }
+                          className="grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-[#E2C17A]/30 bg-[#1D1612] text-[#E9DFD2] transition-colors hover:border-[#E2C17A] hover:text-[#E2C17A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]"
+                        >
+                          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                        </button>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  {/* Scrollable Category Pill Navbar with pinned Left & Right arrow buttons */}
+                  <div className="mb-2.5 flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label="Geser kategori ke kiri"
+                      onClick={() => scrollCategoryPills(-140)}
+                      className="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full border border-[#E2C17A]/30 bg-[#1D1612] text-[#E9DFD2] transition-colors hover:border-[#E2C17A] hover:text-[#E2C17A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]"
+                    >
+                      <ChevronLeft className="h-3 w-3" aria-hidden="true" />
+                    </button>
+
+                    <div
+                      ref={pillStripRef}
+                      role="group"
+                      aria-label="Filter kategori tema cepat"
+                      className="no-scrollbar flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scroll-smooth"
+                    >
+                      {TEMPLATE_FILTER_CHIPS.map((chip) => {
+                        const selected = quickCategory === chip.key;
+                        return (
+                          <button
+                            key={chip.key}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => handleSelectCategory(chip.key)}
+                            className={cn(
+                              "shrink-0 cursor-pointer rounded-full border px-2.5 py-1 font-editorial text-[10.5px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]",
+                              selected
+                                ? "border-[#E2C17A] bg-[#E2C17A] font-semibold text-[#140F0D]"
+                                : "border-[#FAF3EA]/18 bg-[#1D1612]/80 text-[#D8CEC0] hover:border-[#E2C17A]/70 hover:text-[#FAF3EA]"
+                            )}
+                          >
+                            {chip.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Geser kategori ke kanan"
+                      onClick={() => scrollCategoryPills(140)}
+                      className="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded-full border border-[#E2C17A]/30 bg-[#1D1612] text-[#E9DFD2] transition-colors hover:border-[#E2C17A] hover:text-[#E2C17A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]"
+                    >
+                      <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {visibleThemes.length > 0 ? (
+                    <div
+                      role="group"
+                      aria-label="Daftar tema cepat"
+                      className="grid grid-cols-4 gap-1.5"
+                    >
+                      {visibleThemes.map((item) => {
+                        const active = item.slug === template.slug;
+                        const thumb =
+                          TEMPLATE_AMBIENCE[item.slug]?.image ??
+                          "/images/invitations-3d/modern-minimal.jpg";
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            aria-current={active ? "true" : undefined}
+                            onClick={() =>
+                              router.push(
+                                `/preview/${encodeURIComponent(item.slug)}${queryString}`
+                              )
+                            }
+                            title={item.name}
+                            aria-label={`Lihat tema ${item.name}`}
+                            className={cn(
+                              "group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A]",
+                              active
+                                ? "border-[#E2C17A] ring-2 ring-[#E2C17A]/35"
+                                : "border-[#FAF3EA]/18 opacity-75 hover:border-[#E2C17A]/70 hover:opacity-100"
+                            )}
+                          >
+                            <img
+                              src={thumb}
+                              alt=""
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="rounded-lg border border-[#FAF3EA]/12 bg-[#1D1612]/60 px-3 py-4 text-center font-editorial text-[11px] text-[#BFB3A5]">
+                      Belum ada tema di kategori ini.
+                    </p>
+                  )}
+
+                  <div className="mt-2.5 flex items-center justify-between">
+                    <span className="font-lining font-editorial text-[10.5px] text-[#BFB3A5] tabular-nums">
+                      {filteredQuickTemplates.length} tema
+                    </span>
+                    <Link
+                      href={catalogQuickHref}
+                      className="font-editorial text-[10.5px] font-medium text-[#E2C17A] underline underline-offset-4 hover:text-[#FAF3EA]"
+                    >
+                      Lihat semua ({allTemplates.length})
+                    </Link>
                   </div>
                 </div>
               ) : null}

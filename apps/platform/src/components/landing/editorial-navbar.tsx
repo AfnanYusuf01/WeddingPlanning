@@ -7,14 +7,21 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { EDITORIAL_EASE, ScrollProgressRail } from "./motion-primitives";
 
-const NAV_LINKS = [
-  { href: "#video-preview", label: "Demo 3D" },
-  { href: "#katalog", label: "Katalog" },
-  { href: "#fitur", label: "Fitur" },
-  { href: "#cara-kerja", label: "Cara Kerja" },
-  { href: "#harga", label: "Harga" },
-  { href: "#faq", label: "FAQ" },
-] as const;
+export interface EditorialNavbarProps {
+  basePath?: string;
+  activeNav?: "katalog";
+}
+
+function buildNavLinks(basePath: string) {
+  return [
+    { href: `${basePath}#video-preview`, label: "Demo 3D", key: "demo" },
+    { href: "/katalog", label: "Katalog", key: "katalog" },
+    { href: `${basePath}#fitur`, label: "Fitur", key: "fitur" },
+    { href: `${basePath}#cara-kerja`, label: "Cara Kerja", key: "cara-kerja" },
+    { href: `${basePath}#harga`, label: "Harga", key: "harga" },
+    { href: `${basePath}#faq`, label: "FAQ", key: "faq" },
+  ] as const;
+}
 
 export function BrandMonogram({ inverted = false }: { inverted?: boolean }) {
   return (
@@ -32,9 +39,13 @@ export function BrandMonogram({ inverted = false }: { inverted?: boolean }) {
   );
 }
 
-export function EditorialNavbar() {
+export function EditorialNavbar({
+  basePath = "",
+  activeNav,
+}: EditorialNavbarProps = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const navLinks = buildNavLinks(basePath);
 
   return (
     <motion.header
@@ -47,26 +58,33 @@ export function EditorialNavbar() {
         aria-label="Navigasi utama"
         className="mx-auto flex h-[70px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:h-[76px] sm:px-8 lg:px-12"
       >
-        <a
-          href="#top"
+        <Link
+          href={basePath ? "/" : "#top"}
           className="inline-flex min-w-0 items-center gap-3 text-[#F8F1E6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16110E]"
         >
           <BrandMonogram inverted />
           <span className="truncate font-serif text-[22px] font-medium tracking-[-0.01em] text-[#F8F1E6] sm:text-[24px]">
             Adans Organizer
           </span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="font-editorial text-[12.5px] font-medium tracking-[0.04em] text-[#D8CEC0] transition-colors duration-200 hover:text-[#E7C882] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16110E]"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navLinks.map((item) => {
+            const isActive = activeNav === item.key;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "font-editorial text-[12.5px] font-medium tracking-[0.04em] transition-colors duration-200 hover:text-[#E7C882] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2C17A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#16110E]",
+                  isActive ? "text-[#E7C882]" : "text-[#D8CEC0]"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="hidden shrink-0 items-center gap-6 sm:flex">
@@ -115,15 +133,18 @@ export function EditorialNavbar() {
           className="border-t border-[#D8B872]/20 bg-[#1B1511] px-5 py-4 sm:hidden"
         >
           <div className="flex flex-col divide-y divide-[#F6F1E9]/10">
-            {NAV_LINKS.map((item) => (
-              <a
+            {navLinks.map((item) => (
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 font-editorial text-sm font-medium text-[#F8F1E6]"
+                className={cn(
+                  "py-3 font-editorial text-sm font-medium",
+                  activeNav === item.key ? "text-[#E7C882]" : "text-[#F8F1E6]"
+                )}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <Link
               href="/login"

@@ -124,7 +124,7 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     );
     expect(within(nav).getByRole("link", { name: "Katalog" })).toHaveAttribute(
       "href",
-      "#katalog"
+      "/katalog"
     );
     expect(within(nav).getByRole("link", { name: "Fitur" })).toHaveAttribute(
       "href",
@@ -254,6 +254,11 @@ describe("Editorial Wedding Invitation Landing Page", () => {
       within(catalogRegion).getByRole("button", { name: "Semua (8)" })
     ).toHaveAttribute("aria-pressed", "true");
     expect(
+      within(catalogRegion).getByRole("link", {
+        name: /Lihat Semua Katalog \(8\)/i,
+      })
+    ).toHaveAttribute("href", "/katalog");
+    expect(
       within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
     ).toBeInTheDocument();
     expect(
@@ -261,6 +266,24 @@ describe("Editorial Wedding Invitation Landing Page", () => {
     ).toBeInTheDocument();
     expect(
       within(catalogRegion).getByRole("heading", { name: "Floral Garden" })
+    ).toBeInTheDocument();
+
+    // Elegan Malam filters Romantic Gothic out of Minimalis
+    fireEvent.click(
+      within(catalogRegion).getByRole("button", { name: "Minimalis" })
+    );
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Modern Minimal" })
+    ).toBeInTheDocument();
+    expect(
+      within(catalogRegion).queryByRole("heading", { name: "Romantic Gothic" })
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(
+      within(catalogRegion).getByRole("button", { name: "Elegan Malam" })
+    );
+    expect(
+      within(catalogRegion).getByRole("heading", { name: "Romantic Gothic" })
     ).toBeInTheDocument();
 
     fireEvent.click(
